@@ -1,0 +1,77 @@
+h1. Observer pattern
+
+知らせる側（Subject）が通知先（Observer,Listener）を事前に登録しておいて、
+Subjectに更新があれば、Observerのメソッドを呼び出すことで、変更を通知する仕組み。
+
+```
+#include<iostream>
+#include<vector>
+#include<memory>
+using namespace std;
+
+class Subject;
+
+class Observer{
+public:
+    Observer(void){}
+    virtual ~Observer(void){}
+
+    void setObject(Subject* s){
+        m_subject.reset(s);
+    }
+    void update(){
+        cout<<"Observer was notified update."<< endl;
+    }
+private:
+    unique_ptr<Subject> m_subject;
+};
+
+class Subject{
+public:
+    Subject(int s){m_state=s;}
+    virtual ~Subject(void){};
+    
+    // Subject::subscribe()がmain()から呼ばれる
+    void subscribe(Observer* x){
+        x->setObject(this);
+        m_observers.push_back(x);
+    }
+    int getState(void){
+        return m_state;
+    }
+    void setState(int s){
+        m_state=s;
+        notify();
+    }
+private:
+    void notify(){
+        for(auto& i: m_observers){
+            i->update();
+        }
+    }
+    int m_state;
+    vector<Observer*> m_observers;
+};
+
+int main(){
+    shared_ptr<Subject> sub(new Subject(10));
+    unique_ptr<Observer> obs(new Observer());
+
+    sub->subscribe(obs.get());
+
+    cout<<"current state:"<<sub->getState()<<endl;
+    sub->setState(15);
+    cout<<"current state:"<<sub->getState()<<endl;
+    sub->setState(20);
+    cout<<"current state:"<<sub->getState()<<endl;
+    sub->setState(25);
+    cout<<"current state:"<<sub->getState()<<endl;
+    return 0;    
+}
+
+```
+"コード実行":https://godbolt.org/z/axde1dMbj
+
+h3. 参考サイト
+
+"ゲームプログラマのためのデザインパターン（オブザーバ）":https://qiita.com/narumi_/items/699a51b3df0e8a418f60
