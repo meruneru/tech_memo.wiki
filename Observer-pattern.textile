@@ -7,6 +7,78 @@ Subjectに更新があれば、Observerのメソッドを呼び出すことで�
 
 "コード実行":https://godbolt.org/z/K8rThd98c
 
+<details>
+```
+#include<iostream>
+#include<vector>
+#include<memory>
+using namespace std;
+
+class Subject;
+
+class Observer{
+public:
+    Observer(void){}
+    virtual ~Observer(void){}
+
+    void setObject(Subject* s){
+        m_subject.reset(s);
+    }
+    void update();
+private:
+    unique_ptr<Subject> m_subject;
+};
+
+class Subject{
+public:
+    Subject(int s){m_state=s;}
+    virtual ~Subject(void){};
+    
+    // Subject::subscribe()がmain()から呼ばれる
+    void subscribe(Observer* x){
+        x->setObject(this);
+        m_observers.push_back(x);
+    }
+    int getState(void){
+        return m_state;
+    }
+    void setState(int s){
+        m_state=s;
+        notify();
+    }
+private:
+    void notify(){
+        for(auto& i: m_observers){
+            i->update();
+        }
+    }
+    int m_state;
+    vector<Observer*> m_observers;
+};
+
+void Observer::update(){
+    cout<<"Observer was notified update:"<<m_subject->getState()<< endl;
+}
+
+
+int main(){
+    shared_ptr<Subject> sub(new Subject(10));
+    unique_ptr<Observer> obs(new Observer());
+
+    sub->subscribe(obs.get());
+
+    cout<<"current state:"<<sub->getState()<<endl;
+    sub->setState(15);
+    cout<<"current state:"<<sub->getState()<<endl;
+    sub->setState(20);
+    cout<<"current state:"<<sub->getState()<<endl;
+    sub->setState(25);
+    cout<<"current state:"<<sub->getState()<<endl;
+    return 0;    
+}
+```
+</details>
+
 h2. Subject/Observerを生成
 
 Subject/Observerを生成して、SubjectにObserverを登録させる。
@@ -101,78 +173,6 @@ void Observer::update(){
 }
 
 ```
-
-<details>
-```
-#include<iostream>
-#include<vector>
-#include<memory>
-using namespace std;
-
-class Subject;
-
-class Observer{
-public:
-    Observer(void){}
-    virtual ~Observer(void){}
-
-    void setObject(Subject* s){
-        m_subject.reset(s);
-    }
-    void update();
-private:
-    unique_ptr<Subject> m_subject;
-};
-
-class Subject{
-public:
-    Subject(int s){m_state=s;}
-    virtual ~Subject(void){};
-    
-    // Subject::subscribe()がmain()から呼ばれる
-    void subscribe(Observer* x){
-        x->setObject(this);
-        m_observers.push_back(x);
-    }
-    int getState(void){
-        return m_state;
-    }
-    void setState(int s){
-        m_state=s;
-        notify();
-    }
-private:
-    void notify(){
-        for(auto& i: m_observers){
-            i->update();
-        }
-    }
-    int m_state;
-    vector<Observer*> m_observers;
-};
-
-void Observer::update(){
-    cout<<"Observer was notified update:"<<m_subject->getState()<< endl;
-}
-
-
-int main(){
-    shared_ptr<Subject> sub(new Subject(10));
-    unique_ptr<Observer> obs(new Observer());
-
-    sub->subscribe(obs.get());
-
-    cout<<"current state:"<<sub->getState()<<endl;
-    sub->setState(15);
-    cout<<"current state:"<<sub->getState()<<endl;
-    sub->setState(20);
-    cout<<"current state:"<<sub->getState()<<endl;
-    sub->setState(25);
-    cout<<"current state:"<<sub->getState()<<endl;
-    return 0;    
-}
-```
-</details>
 
 h3. 参考サイト
 
