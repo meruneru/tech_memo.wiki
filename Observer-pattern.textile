@@ -5,7 +5,7 @@ Subjectに更新があれば、Observerのメソッドを呼び出すことで�
 
 !http://www.plantuml.com/plantuml/png/LOz13W8X34NtFKNTwM8km68o5p0kF45X6WUZ3O4oNbzChC8AUF_b_x0KfQpr-O3KpXXY8b4yKvG1NAk_Sz21NNpXl7C6-EWupMQXG-6NqP_tnM3MD5lYi5GVSlJyBxLBr-jmevtjrSrQ73QI6-DAIWURwLTgQX4VJx2mhEtFRm00!
 
-"コード実行":https://godbolt.org/z/axde1dMbj
+"コード実行":https://godbolt.org/z/K8rThd98c
 
 h2. Subject/Observerを生成
 
