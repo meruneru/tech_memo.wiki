@@ -8,9 +8,15 @@ h2. Design Pattern
 
 h2. C++
 
-"C++11, C++14, C++17 新機能まとめ ～使いそうなものだけ":https://qiita.com/leon-joel/items/81415c1ef355c6246280
-
 * [[lambda式]]
-"C++14 のラムダ式 完全解説 前編":https://gintenlabo.hatenablog.com/entry/20130516/1368711542
 
 * [[コピーコンストラクタとコピー代入演算子]]
+
+h3. 参考(外部サイト)
+
+"C++11, C++14, C++17 新機能まとめ ～使いそうなものだけ":https://qiita.com/leon-joel/items/81415c1ef355c6246280
+"C++14 のラムダ式 完全解説 前編":https://gintenlabo.hatenablog.com/entry/20130516/1368711542
+
+h2. Linux
+
+* [[Shell Script's idioms]]
