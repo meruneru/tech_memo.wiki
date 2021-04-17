@@ -8,6 +8,7 @@ h2. Design Pattern
 
 h2. C++
 
+* [["error: member access into incomplete type"とは]]
 * [[lambda式]]
 
 * [[コピーコンストラクタとコピー代入演算子]]
