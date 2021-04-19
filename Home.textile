@@ -9,9 +9,10 @@ h2. Design Pattern
 h2. C++
 
 * [["error: member access into incomplete type"とは]]
+* [[Effective Modern C++ 読書メモ]]
 * [[lambda式]]
-
 * [[コピーコンストラクタとコピー代入演算子]]
+
 
 h3. C++参考サイト(外部)
 
