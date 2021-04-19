@@ -23,6 +23,8 @@ f(expr);
 2.  ParamTypeがユニヴァーサル参照
 3.  ParamTypeが参照でもポインタでもない
 
+1.について、仮引数が参照の場合、実引数に参照を渡しても、いい感じにTを推論してくれる。
+
 2.のユニバーサル参照とは、右辺値参照の形```T&&```で宣言されるモノで、
 実引数(呼び出し側)で左辺値を渡したら、仮引数は左辺値参照と解釈され、
 右辺値を渡すとケース1で解釈されるとのこと。ユニバーサル参照の詳細は項目24。
@@ -56,9 +58,34 @@ f(name);  // Tはconst char (&)[9]と解釈される
 
 これを使って、配列の要素数を推論するテンプレート（カッコイイ）が紹介されている。
 
+```
+template<typename T, std::size_t N>
+constexpr std::size_t arraySize(T (&)[N]) noexcept
+{
+    return N;
+}
+
+int keyVals = {1, 2, 3, 4, 5};
+int mappedVals[arraySize(keyVals)];
+std::array<int, arraySize(keyVals)> mappedVals;  // arraySize(keyVals) = 5
+```
 
 ### 実引数が関数の場合
+関数を渡しても、仮引数では関数ポインタとして扱われる。
 
+```
+void someFunc(int, double);
+
+template<typename T>
+void f1(T param);
+
+template<typename T>
+void f2(T& param);
+
+f1(someFunc);  // void(*)(int, double)
+f2(someFunc);  // void(&)(int, double)
+
+```
 
 ## 項目2：auto の型推論を理解する
 ## 項目3：decltype を理解する
