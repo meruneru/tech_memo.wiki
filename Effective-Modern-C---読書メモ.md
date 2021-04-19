@@ -30,9 +30,9 @@ f(expr);
 右辺値を渡すとケース1で解釈されるとのこと。ユニバーサル参照の詳細は項目24。
 
 ```
-const int& cx =10;
+const int& rcx =10;
 
-f(rx); //rxは左辺値なので、仮引数の型Tはconst int&と解釈される
+f(rcx); //rcxは左辺値なので、仮引数の型Tはconst int&と解釈される
 f(10); //10は右辺値なので、仮引数の型Tはint&&と解釈される
 ```
 
@@ -88,6 +88,51 @@ f2(someFunc);  // void(&)(int, double)
 ```
 
 ## 項目2：auto の型推論を理解する
+
+* テンプレートの型推論 -> 項目1
+* autoの型推論 -> 本項目
+
+autoを用いた変数宣言では、autoがテンプレートTの役割をして、変数の型指定子(const, &, &&)がParamTypeの役割を果たす。
+```const auto& rx = x;```としたとき、xの型を推論する際にコンパイラが自動的にテンプレートを与えて処理される。
+
+基本的に、autoの型推論も、テンプレートの型推論と同じように処理される。
+
+```
+const auto& rx = x;
+
+---
+template<typename T>
+void func_for_rx(const T& param);
+
+func_for_ｒx(x);  //Tはint
+```
+
+**しかし、{}を用いた初期化を行う場合だけ特別に、
+autoの型推論とテンプレートの型推論で、異なる動作を示す。**
+
+```
+int x1 = 27;
+int x2(27);
+int x3 = {27};
+int x4{27};
+```
+どれも同じように見えるけど、{}を使う場合は違う。
+```
+auto x1 = 27;  //int
+auto x2(27);     //int
+auto x3 = {27}; //std::initializer_list<int>, valueは{27}
+auto x4{27};    //std::initializer_list<int>  (C++17ではint)
+```
+
+```auto x5 = {1, 2, 3.0};```これはコンパイルできない！
+std::initializer_list<T>のTを推論できず、失敗することになる。
+x5の推論では、２段階の推論が行われている。
+auto部分の推論をした後に、std::initializer_list<T>の推論をすることになる。
+
+テンプレートの型推論では、f({})と実引数を指定しても、仮引数側で{}をstd::initializer_listと自動で推論してれない。
+また、関数の戻り値auto、ラムダ式の仮引数宣言autoも、どちらもテンプレートの型推論なため、{}を自動で推論しない。
+
+
 ## 項目3：decltype を理解する
 ## 項目4：推論された型を確認する
 # 2章　auto
