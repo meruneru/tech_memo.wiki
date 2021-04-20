@@ -134,6 +134,44 @@ auto部分の推論をした後に、std::initializer_list<T>の推論をする�
 
 
 ## 項目3：decltype を理解する
+
+```
+vector<int> v = {1,2,3};  //decltype(v)はvector<int>
+                          //decltype(v[0])はint&
+
+```
+
+operator[]は参照を返すことが多い。(std::vector<bool>は参照ではなく、実体を返すらしい。項目6)
+
+decltype(auto) が必要になるのは、初期化式で参照型にしたいときだ。
+```
+Widget w;
+const Widget& cw = w;
+
+auto myWidget1 = cw;  //myWidget1の型はWidgetとなる。　初期化式のautoなので、const参照は外れる。
+decltype(auto) myWidget2 = cw; //myWidget２の型は、const Widget&となる
+```
+
+decltypeは、単なる名前以上に複雑な左辺値式を与えると、左辺値参照型を返す。
+すなわち、名前以外の左辺値式が型Tを持つ場合、decltypeからはその型としてT&が得られる。
+
+```
+int x =10;
+decltype(x) //int
+decltype((x)) //左辺値式なので、int&
+```
+
+この例は非常に怖く、気をつける必要がある。ローカル変数の参照を返すことになる。
+
+```
+decltype(auto) f(){
+  int x = 10;
+  return (x); //int&となるため、ローカル変数xの参照を返してしまう！!!
+}
+```
+
+
+
 ## 項目4：推論された型を確認する
 # 2章　auto
 ## 項目5：明示的型宣言よりもauto を優先する
