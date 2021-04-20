@@ -173,6 +173,42 @@ decltype(auto) f(){
 
 
 ## 項目4：推論された型を確認する
+
+### コンパイラによる診断情報
+class定義をしないでインスタンス化してエラーをあえて表示させることで、型推論の結果を表示できる。
+
+```
+template<typename T>
+class TD;
+
+int main(){
+    const int theAnswer = 10;
+
+    auto x = theAnswer;
+    auto y = &theAnswer;
+
+    TD<decltype(x)> xType;
+    TD<decltype(y)> yType;
+        
+    return 0;
+}
+----------
+<source>: In function 'int main()':
+<source>:12:21: error: aggregate 'TD<int> xType' has incomplete type and cannot be defined
+   12 |     TD<decltype(x)> xType;
+      |                     ^~~~~
+<source>:13:21: error: aggregate 'TD<const int*> yType' has incomplete type and cannot be defined
+   13 |     TD<decltype(y)> yType;
+      |                     ^~~~~
+Compiler returned: 1
+```
+
+### 実行時出力
+```typeid(x).name()```をprintfすると、マングルされた文字列なため見にくいし、推論ルールによりconstや参照が落とされてしまう。
+
+boost.Typeindexを用いて、```type_id_with_cvr<T>().pretty_name()```といった具合に
+表示すると良い。
+
 # 2章　auto
 ## 項目5：明示的型宣言よりもauto を優先する
 ## 項目6：auto が期待とは異なる型を推論する場面ではETII を用いる
