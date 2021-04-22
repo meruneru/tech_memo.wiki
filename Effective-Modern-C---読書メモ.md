@@ -211,6 +211,45 @@ boost.Typeindexを用いて、```type_id_with_cvr<T>().pretty_name()```といっ
 
 # 2章　auto
 ## 項目5：明示的型宣言よりもauto を優先する
+1. 初期化忘れがない
+
+```
+int x1; //初期化してない、よくない
+auto x2; //初期化子が必要。コンパイルエラー
+auto x3 =0; //OK
+```
+
+2. std::functionよりもautoの方が早くてメモリも無駄がない
+ラムダ式の型もstd::functionで表現できるけど、メモリ使用量も多いし遅い。
+
+3. 将来的なバイト単位の変更に強い
+
+unsignedの値の範囲は32bit/64bitOSで異なるが、
+autoだとコンパイラによって切り分けてくれる。
+
+これは、timeの２０３７年問題にも通ずる。
+```
+unsigned sz = vec.size();  //32bit/64bitOSで異なるから移植性悪い
+auto sz = vec.size();  //size_t型と推論
+```
+
+4. 思わぬ落とし穴にハマる
+
+```
+std::unorderd_map<std::string, int> m;
+
+for (const std::pair<std::string, int>& p: m){ // std::pair<const std::string, int>なのに・・・間違っている！！！
+    ....
+};
+
+//以下が良い
+for (const auto& p: m){
+    ....
+};
+
+autoにするとコードの可読性が落ちるというけど、他のコンパイラ言語も似たような機能あるし、型推論で大規模ソフト書けてるし問題ないのでは？とのこと。
+
+```
 ## 項目6：auto が期待とは異なる型を推論する場面ではETII を用いる
 # 3章　現代のC++ への移行
 ## 項目7：オブジェクト作成時の() と{} の違い
