@@ -270,6 +270,61 @@ autp highPriority = static_cast<bool>(features(w)[5]); //明示的キャスト�
 
 # 3章　現代のC++ への移行
 ## 項目7：オブジェクト作成時の() と{} の違い
+初期化する形は３つある。
+
+```
+int x(0); //丸かっこの初期化子
+int y = 0; //等号の初期化子
+int z{0}; //波かっこの初期化子
+int z = {0}; //波かっこの初期化子と同じ
+```
+
+ユーザー定義型の場合、初期化と代入は、呼び出される関数が違う。
+
+```
+Widget w1; //デフォルトコンストラクタ
+Widget w2 = w1; //コピーコンストラクタ
+w1 =w2; //コピー演算子operatpr=
+```
+
+C++11では、初期化の統一記法(uniform initialization)という概念があり、構文としては`{}`を使う。
+利点はいろいろある。
+* 適用範囲がもっとも広い初期化構文
+* 精度を落とす暗黙の型変換の排除
+* 関数宣言とコンストラクタを混同しない
+
+### ```{}```の以外な動作
+
+autoで```{}```を推論するとstd::initializer_listと推論することになる。
+型推論されるとき、std::initializer_listと推論されるため、いままでと違うコンストラクタを呼び出すことになる。
+
+```
+class Widget{
+public:
+    Widget(int i, bool b); //A
+    Widget(int i, double d); //B
+
+    Widget(std::initializer_list<long double> il); //C
+}
+
+Widget w1(10, true); //A
+Widget w2{10, true}; //C, std::initializer_listと一致とコンパイラが判断
+
+Widget w1(10, 5.0); //B
+Widget w1{10, 5.0}; //C, std::initializer_listと一致とコンパイラが判断
+
+```
+
+### 空のstd::initializer_listはどうなる？
+
+```
+Widget w1; //デフォルトコンストラクタ呼び出し
+Widget w2{}; //デフォルトコンストラクタが呼び出されると規定されている！
+Widget w3(); //関数宣言となる！！
+Widget w4({}); //空のstd::initializer_listによるコンストラクタ呼び出し
+Widget w5{{}}; //空のstd::initializer_listによるコンストラクタ呼び出し
+```
+
 ## 項目8：0 やNULL よりもnullptr を優先する
 ## 項目9：typedef よりもエイリアス宣言を優先する
 ## 項目10：enum にはスコープを設ける
