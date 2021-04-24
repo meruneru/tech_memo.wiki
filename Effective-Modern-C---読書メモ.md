@@ -376,7 +376,23 @@ auto result = lockAndCall(f1, f1m, 0); //コンパイルエラー
 auto result = lockAndCall(f1, f1m, NULL); //コンパイルエラー
 auto result = lockAndCall(f1, f1m, nullptr); //コンパイルOK!
 ```
+
 ## 項目9：typedef よりもエイリアス宣言を優先する
+
+typedefもエイリアス宣言(using)も基本的には同じだけど、
+ネストしたTを表現する場合は、エイリアス宣言に軍配が上がる。
+
+以下のようにネストしたTがあっても、直感的に宣言できる。
+エイリアステンプレートと呼ぶ。
+
+usingを使わない場合、ネストしたstuctを作る必要があり煩雑だった。
+
+```
+template<typename T>
+using MyAllocList = std::list<T, MyAlloc<T>>;
+```
+
+
 ## 項目10：enum にはスコープを設ける
 ## 項目11：private な未定義関数よりもdelete を優先する
 ## 項目12：オーバライドする関数はoverride と宣言する
