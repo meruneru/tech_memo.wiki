@@ -326,6 +326,56 @@ Widget w5{{}}; //空のstd::initializer_listによるコンストラクタ呼び
 ```
 
 ## 項目8：0 やNULL よりもnullptr を優先する
+
+0やNULLはint型と解釈される。
+nullptrはすべてのポインタ型を表す型として扱われ、
+std::nullptr_tと定義されている。std::nullptr_tはnullptrの型として再定義されている。
+
+```
+void f(int);
+void f(bool);
+void f(void*);
+
+f(0); //f(int)が呼ばれる
+f(NULL); //f(int)が呼ばれる
+f(nullptr); //f(void*)が呼ばれる
+```
+
+### nullptrは可読性が上がる
+
+findRecord()の戻り値がnullptrだと、ポインタ型を返すことがすぐに分かる。
+```
+auto result = findRecord();
+if(result == 0 ){
+    ....
+}
+
+auto result = findRecord();
+if(result == nullptr ){  //
+    ....
+}
+```
+
+テンプレートの型推論により、0やNULLはintと判断され、ポインタ型と解釈させることができない。
+
+型推論を伴うヌルポインタは、nullｐｔｒでなければいけない。
+
+```
+using MutexGuard = std::lock_guard<std::mutex>;
+
+template<typename FuncType,
+         typename MuxType,
+         typename PtrType>
+decltype(auto) lockAndCall(FuncType func, MuxType& mutex, PtrType ptr)
+{
+    MutexGuard g(mutex);
+    return func(ptr);
+}
+
+auto result = lockAndCall(f1, f1m, 0); //コンパイルエラー
+auto result = lockAndCall(f1, f1m, NULL); //コンパイルエラー
+auto result = lockAndCall(f1, f1m, nullptr); //コンパイルOK!
+```
 ## 項目9：typedef よりもエイリアス宣言を優先する
 ## 項目10：enum にはスコープを設ける
 ## 項目11：private な未定義関数よりもdelete を優先する
