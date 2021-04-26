@@ -491,6 +491,61 @@ auto val = std::get<uiEmail>(uInfo); //この文だけで、emailなことが分
 ```
 
 ## 項目11：private な未定義関数よりもdelete を優先する
+
+コピーコンストラクタやコピー代入演算子は特殊メンバ関数であり、
+ユーザ定義がない場合、コンパイラが自動で生成してしまうため、
+C++98ではprivateなメソッドとして宣言するのが常識だった。
+
+C++11では、deleteという予約語が追加された。
+
+deleteされた関数はprivateではなくpublicと宣言することで、
+コンパイル時のエラー文言が分かりやすくなる利点がある。
+
+```
+// C++98 style
+class basic_ios: public ips_base {
+public:
+    ...
+private:
+    basic_ios(const basic_ios&); // not defined
+    basic_ios& operator=(const basic_ios&); //not defined
+}
+
+// C++11 style
+class basic_ios: public ips_base {
+public:
+    basic_ios(const basic_ios&) = delete;
+    basic_ios& operator=(const basic_ios&) = delete;
+}
+```
+
+また、deleteを使うと、呼び出されたくないオーバーロードを排除することができる。
+
+```
+bool isLucky(int number);
+
+bool isLucky(char number) = delete;
+bool isLucky(bool number) = delete;
+bool isLucky(double number) = delete;
+
+```
+
+また、無効なテンプレートのインスタンス化も防ぐことができる。
+
+```
+template<typename T>
+void processPointer(T* ptr);
+
+template<>
+void processPointer(void* ptr) = delete;
+template<>
+void processPointer(char* ptr) = delete;
+template<>
+void processPointer(const void* ptr) = delete;
+template<>
+void processPointer(const char* ptr) = delete;
+```
+
 ## 項目12：オーバライドする関数はoverride と宣言する
 ## 項目13：iterator よりもconst_iterator を優先する
 ## 項目14：例外を発生させない関数はnoexcept と宣言する
