@@ -547,6 +547,45 @@ void processPointer(const char* ptr) = delete;
 ```
 
 ## 項目12：オーバライドする関数はoverride と宣言する
+
+派生元でvirtualと宣言し、派生先でoverrideと書く。
+
+```
+class Base{
+public:
+    virtual void dowork();
+};
+
+class Derived: Base{
+public:
+    virtual void dowork() override;
+};
+```
+
+オーバーライドできる要件
+1. 基底クラスの関数は仮想関数でなければいけない
+2. 基底クラス、派生クラスの関数名は一致してなければいけない(デストラクタは例外)
+3. 基底クラス、派生クラスそれぞれの関数の仮引数型は一致していなければいけない
+4. 基底クラス、派生クラスそれぞれの関数のコンスト性は一致していなければいけない
+5．基底クラス、派生クラスそれぞれの関数の戻り方および例外指定は互換でなければいけない
+6. 基底クラス、派生クラスそれぞれの関数の参照修飾子も一致していなければいけない
+
+メンバ関数の参照修飾子は、C++11で追加された機能のひとつ。
+
+```
+// 関数の参照修飾子
+class Widget{
+public:
+    void dowork() &; //*thisが左辺値
+    void dowork() &&;//*thisが右辺値
+};
+
+Widget w;
+w.dowork(); //void dowork() &が呼ばれる
+makeWidget().dowork(); //void dowork() &&が呼ばれる
+ 
+```
+
 ## 項目13：iterator よりもconst_iterator を優先する
 ## 項目14：例外を発生させない関数はnoexcept と宣言する
 ## 項目15：可能な場面では常にconstexpr を用いる
