@@ -1,3 +1,7 @@
+h1. 
+
+"本稿はQiitaにも載せた。":https://qiita.com/meruneru/items/1ccbde3a9a85dc3d06b7
+
 h1. Observer pattern
 
 知らせる側（Subject）が通知先（Observer,Listener）を事前に登録しておいて、
