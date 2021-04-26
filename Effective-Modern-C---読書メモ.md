@@ -452,6 +452,44 @@ using MyAllocList = std::list<T, MyAlloc<T>>;
 
 
 ## 項目10：enum にはスコープを設ける
+
+C++98のenumはスコープを持たないが、C++11のenum classはスコープを持つ。
+
+### enum classの利点
+
+1. スコープを持つ
+2. 暗黙の型変換をしない(C++98のenumは整数型や浮動小数点型へ自動で変換されてしまう)
+
+```
+// C++98 style
+// enum Color {black, white, red};
+
+// C++11 style
+enum class Color {black, white, red};
+Color c = white; //compile error!
+Color c = Color::white; //ok
+auto c = Color::white; //ok
+```
+
+### C++98 styleが勝っているユースケース
+
+std::tuple内のフィールドを表現する場合だけ、
+C++98 styleのenumが有用とのこと。
+
+```
+using UserInfo = 
+    std::tuple<std::string,  //name
+               std::string,  //email
+               std::size_t>; //reputation
+
+enum UserInfoFields { uiName, uiEmail. uiReputation };
+
+UserInfo uiInfo;
+...
+
+auto val = std::get<uiEmail>(uInfo); //この文だけで、emailなことが分かる！
+```
+
 ## 項目11：private な未定義関数よりもdelete を優先する
 ## 項目12：オーバライドする関数はoverride と宣言する
 ## 項目13：iterator よりもconst_iterator を優先する
