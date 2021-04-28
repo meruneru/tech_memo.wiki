@@ -587,6 +587,24 @@ makeWidget().dowork(); //void dowork() &&が呼ばれる
 ```
 
 ## 項目13：iterator よりもconst_iterator を優先する
+
+iteratorよりもconst_iteratorがいいのは当然だろう、と思ったけど
+C++98時代のconst_iteratorは縛りがあり、使いにくかったとのこと。
+
+一例は、std::vectorへのinsertで第一引数にiteratorを指定するのだが、
+そのiteratorにconst_iteratorを渡すことはできなかった。（要素の挿入位置をconst_iteratorで指せなかった）
+
+C++11では、cbegin()/cend()を使うことで、const_iteratorを使ってfind等を使うことができるようになった。
+
+```
+std::vector<int> values;
+
+auto it =
+    std::find(values.cbegin(), values.cend(), 1983);
+
+values.insert(it, 1998);
+```
+
 ## 項目14：例外を発生させない関数はnoexcept と宣言する
 ## 項目15：可能な場面では常にconstexpr を用いる
 ## 項目16：const メンバ関数はスレッドセーフにする
