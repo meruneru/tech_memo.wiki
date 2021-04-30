@@ -610,7 +610,7 @@ values.insert(it, 1998);
 C++98で例外指定というものがあったが、色々な危険性を帯びたモノだった。
 C++11では、例外を発出しない、ということを宣言するキーワードが追加された。
 
-"本の虫:C++の例外指定":https://cpplover.blogspot.com/2014/10/c.html
+[本の虫:C++の例外指定](https://cpplover.blogspot.com/2014/10/c.html)
 
 noexceptの利点
 1. 例外発生時にコールスタックを呼び出し地点まで巻き戻さなくてよい。コンパイラの最適化ができる。
@@ -654,6 +654,48 @@ square(x); // 100がコンパイル時に返される
 constexpxprはクラスにも使える。（とはいえ、メンバ変数がコンパイル時に確定するものだだが。）
 
 ## 項目16：const メンバ関数はスレッドセーフにする
+
+複数スレッドが、同じオブジェクトのconstメンバ関数を安全に呼ぶためにどうすべきか書かれている。
+
+### std::lock_guard<std::mutex> で排他制御する場合
+
+複数スレッドから同じメンバ変数へアクセスされるのでmutexを使う。
+
+```
+class Polynomial {
+public:
+    using RootsType = std::vector<double>;
+...
+
+RootsType roots() const;
+
+private:
+    mutable std::mutex m; //これが大切
+    mutable bool rootsAreValid{false}; //const関数内で更新するためmutable
+    mutable RootsType rootVals{};      //const関数内で更新するためmutable
+};
+
+RootsType Polynomial::roots() const{
+    std::lock_guard<std::mutex> g(m);
+    if(!rootsAreValid){
+        ... //未キャッシュのときの処理
+        rootsAreValid = true;
+     }
+     return rootVals;
+}
+```
+
+### std::atomicを使う場合
+
+ロックする変数が一つの場合はstd::atomicを使うとよい。
+上の例だと、rootsAreValidとrootValsを排他する必要があるため、
+都合がよくない。
+
+std::atomicの使い方は、
+[スレッドセーフな関数について](https://teratail.com/questions/113653) の回答がわかりやすい。
+
+[std::atomicのコード例](https://wandbox.org/permlink/BwTTPifBDcZWhgh0)
+
 ## 項目17：自動的に生成される特殊メンバ関数を理解する
 # 4章　スマートポインタ
 ## 項目18：独占するリソースの管理にはstd::unique_ptr を用いる
