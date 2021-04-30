@@ -622,6 +622,37 @@ noexceptの利点
 
 
 ## 項目15：可能な場面では常にconstexpr を用いる
+
+### constexprオブジェクト
+
+コンパイル時に定数として解釈さたいときは、onstexprをつける。
+すべてのcostexprオブジェクトはconstだが、constだからといってconstexprであるわけでない。
+
+```
+constexpr auto arraySize = 10;
+std::array<int, arraySize> data; // コンパイルできる
+```
+
+### constexpr関数
+
+constexpr関数は、コンパイル時定数を与えられて呼び出された場合はコンパイル時定数を返し、
+コンパイル時点では値が決まらない引数を渡された場合は、実行時に結果を返す。
+
+squareの前のconstexprは、戻り値がconstという意味ではなく、
+引数numがコンパイル時定数ならば関数の戻り値もコンパイル時定数となる可能性があるという意味。
+```
+constexpr
+int square(int num) noexcept {
+    return num * num;
+}
+
+----
+constexpr int x = 10;
+square(x); // 100がコンパイル時に返される
+```
+
+constexpxprはクラスにも使える。（とはいえ、メンバ変数がコンパイル時に確定するものだだが。）
+
 ## 項目16：const メンバ関数はスレッドセーフにする
 ## 項目17：自動的に生成される特殊メンバ関数を理解する
 # 4章　スマートポインタ
