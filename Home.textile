@@ -26,3 +26,7 @@ h2. Linux
 h2. 興味深い情報源
 
 "Google Tech Dev Guide":https://techdevguide.withgoogle.com/
+
+h2. 勉強方法
+
+* [[Calibreでの電子書籍管理]]
