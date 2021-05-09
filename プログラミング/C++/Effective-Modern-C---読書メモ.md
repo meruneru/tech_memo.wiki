@@ -733,6 +733,60 @@ public:
 
 # 4章　スマートポインタ
 ## 項目18：独占するリソースの管理にはstd::unique_ptr を用いる
+	
+std::unique_ptrは独占所有(exclusive ownship、排他的所有権)セマンティックスを備えている。
+srt::unique_ptrはコピー不可で、moveするとmove元はヌルとなる。
+	
+非ヌルのstd::unique_ptrを破棄すると、std::unique_ptrが対象のリソースを破棄する。
+デフォルトのリソース破棄では、std::unique_ptrが持つrawポインタに対するdeleteが実行される。
+	
+### std::unique_ptrの一般的な使用方法について。
+	
+```
+class Investment { ... };
+
+class Stock:
+	public Investment{...};
+
+class Bond:
+	public Investment{...};
+
+class RealEstate:
+	public Investment{...};
+
+//可変引数テンプレート
+//https://cpprefjp.github.io/lang/cpp11/variadic_templates.html
+template<typename... Ts>
+std::unique_ptr<Investment> makeInvestment(Ts&&... params);
+
+//Caller
+{
+	auto pInvestment = makeInvestment( args );	
+}
+```
+	
+カスタムデリータを用いる方法の説明もあった。
+	カスタムデリータとして関数オブジェクトを渡すと、
+	rawポインタよりも大きくなってしまうため、ラムダ式で指定した方がよいとのこと。
+
+### std::unique_ptrにの2種類の形
+
+- 単一オブジェクト用 std::unique_ptr<T>
+- 配列オブジェクト用 std::unique_ptr<T[]>
+	
+配列オブジェクト用を使うことはあまりなく、
+	CライクなAPIからヒープ上の配列を指すrawポインタを得て、それを独占所有するくらい。
+
+### std::shared_ptrへの変換
+
+戻り値がstd::unique_ptrで定義されていても、
+呼び出し側でshared_ptrとして管理できる。
+
+```
+std::shared_ptr<Investment> sp = makeInvestment( args );
+```
+
+	
 ## 項目19：共有するリソースの管理にはstd::shared_ptr を用いる
 ## 項目20：不正ポインタになり得るstd::shared_ptr ライクなポインタにはstd::weak_ptrを用いる
 ## 項目21：new の直接使用よりもstd::make_unique やstd::make_shared を優先する
