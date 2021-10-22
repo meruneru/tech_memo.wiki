@@ -30,6 +30,5 @@ $ git remote set-url origin git@github.com:meruneru/tech_memo.wiki.git
 $ git config --list
 ...
 remote.origin.url=https://github.com/meruneru/tech_memo.wiki.git
-```
 $ git push
 ```
