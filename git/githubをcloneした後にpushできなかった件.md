@@ -23,6 +23,13 @@ remote.origin.url=...
 
 調べてみると、[このQiita記事](https://qiita.com/kure/items/fa0af64894509fb9ee7b)がヒットした。
 
+下記コマンドで、無事にremote.origin.urlを設定でき、pushできた。
+
 ```
 $ git remote set-url origin git@github.com:meruneru/tech_memo.wiki.git
+$ git config --list
+...
+remote.origin.url=https://github.com/meruneru/tech_memo.wiki.git
+```
+$ git push
 ```
