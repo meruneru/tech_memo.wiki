@@ -1,8 +1,6 @@
-# 
+# Observer pattern
 
 [本稿はQiitaにも載せた。](https://qiita.com/meruneru/items/1ccbde3a9a85dc3d06b7)
-
-# Observer pattern
 
 知らせる側（Subject）が通知先（Observer,Listener）を事前に登録しておいて、\
 Subjectに更新があれば、Observerのメソッドを呼び出すことで、変更を通知する仕組み。

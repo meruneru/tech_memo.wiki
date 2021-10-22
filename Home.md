@@ -2,7 +2,7 @@
 
 ## AWS
 
--[[Udemy_AWS.md]]
+- [[Udemy_AWS]]
 
 ## Design Pattern
 
