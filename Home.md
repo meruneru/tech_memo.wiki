@@ -56,7 +56,7 @@
 
 ## 競技プログラミング
 
-- [[GeekPractice]]
+- [[GeekPractice_LinkedList]]
 - [[000_まとめ]]
 - [[幅優先探索_BFS]]
 - [[深さ優先探索_DFS]]
