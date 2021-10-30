@@ -7,7 +7,7 @@
 [問題](https://practice.geeksforgeeks.org/problems/detect-loop-in-linked-list/1)
 ListがLoopしてたらTrue, LoopしてなければFalseを返す関数を作る。
 
-### 素朴な解法
+### 自分の解法
 
 問題のNが最大でも$10^4$だったので、nextを何回たどれるかで判定した。
 
@@ -39,7 +39,7 @@ class Solution
 };
 ```
 
-### 改善案
+### 正攻法
 
 辿ったノードのアドレスを保存していき、
 同じアドレスを保存する場合は、Loopと判断する。
@@ -72,3 +72,44 @@ class Solution
 };
 
 ```
+
+## Quick Sort on Linked List
+
+[問題](https://practice.geeksforgeeks.org/problems/quick-sort-on-linked-list/1/?category[]=Linked%20List&category[]=Linked%20List&problemStatus=unsolved&difficulty[]=1&page=1&query=category[]Linked%20ListproblemStatusunsolveddifficulty[]1page1category[]Linked%20List)
+
+### 自分の解法
+
+QuickSortを実装しなさいという問題だが、LinkedListは先頭からノードを辿るしかできず、ランダムアクセスが$O(1)$でできない。
+
+そのため、LinkedListのdataだけ取り出して、std::sortで並び替えて再度セットした。
+
+```std::sort```は優秀で、常に```O(NlogN)```のようだ。
+QuickSortの改良版であるイントロソートが使われているらしい。
+[std::sortのリファレンス 備考](https://cpprefjp.github.io/reference/algorithm/sort.html)
+
+```cpp
+#include<vector>
+#include<algorithm>
+//you have to complete this function
+void quickSort(struct node **headRef) {
+    std::vector<int> v;
+    
+    struct node* current=*headRef;
+    while(current){
+        v.push_back(current->data);
+        current=current->next;
+    }
+    std::sort(v.begin(), v.end());
+    current=*headRef;
+    for(size_t i=0; i<v.size(); i++){
+        current->data = v[i];
+        current=current->next;
+    }
+}
+```
+
+### 正攻法
+
+解答を見ると下記リンクのみが記載されていた。
+やはり、きちんとQuicksortを実装すべきだったようだ。
+[QuickSort on Singly Linked List](https://www.geeksforgeeks.org/quicksort-on-singly-linked-list/)
