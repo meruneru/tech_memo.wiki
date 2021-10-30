@@ -5,6 +5,7 @@
 ## Detect Loop in linked List
 
 [問題](https://practice.geeksforgeeks.org/problems/detect-loop-in-linked-list/1)
+
 ListがLoopしてたらTrue, LoopしてなければFalseを返す関数を作る。
 
 ### 自分の解法
