@@ -7,7 +7,7 @@
 
 ## SからTへ到達できるか
 
-```
+```cpp
 #include <iostream>
 #include <vector>
 using namespace std;
