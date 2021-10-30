@@ -7,10 +7,16 @@
 [問題](https://practice.geeksforgeeks.org/problems/depth-first-traversal-for-a-graph/1)
 
 
-
 ### 自分の解法
 
-問題のNが最大でも$10^4$だったので、nextを何回たどれるかで判定した。
+何故か問題のC言語設定とC++設定で関数名が違う不具合があり、躓いた。
+また、変数Vが現在着目しているノードだと思ったけど違ったし、dfsOfGraph()の戻り値の解釈も間違っていた・
+
+変数Vは、ノード数なことに注意。また、訪れた順にvectorにpush_backしたモノがdfsOfGraph()の計算結果であることにも注意。(Mainでそれを出力している)
+
+vectorの配列という見慣れない型を使う必要があった。
+```adj[4]```の型が```vector<int>```と理解すれば、単なる2重ベクタか。
+```for(int j: adj[current])```で各値にアクセスできるのも納得。
 
 ```cpp
 class Solution {
