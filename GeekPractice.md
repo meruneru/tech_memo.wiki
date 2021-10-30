@@ -44,3 +44,31 @@ class Solution
 辿ったノードのアドレスを保存していき、
 同じアドレスを保存する場合は、Loopと判断する。
 
+#### std::unordered_setとstd::setの違い
+
+std::setはinsertするたびに並び替えを行うが、std::unordered_setは並び替えない。
+順番を意識する必要がない場合は、unordered_setの方が早くていい。
+
+```cpp
+#include <unordered_set>
+class Solution
+{
+    public:
+    //Function to check if the linked list has a loop.
+    bool detectLoop(Node* head)
+    {
+        std::unordered_set<Node*> h;
+        Node* node=head;
+        while(node){
+            if(h.find(node) != h.end()){
+                return true; // Already saved because of loop
+            }
+            h.insert(node);
+            
+            node=node->next;
+        }
+        return false;
+    }
+};
+
+```
