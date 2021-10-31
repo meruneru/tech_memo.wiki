@@ -6,7 +6,8 @@
 
 #### Application of BFS
 
-2部グラフ、連結成分、およびグラフに存在する最短経路を調べます。
+2部グラフ(隣接するノードを2色だけで異なる色に塗れるか)、連結成分(連結しているノード数はいくつか)、およびグラフに存在する最短経路を調べます。
+ただし、重み付きグラフの最短経路はBFSではなく、ダイクストラ法を使う必要がある。
 
 -   **Shortest Path:** When you are dealing with the unweighted graph i.e. there is no weight on the edges of the graph, then the shortest path from one node to other can be found by using BFS.
 -   **Neighbour places:** While finding some nearest hotel or something else, the GPS of your phone can use BFS for finding the neighbouring nodes.
@@ -27,7 +28,7 @@
 チェス盤のあるセルからあるセルまでの最短経路を求める問題。
 (x, y)をノードと捉えると、グラフ問題として考えることができる。
 
-最短経路を求めるには、BFSを適用すると都合がよい。
+重みなしグラフなので最短経路を求めるには、BFSを適用すると都合がよい。
 (DFSを使ってしまうと、全ての探索を完了しないと、どのパスが最短なのか判断できない。)
 
 幅優先探索を実装するには、新しいノードを訪れるたびに、そのノードから今後探索したい場所を一気にキューに詰め込むと良い。
@@ -78,3 +79,36 @@ public:
 	}       
 };
 ```
+
+## BFS of Graph
+
+[問題](https://practice.geeksforgeeks.org/problems/bfs-traversal-of-graph/1/)
+
+### 解法
+
+```cpp
+    vector<int> bfsOfGraph(int V, vector<int> adj[]) {
+        // Code here
+        queue<int> q;
+        q.push(0);
+        
+        vector<int> res;
+        vector<bool> visit(V+1, false);
+        visit[0]=true;
+
+        while(!q.empty()){
+            int index = q.front();
+            res.push_back(index);
+            q.pop();
+            
+            for(auto i: adj[index]){
+                if(visit[i])continue;
+            
+                q.push(i);
+                visit[i]=true;
+            }
+        }
+        return res;
+    }
+```
+
