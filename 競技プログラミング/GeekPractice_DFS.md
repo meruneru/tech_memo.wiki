@@ -147,3 +147,44 @@ DFSを１回すると１集団すべてをゼロにすることができるの�
         return res;
     }
 ```
+
+## Find ehether path exist
+
+[Find whether path exist](https://practice.geeksforgeeks.org/problems/find-whether-path-exist5238/1)
+
+[[#Unit Area of largest region of 1's]]とよく似た問題。
+スタートからゴールまでたどり着けるか？という問題。
+
+```cpp
+    void dfs(int x, int y,vector<vector<int>>& grid, bool& ret){
+        if(x<0 || y<0|| x>=grid.size() || y>=grid[x].size()){
+            return;
+        }
+        if(grid[x][y]==0){ // Wall
+            return;
+        }else if(grid[x][y]==2){
+            ret = true;
+            return;
+        }else{
+            grid[x][y]=0;
+        }
+        
+        dfs(x+1, y, grid, ret);
+        dfs(x-1, y, grid, ret);
+        dfs(x, y+1, grid, ret);
+        dfs(x, y-1, grid, ret);
+    }
+    //Function to find whether a path exists from the source to destination.
+    bool is_Possible(vector<vector<int>>& grid) 
+    {
+        bool ret=false;
+        for(int i=0; i<grid.size(); i++){
+            for(int j=0; j<grid[i].size(); j++){
+                if(grid[i][j]==1){
+                    dfs(i, j, grid, ret); 
+                }
+            }
+        }
+        return ret;
+    }
+```
