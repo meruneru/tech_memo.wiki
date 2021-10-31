@@ -77,6 +77,7 @@ public:
 };
 ```
 
+-----
 ## BFS of Graph
 
 [問題](https://practice.geeksforgeeks.org/problems/bfs-traversal-of-graph/1/)
@@ -107,20 +108,35 @@ public:
     }
 ```
 
+-----
 ## Word Ladder 1
 
 [問題](https://practice.geeksforgeeks.org/problems/word-ladder/1)
 
 文字列リストの中から1文字違いのモノをQueueに詰めいき、BFSで同じ階づつみていく。
 
+下記の図を書いていくと、DFSではなく、BFSで探索した方が早く見つかるのが分かると思う。
+
+また、文字列リストの中から取り出すときに、1度使ったモノは使用済として覚えておくことで、繰り返し木に追加しないようする。
+
+何回キューに詰め込んだか？という回数も合わせてキューに詰め込むのがポイントだと思う。
+
+初期状態
 ```mermaid
-title [aa]
+graph TD;
+
+der;
+```
+
+1回目
+```mermaid
 graph TD;
 
 der-->des;
 der-->dfr;
 ```
 
+2回目
 ```mermaid
 graph TD;
 
@@ -135,6 +151,7 @@ des-->dfs;
         int cnt;
         Node(string word, int cnt):word(word), cnt(cnt){}
     };
+	
     bool diff1(string& a, string& b){
         int cnt=0;
         if(a.length()!=b.length())return 0;
@@ -146,6 +163,7 @@ des-->dfs;
         }
         return cnt==1;
     }
+	
     int wordLadderLength(string startWord, string targetWord, vector<string>& wordList) {
         queue<Node> q;
         q.push(Node(startWord, 1));
