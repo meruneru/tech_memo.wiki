@@ -2,7 +2,7 @@
 
 解いた問題の備忘録
 
-[Graph Traversal: Breadth-First Search](https://afteracademy.com/blog/graph-traversal-breadth-first-search)
+[参考: Graph Traversal: Breadth-First Search](https://afteracademy.com/blog/graph-traversal-breadth-first-search)
 
 #### Application of BFS
 
@@ -21,9 +21,6 @@
 ## Knight Walk
 
 [問題](https://practice.geeksforgeeks.org/problems/knight-walk4521/1)
-
-
-### 自分の解法
 
 チェス盤のあるセルからあるセルまでの最短経路を求める問題。
 (x, y)をノードと捉えると、グラフ問題として考えることができる。
@@ -84,8 +81,6 @@ public:
 
 [問題](https://practice.geeksforgeeks.org/problems/bfs-traversal-of-graph/1/)
 
-### 解法
-
 ```cpp
     vector<int> bfsOfGraph(int V, vector<int> adj[]) {
         // Code here
@@ -112,3 +107,68 @@ public:
     }
 ```
 
+## Word Ladder 1
+
+[問題](https://practice.geeksforgeeks.org/problems/word-ladder/1)
+
+文字列リストの中から1文字違いのモノをQueueに詰めいき、BFSで同じ階づつみていく。
+
+```mermaid
+title [aa]
+graph TD;
+
+der-->des;
+der-->dfr;
+```
+
+```mermaid
+graph TD;
+
+der-->des;
+der-->dfr;
+des-->dfs;
+```
+
+```cpp
+    struct Node{
+        string word;
+        int cnt;
+        Node(string word, int cnt):word(word), cnt(cnt){}
+    };
+    bool diff1(string& a, string& b){
+        int cnt=0;
+        if(a.length()!=b.length())return 0;
+         
+        for(int i=0; i<a.length(); i++){
+            if(a[i]!=b[i]){
+                cnt++;
+            }
+        }
+        return cnt==1;
+    }
+    int wordLadderLength(string startWord, string targetWord, vector<string>& wordList) {
+        queue<Node> q;
+        q.push(Node(startWord, 1));
+        
+        map<string, bool> used;
+        for(auto i: wordList){
+            used[i]=false;
+        }
+        
+        while(!q.empty()){
+            Node n = q.front();
+            q.pop();
+            
+            if(n.word==targetWord){
+                return n.cnt;
+            }
+            
+            for(auto i: wordList){
+                if(used[i]==false && diff1(n.word, i)){
+                    q.push(Node(i, n.cnt+1));
+                    used[i]=true;
+                }
+            }
+        }
+    }
+```

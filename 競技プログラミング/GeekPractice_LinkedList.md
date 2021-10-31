@@ -10,8 +10,6 @@
 
 ListがLoopしてたらTrue, LoopしてなければFalseを返す関数を作る。
 
-### 自分の解法
-
 問題のNが最大でも$10^4$だったので、nextを何回たどれるかで判定した。
 
 ```cpp
@@ -81,8 +79,6 @@ class Solution
 ## Quick Sort on Linked List
 
 [問題](https://practice.geeksforgeeks.org/problems/quick-sort-on-linked-list/1/?category[]=Linked%20List&category[]=Linked%20List&problemStatus=unsolved&difficulty[]=1&page=1&query=category[]Linked%20ListproblemStatusunsolveddifficulty[]1page1category[]Linked%20List)
-
-### 自分の解法
 
 QuickSortを実装しなさいという問題だが、LinkedListは先頭からノードを辿るしかできず、ランダムアクセスが$O(1)$でできない。
 

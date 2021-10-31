@@ -23,8 +23,6 @@ graph TD;
 
 OUTPUT: 0 1 2 4 3
 
-### 自分の解法
-
 何故か問題のC言語設定とC++設定で関数名が違う不具合があり、躓いた。
 また、変数Vが現在着目しているノードだと思ったけど違ったし、dfsOfGraph()の戻り値の解釈も間違っていた。あと、たぶん問題文の図は間違っている。
 
@@ -95,8 +93,6 @@ int main() {
 ## Unit Area of largest region of 1's 
 
 [問題](https://practice.geeksforgeeks.org/problems/length-of-largest-region-of-1s-1587115620/1/)
-
-### 解法
 
 Gridの中の```1```の集団の個数を数える問題。
 ８方位に対してDFSを行う。
