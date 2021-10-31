@@ -2,6 +2,8 @@
 
 解いた問題の備忘録
 
+-------
+
 ## DFS of Graph
 
 [問題](https://practice.geeksforgeeks.org/problems/depth-first-traversal-for-a-graph/1)
@@ -15,10 +17,12 @@ graph TD;
 2-->4;
 ```
 
+OUTPUT: 0 1 2 4 3
+
 ### 自分の解法
 
 何故か問題のC言語設定とC++設定で関数名が違う不具合があり、躓いた。
-また、変数Vが現在着目しているノードだと思ったけど違ったし、dfsOfGraph()の戻り値の解釈も間違っていた・
+また、変数Vが現在着目しているノードだと思ったけど違ったし、dfsOfGraph()の戻り値の解釈も間違っていた。あと、たぶん問題文の図は間違っている。
 
 変数Vは、ノード数なことに注意。また、訪れた順にvectorにpush_backしたモノがdfsOfGraph()の計算結果であることにも注意。(Mainでそれを出力している)
 

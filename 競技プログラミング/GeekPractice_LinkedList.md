@@ -2,6 +2,8 @@
 
 解いた問題の備忘録
 
+-------
+
 ## Detect Loop in linked List
 
 [問題](https://practice.geeksforgeeks.org/problems/detect-loop-in-linked-list/1)
@@ -73,6 +75,8 @@ class Solution
 };
 
 ```
+
+------
 
 ## Quick Sort on Linked List
 
