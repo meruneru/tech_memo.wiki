@@ -9,7 +9,7 @@ Queを使って、グラフを幅方向に探索する。
 
 二次元格子の最短経路問題
 
-```
+```cpp
 #include <iostream>
 #include <vector>
 #include <queue>
