@@ -91,3 +91,59 @@ int main() {
         cout << endl;
     }
 ```
+
+## Unit Area of largest region of 1's 
+
+[問題](https://practice.geeksforgeeks.org/problems/length-of-largest-region-of-1s-1587115620/1/)
+
+### 解法
+
+Gridの中の```1```の集団の個数を数える問題。
+８方位に対してDFSを行う。
+
+一度数えた場所はゼロにする。
+
+また、集団は分離している可能性もあるので、
+それぞれの集団の最大値を求める必要がある。
+
+DFSを１回すると１集団すべてをゼロにすることができるので、
+何回かDFSを呼び出してあげる構造にする必要がある。
+
+２重vectorでX, Yのsize()を求めるのに戸惑った。
+```vector<vector<int>> grid```のX/Yそれぞれのsizeは```grid.size()```, ```grid[0].size()```で求まる。
+
+```cpp
+    void dfs(int x, int y, vector<vector<int>>& grid, int& cnt){
+        if(x<0 || y<0 || x>=grid.size() || y>=grid[x].size()){
+            return;
+        }
+        
+        if(grid[x][y]==0){
+            return;
+        }
+        
+        cnt++;
+        grid[x][y]=0;
+        
+        int dict[8][2]={{1,1}, {1,-1}, {-1,1}, {-1,-1},
+                        {0,1}, {0,-1}, {1, 0}, {-1,0}};
+        
+        for(int i=0; i<8; i++){
+            dfs(x+dict[i][0], y+dict[i][1], grid, cnt);
+        }
+    }
+    //Function to find unit area of the largest region of 1s.
+    int findMaxArea(vector<vector<int>>& grid) {
+        int res=0;
+        for(int i=0; i<grid.size(); i++){
+            for(int j=0; j<grid[i].size(); j++){
+                if(grid[i][j]==1){
+                    int cnt = 0;
+                    dfs(i, j, grid, cnt);
+                    res=std::max(res, cnt);
+                }
+            }
+        }
+        return res;
+    }
+```
