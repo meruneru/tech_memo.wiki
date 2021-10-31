@@ -7,6 +7,7 @@
 #### Application of BFS
 
 2部グラフ、連結成分、およびグラフに存在する最短経路を調べます。
+キューに探索予定ノードをどんどん追加するので、メモリ的には不利だけど、最短経路が求めれる。(DFSを使ってしまうと、全ての探索を完了しないと、どのパスが最短なのか判断できない。)
 
 -   **Shortest Path:** When you are dealing with the unweighted graph i.e. there is no weight on the edges of the graph, then the shortest path from one node to other can be found by using BFS.
 -   **Neighbour places:** While finding some nearest hotel or something else, the GPS of your phone can use BFS for finding the neighbouring nodes.
@@ -28,7 +29,7 @@
 (x, y)をノードと捉えると、グラフ問題として考えることができる。
 
 最短経路を求めるには、BFSを適用すると都合がよい。
-(DFSを使ってしまうと、全ての探索を完了しないと、どのパスが最短なのか判断できない。)
+
 
 幅優先探索を実装するには、新しいノードを訪れるたびに、そのノードから今後探索したい場所を一気にキューに詰め込むと良い。
 
