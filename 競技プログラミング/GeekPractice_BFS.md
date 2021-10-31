@@ -1,0 +1,70 @@
+# GeekPractice BFS
+
+解いた問題の備忘録
+
+[Graph Traversal: Breadth-First Search](https://afteracademy.com/blog/graph-traversal-breadth-first-search)
+
+#### Application of BFS
+
+-   **Shortest Path:** When you are dealing with the unweighted graph i.e. there is no weight on the edges of the graph, then the shortest path from one node to other can be found by using BFS.
+-   **Neighbour places:** While finding some nearest hotel or something else, the GPS of your phone can use BFS for finding the neighbouring nodes.
+-   **Cycle detection:** BFS can be used to detect cycles in a graph. This is possible because in BFS we are maintaining a list of visited nodes.
+-   **Crawlers:** The crawlers in search engine use BFS for directing one page to another. For example, if you are at some page p1 and the page p1 is having the link of page p2 and page p3, then page p2 and p3 are the neighbours of page p1. So, here BFS can be used to crawl the neighbouring pages.
+-   **Finding nodes connected to a particular node:** You can find all the nodes connected to a particular node by using the Breadth-First Search.
+-   **Route finding:** BFS can be used to find if there is a route between two cities or not. Here, the cities are the nodes of the graph and the path between these cities are the edges of the graph.
+
+------
+
+## Knight Walk
+
+[問題](https://practice.geeksforgeeks.org/problems/knight-walk4521/1)
+
+
+### 自分の解法
+
+
+
+```cpp
+// https://www.geeksforgeeks.org/minimum-steps-reach-target-knight/?ref=lbp
+struct Cell{
+    int x, y;
+    int dist;
+    
+    Cell(int x, int y, int dist)
+        :x(x),y(y),dist(dist){
+            ;
+        }
+};
+
+class Solution {
+public:
+    int dir[8][2] = {{2,1},{2,-1},{1,-2},{-1,-2},{-2,1},{-2,-1},{-1,2},{1,2}};
+	
+	int minStepToReachTarget(vector<int>&KnightPos, vector<int>&TargetPos, int N){
+	    vector<vector<bool>> visited(N+1, vector<bool>(N+1, false));
+        
+        queue<Cell> q;
+        
+        q.push(Cell(KnightPos[0], KnightPos[1], 0));
+        visited[KnightPos[0]][KnightPos[1]] = true;
+        
+        while(!q.empty()){
+            Cell t = q.front();
+            q.pop();
+            
+            if(TargetPos[0]==t.x && TargetPos[1]==t.y){
+                return t.dist;
+            }
+            
+            for(int i=0; i<8; i++){
+                int x_ = t.x + dir[i][0];
+                int y_ = t.y + dir[i][1];
+                if(x_>=1 && y_>=1 && x_<=N && y_<=N && visited[x_][y_]==false){
+                    q.push(Cell(x_, y_, t.dist+1));
+                    visited[x_][y_] = true;
+                }
+            }
+        }    	 
+	}       
+};
+```

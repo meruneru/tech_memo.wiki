@@ -6,6 +6,14 @@
 
 [問題](https://practice.geeksforgeeks.org/problems/depth-first-traversal-for-a-graph/1)
 
+```mermaid
+graph TD;
+
+0-->1;
+0-->2;
+0-->3;
+2-->4;
+```
 
 ### 自分の解法
 
