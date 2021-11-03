@@ -239,3 +239,53 @@ graph TD;
         return false;
     }
 ```
+
+## Find the number of islands
+
+[問題](https://practice.geeksforgeeks.org/problems/find-the-number-of-islands/1/)
+
+Grid上の1の塊の個数を数える問題。dfs()を呼ぶと１の塊1個がすべてゼロに置き換わるので、それを何回実行するか数え上げればよい。
+
+```cpp
+    void dfs(int x, int y, vector<vector<char>>& grid){
+        if(x<0 || y<0 || x>=grid.size() || y>=grid[x].size()){
+            return;
+        }
+        
+        if(grid[x][y]=='0'){
+            return;
+        }
+        //for(int i=0; i<grid.size(); i++){
+        //    for(int j=0; j<grid[i].size(); j++){
+        //        cout<<grid[i][j];
+        //    }
+        //    cout<<endl;
+        //}
+        //cout<<"----"<<endl;
+        
+        grid[x][y]='0';
+        
+        int dict[8][2]={{1,1}, {1,-1}, {-1,1}, {-1,-1},
+                        {0,1}, {0,-1}, {1, 0}, {-1,0}};
+        
+        for(int i=0; i<8; i++){
+            dfs(x+dict[i][0], y+dict[i][1], grid);
+        }
+    }
+    // Function to find the number of islands.
+    int numIslands(vector<vector<char>>& grid) {
+        // Code here
+        int res=0;
+        for(int i=0; i<grid.size(); i++){
+            for(int j=0; j<grid[i].size(); j++){
+                if(grid[i][j]=='1'){
+                    dfs(i, j, grid);
+                    res++;
+                }
+            }
+        }
+        return res;
+    }
+};
+
+```
