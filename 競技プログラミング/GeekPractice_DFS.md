@@ -184,3 +184,53 @@ DFSを１回すると１集団すべてをゼロにすることができるの�
         return ret;
     }
 ```
+
+## Detect cycle in an undirected graph
+
+[問題](https://practice.geeksforgeeks.org/problems/detect-cycle-in-an-undirected-graph/1)
+
+```mermaid
+graph TD;
+
+0---1;
+1---2;
+2---3;
+3---4;
+4---1;
+```
+
+グラフにループがあるか判定する問題。
+
+1. 初めて訪れるノードの場合、DFSでどんどん深堀していく
+2. 1度訪れたことがあるノートの場合、自分がそのノードに遷移する直前に居たルート(parent)
+
+
+```cpp
+  bool dfs(int num, vector<int> adj[], vector<bool>& visit, int parent){
+      visit[num]=true;
+      for(int i: adj[num]){
+          if(visit[i]==false){
+            if(dfs(i, adj, visit, num)) {
+                return true;
+            }
+          }
+          else if(visit[i] && i!=parent){
+              // Loop Detect!
+              return true;
+          }
+      }
+      return false;
+  }
+  
+    // Function to detect cycle in an undirected graph.
+    bool isCycle(int V, vector<int> adj[]) {
+        vector<bool> visit(V, false);
+
+        for(int i=0; i<V; i++){
+            if(visit[i]==false && dfs(i, adj, visit, -1)){
+                return true;
+            }
+        }
+        return false;
+    }
+```
