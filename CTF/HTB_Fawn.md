@@ -1,4 +1,4 @@
-# Machine - Meow
+# Machine - Fawn
 
 イントロのマシン
 
