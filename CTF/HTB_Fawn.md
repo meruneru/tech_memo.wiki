@@ -7,32 +7,35 @@
 telnetが空いていることがわかった
 
 ```text
-└──╼ $nmap -sV 10.129.185.217
-Starting Nmap 7.91 ( https://nmap.org ) at 2021-11-11 12:32 UTC
-Nmap scan report for 10.129.185.217
+─[htb-meruneru@htb-ykzqvvjuwj]─[~]
+└──╼ $nmap -sV -sC -Pn  10.129.69.179
+Host discovery disabled (-Pn). All addresses will be marked 'up' and scan times will be slower.
+Starting Nmap 7.91 ( https://nmap.org ) at 2021-11-11 13:07 UTC
+Nmap scan report for 10.129.69.179
 Host is up (0.18s latency).
-Not shown: 980 closed ports
-PORT      STATE    SERVICE       VERSION
-23/tcp    open     telnet        Linux telnetd
-79/tcp    filtered finger
-280/tcp   filtered http-mgmt
-543/tcp   filtered klogin
-765/tcp   filtered webster
-1042/tcp  filtered afrog
-1097/tcp  filtered sunclustermgr
-1183/tcp  filtered llsurfup-http
-1688/tcp  filtered nsjtp-data
-2008/tcp  filtered conf
-2046/tcp  filtered sdfunc
-3737/tcp  filtered xpanel
-3851/tcp  filtered spectraport
-4446/tcp  filtered n1-fwp
-5962/tcp  filtered unknown
-7201/tcp  filtered dlip
-7778/tcp  filtered interwise
-9080/tcp  filtered glrpc
-10001/tcp filtered scp-config
-49175/tcp filtered unknown
+Not shown: 999 closed ports
+PORT   STATE SERVICE VERSION
+21/tcp open  ftp     vsftpd 3.0.3
+| ftp-anon: Anonymous FTP login allowed (FTP code 230)
+|_-rw-r--r--    1 0        0              32 Jun 04 02:25 flag.txt
+| ftp-syst: 
+|   STAT: 
+| FTP server status:
+|      Connected to ::ffff:10.10.14.218
+|      Logged in as ftp
+|      TYPE: ASCII
+|      No session bandwidth limit
+|      Session timeout in seconds is 300
+|      Control connection is plain text
+|      Data connections will be plain text
+|      At session startup, client count was 4
+|      vsFTPd 3.0.3 - secure, fast, stable
+|_End of status
+Service Info: OS: Unix
+
+Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+Nmap done: 1 IP address (1 host up) scanned in 19.72 seconds
+
 ```
 
 ## Access
