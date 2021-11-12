@@ -4,7 +4,7 @@
 
 ## port scan
 
-telnetが空いていることがわかった
+ポート445つまりSMBが空いている。
 
 ```text
 ─[htb-meruneru@htb-4ygdk8b8dx]─[~]
@@ -36,8 +36,9 @@ Nmap done: 1 IP address (1 host up) scanned in 21.46 seconds
 
 ## Access
 
-IDはrootで入れた。flag.txtはホームディレクトリにあって、
-root権限なのでそのまま取れた。
+anonymousで入れた。
+
+
 
 ```text
 ┌─[htb-meruneru@htb-4ygdk8b8dx]─[~]
