@@ -60,24 +60,12 @@ Nmap done: 1 IP address (1 host up) scanned in 20.91 seconds
 
 ## Access
 
-anonymousで入れた。
-
-
+Administratorとして、RDPでログインできる。
+下記コマンドでWindows画面が出てきてflag.txtがある。
 
 ```text
 ┌─[htb-meruneru@htb-4ygdk8b8dx]─[~]
-└──╼ $xfreerdp \v:10.129.185.113
-[14:34:34:341] [17808:17808] [WARN][com.freerdp.client.common.cmdline] - Using deprecated command-line interface!
-[14:34:34:345] [17808:17808] [WARN][com.freerdp.client.common.compatibility] - v -> /v:v
-[14:34:34:345] [17808:17808] [WARN][com.freerdp.client.common.compatibility] -  /port:10
-[14:34:34:345] [17808:17808] [WARN][com.freerdp.client.common.compatibility] - 
-[14:34:34:346] [17808:17835] [INFO][com.freerdp.core] - freerdp_connect:freerdp_set_last_error_ex resetting error state
-[14:34:34:346] [17808:17835] [INFO][com.freerdp.client.common.cmdline] - loading channelEx rdpdr
-[14:34:34:346] [17808:17835] [INFO][com.freerdp.client.common.cmdline] - loading channelEx rdpsnd
-[14:34:34:346] [17808:17835] [INFO][com.freerdp.client.common.cmdline] - loading channelEx cliprdr
-[14:34:34:346] [17808:17835] [INFO][com.freerdp.client.x11] - No user name set. - Using login name: root
-[14:34:34:667] [17808:17835] [INFO][com.freerdp.primitives] - primitives autodetect, using optimized
-[14:34:34:694] [17808:17835] [ERROR][com.freerdp.core] - freerdp_tcp_is_hostname_resolvable:freerdp_set_last_error_ex ERRCONNECT_DNS_NAME_NOT_FOUND [0x00020005]
+└──╼ $xfreerdp /v:10.129.185.113 /cert:ignore /u:Administrator
 
 
 ```
