@@ -66,31 +66,18 @@ anonymousで入れた。
 
 ```text
 ┌─[htb-meruneru@htb-4ygdk8b8dx]─[~]
-└──╼ $smbclient -L 10.129.185.108 
-Enter WORKGROUP\htb-meruneru's password: 
+└──╼ $xfreerdp \v:10.129.185.113
+[14:34:34:341] [17808:17808] [WARN][com.freerdp.client.common.cmdline] - Using deprecated command-line interface!
+[14:34:34:345] [17808:17808] [WARN][com.freerdp.client.common.compatibility] - v -> /v:v
+[14:34:34:345] [17808:17808] [WARN][com.freerdp.client.common.compatibility] -  /port:10
+[14:34:34:345] [17808:17808] [WARN][com.freerdp.client.common.compatibility] - 
+[14:34:34:346] [17808:17835] [INFO][com.freerdp.core] - freerdp_connect:freerdp_set_last_error_ex resetting error state
+[14:34:34:346] [17808:17835] [INFO][com.freerdp.client.common.cmdline] - loading channelEx rdpdr
+[14:34:34:346] [17808:17835] [INFO][com.freerdp.client.common.cmdline] - loading channelEx rdpsnd
+[14:34:34:346] [17808:17835] [INFO][com.freerdp.client.common.cmdline] - loading channelEx cliprdr
+[14:34:34:346] [17808:17835] [INFO][com.freerdp.client.x11] - No user name set. - Using login name: root
+[14:34:34:667] [17808:17835] [INFO][com.freerdp.primitives] - primitives autodetect, using optimized
+[14:34:34:694] [17808:17835] [ERROR][com.freerdp.core] - freerdp_tcp_is_hostname_resolvable:freerdp_set_last_error_ex ERRCONNECT_DNS_NAME_NOT_FOUND [0x00020005]
 
-	Sharename       Type      Comment
-	---------       ----      -------
-	ADMIN$          Disk      Remote Admin
-	C$              Disk      Default share
-	IPC$            IPC       Remote IPC
-	WorkShares      Disk     
-
-┌─[✗]─[htb-meruneru@htb-4ygdk8b8dx]─[~]
-└──╼ $smbclient  //10.129.185.108/WorkShares
-Enter WORKGROUP\htb-meruneru's password: 
-Try "help" to get a list of possible commands.
-smb: \> 
-smb: \> ls
-  .                                   D        0  Mon Mar 29 08:22:01 2021
-  ..                                  D        0  Mon Mar 29 08:22:01 2021
-  Amy.J                               D        0  Mon Mar 29 09:08:24 2021
-  James.P                             D        0  Thu Jun  3 08:38:03 2021
-
-smb: \> get Amy.J\worknotes.txt 
-getting file \Amy.J\worknotes.txt of size 94 as Amy.J\worknotes.txt (0.3 KiloBytes/sec) (average 0.3 KiloBytes/sec)
-smb: \> get James.P\flag.txt 
-getting file \James.P\flag.txt of size 32 as James.P\flag.txt (0.1 KiloBytes/sec) (average 0.2 KiloBytes/sec)
-smb: \> 
 
 ```
