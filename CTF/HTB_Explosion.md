@@ -1,4 +1,4 @@
-# Machine - Dancing
+# Machine - Explosion
 
 イントロのマシン
 
