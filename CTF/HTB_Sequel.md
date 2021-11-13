@@ -36,64 +36,12 @@ Nmap done: 1 IP address (1 host up) scanned in 203.11 seconds
 ```
 
 ## Enumulation
-
-#gobuster で探索してみたが、怪しいフォルダやファイルは無かった。
-
-```text
-lq[htb-meruneru@htb-zs1gibg6pb]q[~]
-mqqq $gobuster dir -u 10.129.182.193 -w /opt/useful/SecLists/Discovery/Web-Content/directory-list-2.3-small.txt
-===============================================================
-Gobuster v3.1.0
-by OJ Reeves (@TheColonial) & Christian Mehlmauer (@firefart)
-===============================================================
-[+] Url:                     http://10.129.182.193
-[+] Method:                  GET
-[+] Threads:                 10
-[+] Wordlist:                /opt/useful/SecLists/Discovery/Web-Content/directory-list-2.3-small.txt
-[+] Negative Status codes:   404
-[+] User Agent:              gobuster/3.1.0
-[+] Timeout:                 10s
-===============================================================
-2021/11/13 01:16:54 Starting gobuster in directory enumeration mode
-===============================================================
-/images               (Status: 301) [Size: 317] [--> http://10.129.182.193/images/]
-/css                  (Status: 301) [Size: 314] [--> http://10.129.182.193/css/]
-/js                   (Status: 301) [Size: 313] [--> http://10.129.182.193/js/]
-/vendor               (Status: 301) [Size: 317] [--> http://10.129.182.193/vendor/]
-/fonts                (Status: 301) [Size: 316] [--> http://10.129.182.193/fonts/]
-
-===============================================================
-2021/11/13 01:28:24 Finished
-===============================================================
-```
+特になし
 
 ## Access
 
-ブラウザで```http://10.129.182.193```にアクセスするとログインページが開いた。
-ID/PWにadminやrootやguest等を試してみたが入れず。
 
 ```text
-admin:admin
-guest:guest
-user:user
-root:root
-administrator:password
-```
-
-### SQL Injection
-
-username , passwordはサーバ側のPHP等で処理されてSQL DBからデータ取得できるかどうかでログイン成功/失敗を見ているのではないか？という推測すると、
-#SQLInjection を試し見る。
-
-下記のようなコードを想定して攻撃してみる。
-```php
-$sql="SELECT * FROM users WHERE username='$username' AND password='$password'";
-```
-
-selectで1件一致していればログイン成功とみなすロジックだったので、無事にログイン成功した。
-ログイン画面にフラグがあった。
-```text
-username: admin '#
-password: tekitou
+$mysql -u root -h 10.129.182.210
 ```
 
