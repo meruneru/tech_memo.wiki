@@ -34,15 +34,45 @@ Nmap done: 1 IP address (1 host up) scanned in 10.15 seconds
 
 ## Enumulation
 
-gobusterで探索すると、admin.phpが見つかった。
-なお、wordlistがどこにあるか最初は分からなったが、locateコマンドで探した。
-
+gobusterで探索してみたが、怪しいフォルダやファイルは無かった。
 
 ```text
+lq[htb-meruneru@htb-zs1gibg6pb]q[~]
+mqqq $gobuster dir -u 10.129.182.193 -w /opt/useful/SecLists/Discovery/Web-Content/directory-list-2.3-small.txt
+===============================================================
+Gobuster v3.1.0
+by OJ Reeves (@TheColonial) & Christian Mehlmauer (@firefart)
+===============================================================
+[+] Url:                     http://10.129.182.193
+[+] Method:                  GET
+[+] Threads:                 10
+[+] Wordlist:                /opt/useful/SecLists/Discovery/Web-Content/directory-list-2.3-small.txt
+[+] Negative Status codes:   404
+[+] User Agent:              gobuster/3.1.0
+[+] Timeout:                 10s
+===============================================================
+2021/11/13 01:16:54 Starting gobuster in directory enumeration mode
+===============================================================
+/images               (Status: 301) [Size: 317] [--> http://10.129.182.193/images/]
+/css                  (Status: 301) [Size: 314] [--> http://10.129.182.193/css/]
+/js                   (Status: 301) [Size: 313] [--> http://10.129.182.193/js/]
+/vendor               (Status: 301) [Size: 317] [--> http://10.129.182.193/vendor/]
+/fonts                (Status: 301) [Size: 316] [--> http://10.129.182.193/fonts/]
 
+===============================================================
+2021/11/13 01:28:24 Finished
+===============================================================
 ```
 
 ## Access
 
-ブラウザで```http://10.129.185.121/admin.php```にアクセス。
-ID/PWはadminで入ると、フラグが表示されていた。
+ブラウザで```http://10.129.182.193```にアクセスするとログインページが開いた。
+ID/PWにadminやrootやguest等を試してみたが入れず。
+
+```text
+admin:admin
+guest:guest
+user:user
+root:root
+administrator:password
+```
