@@ -76,3 +76,6 @@ user:user
 root:root
 administrator:password
 ```
+
+### SQL Injection
+
