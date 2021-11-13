@@ -11,8 +11,8 @@ SQLのマシン。
 
 ## port scan
 
-ポート80は、HTTPサーバ。
-ポート443はHTTPSだが、開いてない。
+#ポート80 は、#HTTPサーバ。
+#ポート443 はHTTPSだが、開いてない。
 
 ```text
 mqqq $nmap -sV -sC -Pn 10.129.182.193
@@ -34,7 +34,7 @@ Nmap done: 1 IP address (1 host up) scanned in 10.15 seconds
 
 ## Enumulation
 
-gobusterで探索してみたが、怪しいフォルダやファイルは無かった。
+#gobuster で探索してみたが、怪しいフォルダやファイルは無かった。
 
 ```text
 lq[htb-meruneru@htb-zs1gibg6pb]q[~]
@@ -78,4 +78,19 @@ administrator:password
 ```
 
 ### SQL Injection
+
+username , passwordはサーバ側のPHP等で処理されてSQL DBからデータ取得できるかどうかでログイン成功/失敗を見ているのではないか？という推測すると、
+#SQLInjection を試し見る。
+
+下記のようなコードを想定して攻撃してみる。
+```php
+$sql="SELECT * FROM users WHERE username='$username' AND password='$password'";
+```
+
+selectで1件一致していればログイン成功とみなすロジックだったので、無事にログイン成功した。
+ログイン画面にフラグがあった。
+```text
+username: admin '#
+password: tekitou
+```
 

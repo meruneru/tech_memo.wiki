@@ -2,19 +2,19 @@
 
 イントロのマシン
 
-VPNのマシン。
+#RDP のマシン。
 
 
 ## RDP Software
 
 > What is the name of the tool that we can use to initiate a desktop projection to our host using the terminal?
 
-xfreedpというソフトらしい。
+#xfreedp というソフトらしい。
 
 
 ## port scan
 
-ポート3389は、WindowsのRDPサービス
+#ポート3389 は、WindowsのRDPサービス
 
 ```text
 ┌─[✗]─[htb-meruneru@htb-4ygdk8b8dx]─[~]

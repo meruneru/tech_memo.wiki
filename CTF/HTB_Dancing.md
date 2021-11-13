@@ -4,7 +4,7 @@
 
 ## port scan
 
-ポート445つまりSMBが空いている。
+#ポート445 つまり #SMB が空いている。
 
 ```text
 ─[htb-meruneru@htb-4ygdk8b8dx]─[~]
@@ -37,8 +37,6 @@ Nmap done: 1 IP address (1 host up) scanned in 21.46 seconds
 ## Access
 
 anonymousで入れた。
-
-
 
 ```text
 ┌─[htb-meruneru@htb-4ygdk8b8dx]─[~]

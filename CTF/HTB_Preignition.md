@@ -10,7 +10,7 @@ WEBのマシン。
 web enumerationでディレクトリを探索すること。
 最重要スキルとのこと。
 
-ツールとしては、gobusterが有名。
+ツールとしては、 #gobuster が有名。
 
 ## port scan
 

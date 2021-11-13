@@ -4,7 +4,7 @@
 
 ## port scan
 
-telnetが空いていることがわかった
+#telnet が空いていることがわかった
 
 ```text
 └──╼ $nmap -sV 10.129.185.217

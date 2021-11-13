@@ -4,7 +4,7 @@
 
 ## port scan
 
-telnetが空いていることがわかった
+#telnet が空いていることがわかった
 
 ```text
 ─[htb-meruneru@htb-ykzqvvjuwj]─[~]
