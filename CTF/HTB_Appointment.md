@@ -39,46 +39,6 @@ gobusterで探索すると、admin.phpが見つかった。
 
 
 ```text
-─[✗]─[htb-meruneru@htb-4ygdk8b8dx]─[~]
-└──╼ $locate common.txt
-locate: warning: database ‘/var/cache/locate/locatedb’ is more than 8 days old (actual age is 197.4 days)
-/etc/theHarvester/wordlists/general/common.txt
-/opt/pycharm-community/plugins/python-ce/helpers/typeshed/tests/stubtest_whitelists/py3_common.txt
-/opt/useful/SecLists/Discovery/Web-Content/common.txt
-/opt/useful/SecLists/Passwords/Common-Credentials/10k-most-common.txt
-/usr/share/dirb/wordlists/common.txt
-/usr/share/dirb/wordlists/extensions_common.txt
-/usr/share/dirb/wordlists/mutations_common.txt
-/usr/share/metasploit-framework/data/wordlists/http_owa_common.txt
-/usr/share/metasploit-framework/data/wordlists/sap_common.txt
-/usr/share/wfuzz/wordlist/general/common.txt
-/usr/share/wfuzz/wordlist/general/extensions_common.txt
-/usr/share/wfuzz/wordlist/general/mutations_common.txt
-┌─[htb-meruneru@htb-4ygdk8b8dx]─[~]
-└──╼ $gobuster dir -u 10.129.185.121 -w /opt/useful/SecLists/Discovery/Web-Content/common.txt
-
-===============================================================
-Gobuster v3.1.0
-by OJ Reeves (@TheColonial) & Christian Mehlmauer (@firefart)
-===============================================================
-[+] Url:                     http://10.129.185.121
-[+] Method:                  GET
-[+] Threads:                 10
-[+] Wordlist:                /opt/useful/SecLists/Discovery/Web-Content/common.txt
-[+] Negative Status codes:   404
-[+] User Agent:              gobuster/3.1.0
-[+] Timeout:                 10s
-===============================================================
-2021/11/12 14:59:15 Starting gobuster in directory enumeration mode
-===============================================================
-
-Progress: 91 / 4653 (1.96%)
-Progress: 161 / 4653 (3.46%)
-/admin.php            (Status: 200) [Size: 999]
-                                               
-===============================================================
-2021/11/12 14:59:53 Finished
-===============================================================
 
 ```
 
