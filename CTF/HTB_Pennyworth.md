@@ -2,6 +2,7 @@
 
 イントロのマシン
  
+ CIA(Confidentiality Integrity Availability)
 
 ## port scan
 
