@@ -2,7 +2,8 @@
 
 イントロのマシン
 
-#PHP の問題。 
+名前解決に関する問題。
+#/etc/hosts でvirtual host nameを設定すると名前解決できる。
 
 ## port scan
 
@@ -43,8 +44,7 @@ Nmap done: 1 IP address (1 host up) scanned in 34.53 seconds
 
 
 ```text
-┌──(kali㉿kali)-[~/htb/Crocodile]
-└─$ gobuster dir  crocodile.htb -w ~/wordlist/common.txt                                     
+           
 ```
 
 ## Access
