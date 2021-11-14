@@ -6,7 +6,7 @@
 
 ## port scan
 
-#ポート8080  #httpd 
+#ポート8080  #httpd が空いている。
 
 ```text
 ┌──(kali㉿kali)-[~/htb/pennyworth]
@@ -31,71 +31,35 @@ Nmap done: 1 IP address (1 host up) scanned in 28.98 seconds
 
 ## Enumulation
 
+ポート8080を指定して探してみたが、エラーで終わった。
+情報なし。
+
 ```text
-┌──(kali㉿kali)-[~/htb/Crocodile]
-└─$ gobuster dir  crocodile.htb -w ~/wordlist/common.txt                                     
+┌──(kali㉿kali)-[~/htb/pennyworth]
+└─$ gobuster dir -u  http://pennyworth.htb:8080 -w ~/wordlist/common.txt                                                          1 ⨯
+===============================================================
+Gobuster v3.1.0
+by OJ Reeves (@TheColonial) & Christian Mehlmauer (@firefart)
+===============================================================
+[+] Url:                     http://pennyworth.htb:8080
+[+] Method:                  GET
+[+] Threads:                 10
+[+] Wordlist:                /home/kali/wordlist/common.txt
+[+] Negative Status codes:   404
+[+] User Agent:              gobuster/3.1.0
+[+] Timeout:                 10s
+===============================================================
+2021/11/13 22:47:33 Starting gobuster in directory enumeration mode
+===============================================================
+Error: the server returns a status code that matches the provided options for non existing urls. http://pennyworth.htb:8080/0acd565a-361d-45d8-9147-578eda737cbc => 403 (Length: 613). To continue please exclude the status code, the length or use the --wildcard switch                                
 ```
 
 
 ## Access
 
-FTPに繋いでみる。
+ブラウザにログインしてみると、Jenkinsが動いていた。
 
-```text
-┌──(kali㉿kali)-[~/htb/Crocodile]
-└─$ ftp crocodile.htb                                                         
-```
-
-MySQLに繋いでみる。
-```text
-$mysql -u root -h 10.129.182.210
-```
-
-RemoteDesctopに繋いでみる。
-```text
-┌─[htb-meruneru@htb-4ygdk8b8dx]─[~]
-└──╼ $xfreerdp /v:10.129.185.113 /cert:ignore /u:Administrator
-```
-
-SMBに繋いでみる。
-```text
-┌─[htb-meruneru@htb-4ygdk8b8dx]─[~]
-└──╼ $smbclient -L 10.129.185.108 
-Enter WORKGROUP\htb-meruneru's password: 
-
-	Sharename       Type      Comment
-	---------       ----      -------
-	ADMIN$          Disk      Remote Admin
-	C$              Disk      Default share
-	IPC$            IPC       Remote IPC
-	WorkShares      Disk     
-
-┌─[✗]─[htb-meruneru@htb-4ygdk8b8dx]─[~]
-└──╼ $smbclient  //10.129.185.108/WorkShares
-Enter WORKGROUP\htb-meruneru's password: 
-Try "help" to get a list of possible commands.
-smb: \> 
-smb: \> ls
-  .                                   D        0  Mon Mar 29 08:22:01 2021
-  ..                                  D        0  Mon Mar 29 08:22:01 2021
-  Amy.J                               D        0  Mon Mar 29 09:08:24 2021
-  James.P                             D        0  Thu Jun  3 08:38:03 2021
-
-smb: \> get Amy.J\worknotes.txt 
-getting file \Amy.J\worknotes.txt of size 94 as Amy.J\worknotes.txt (0.3 KiloBytes/sec) (average 0.3 KiloBytes/sec)
-smb: \> get James.P\flag.txt 
-getting file \James.P\flag.txt of size 32 as James.P\flag.txt (0.1 KiloBytes/sec) (average 0.2 KiloBytes/sec)
-smb: \> 
-
-```
-
-ブラウザにログインして、ログイン画面でSQL Injectionしてみる。
-```text
-username: admin '#
-password: tekitou
-```
-
-ブラウザにログインして、それっぽいID/PWで試し見る
+それっぽいID/PWで試し見る
 ```text
 admin:admin
 guest:guest
