@@ -86,8 +86,19 @@ GlzdA%2C%2C/]
 
 ## Access
 
-ブラウザにログインして、ログイン画面でSQL Injectionしてみる。
+```http://ignition.htb/admin```にブラウザにログインして、ログイン画面でSQL Injectionしてみるが、ダメだった。
+
+[The top 10 most common passwords list 2021](https://cybernews.com/best-password-managers/most-common-passwords/) を試し見ると、
+797d6c988d9dc5865e010b9410f247e0
 ```text
-username: admin '#
-password: tekitou
+123456
+123456789
+qwerty
+password
+12345
+qwerty123
+1q2w3e
+12345678
+111111
+1234567890
 ```
