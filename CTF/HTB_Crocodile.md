@@ -46,7 +46,48 @@ Nmap done: 1 IP address (1 host up) scanned in 23.66 seconds
 ```
 
 ## Enumulation
-特になし
+
+問題文にPHPと書いてあったので、php拡張子を指定しみた。
+```text
+┌──(kali㉿kali)-[~/htb/Crocodile]
+└─$ gobuster dir -x php -u crocodile.htb -w ~/wordlist/common.txt                                                                  1 ⨯
+===============================================================
+Gobuster v3.1.0
+by OJ Reeves (@TheColonial) & Christian Mehlmauer (@firefart)
+===============================================================
+[+] Url:                     http://crocodile.htb
+[+] Method:                  GET
+[+] Threads:                 10
+[+] Wordlist:                /home/kali/wordlist/common.txt
+[+] Negative Status codes:   404
+[+] User Agent:              gobuster/3.1.0
+[+] Extensions:              php
+[+] Timeout:                 10s
+===============================================================
+2021/11/13 19:10:24 Starting gobuster in directory enumeration mode
+===============================================================
+/.hta                 (Status: 403) [Size: 278]
+/.hta.php             (Status: 403) [Size: 278]
+/.htaccess            (Status: 403) [Size: 278]
+/.htpasswd.php        (Status: 403) [Size: 278]
+/.htaccess.php        (Status: 403) [Size: 278]
+/.htpasswd            (Status: 403) [Size: 278]
+/assets               (Status: 301) [Size: 315] [--> http://crocodile.htb/assets/]
+/config.php           (Status: 200) [Size: 0]                                     
+/css                  (Status: 301) [Size: 312] [--> http://crocodile.htb/css/]   
+/dashboard            (Status: 301) [Size: 318] [--> http://crocodile.htb/dashboard/]
+/fonts                (Status: 301) [Size: 314] [--> http://crocodile.htb/fonts/]    
+/index.html           (Status: 200) [Size: 58565]                                    
+/js                   (Status: 301) [Size: 311] [--> http://crocodile.htb/js/]       
+/login.php            (Status: 200) [Size: 1577]                                     
+/logout.php           (Status: 302) [Size: 0] [--> login.php]                        
+/server-status        (Status: 403) [Size: 278]                                      
+                                                                                     
+===============================================================
+2021/11/13 19:13:04 Finished
+===============================================================
+
+```
 
 ## Access
 
