@@ -103,3 +103,11 @@ Supersecretpassword1
 rKXM59ESxesUFHAd
 
 ```
+
+良い感じのIDとパスワードがある。
+これを使ってFTPでログインしてみても、良い情報は得られないとのこと。
+
+## Webサーバの脆弱性を探す
+
+#Wappalyzer というブラウザプラグインで探す。
+
