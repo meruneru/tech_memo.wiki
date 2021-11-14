@@ -77,3 +77,26 @@ smb: \>
 username: admin '#
 password: tekitou
 ```
+
+ブラウザにログインして、それっぽいID/PWで試し見る
+```text
+admin:admin
+guest:guest
+user:user
+root:root
+administrator:password
+```
+
+[The top 10 most common passwords list 2021](https://cybernews.com/best-password-managers/most-common-passwords/) を試し見る。
+```text
+123456
+123456789
+qwerty
+password
+12345
+qwerty123
+1q2w3e
+12345678
+111111
+1234567890
+```
