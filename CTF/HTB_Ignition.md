@@ -2,8 +2,7 @@
 
 イントロのマシン
 
-名前解決に関する問題。
-#/etc/hosts でvirtual host nameを設定すると名前解決できる。
+ログインIDとパスワードを推測する必要がある問題
 
 ## port scan
 
@@ -88,8 +87,11 @@ GlzdA%2C%2C/]
 
 ```http://ignition.htb/admin```にブラウザにログインして、ログイン画面でSQL Injectionしてみるが、ダメだった。
 
+#Magento というCMSを使っていて、6回間違うとログインがロックされてしまうため、ID/PWのBrute Forceアタックはできない。
+
 [The top 10 most common passwords list 2021](https://cybernews.com/best-password-managers/most-common-passwords/) を試し見ると、
-797d6c988d9dc5865e010b9410f247e0
+```admin:qwerty123```でログインできた。
+
 ```text
 123456
 123456789
