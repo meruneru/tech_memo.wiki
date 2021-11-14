@@ -86,3 +86,58 @@ qwerty123
 
 
 ```Jenkins 2.289.1```が動いていることが分かった。
+
+
+## mfsconsole
+
+https://book.hacktricks.xyz/pentesting/pentesting-web/jenkins#code-execution
+
+jenkinsを使っていることが分かっていると、
+mfsconsoleで攻撃できるらしい・・・？
+
+```
+msf6 > use auxiliary/scanner/http/jenkins_enum 
+
+msf6 auxiliary(scanner/http/jenkins_enum) > show options
+Module options (auxiliary/scanner/http/jenkins_enum):
+   Name       Current Setting  Required  Description
+   ----       ---------------  --------  -----------
+   Proxies                     no        A proxy chain of format type:host:port[,type:host:port][...]
+   RHOSTS                      yes       The target host(s), see https://github.com/rapid7/metasploit-framework/wiki/Using-Metasploi
+                                         t
+   RPORT      80               yes       The target port (TCP)
+   SSL        false            no        Negotiate SSL/TLS for outgoing connections
+   TARGETURI  /jenkins/        yes       The path to the Jenkins-CI application
+   THREADS    1                yes       The number of concurrent threads (max one per host)
+   VHOST                       no        HTTP server virtual host
+
+msf6 auxiliary(scanner/http/jenkins_enum) > set RHOSTS pennyworth.htb
+RHOSTS => pennyworth.htb
+msf6 auxiliary(scanner/http/jenkins_enum) > set RPORT 8080
+RPORT => 8080
+msf6 auxiliary(scanner/http/jenkins_enum) > show options
+
+Module options (auxiliary/scanner/http/jenkins_enum):
+
+   Name       Current Setting  Required  Description
+   ----       ---------------  --------  -----------
+   Proxies                     no        A proxy chain of format type:host:port[,type:host:port][...]
+   RHOSTS     pennyworth.htb   yes       The target host(s), see https://github.com/rapid7/metasploit-framework/wiki/Using-Metasploi
+                                         t
+   RPORT      8080             yes       The target port (TCP)
+   SSL        false            no        Negotiate SSL/TLS for outgoing connections
+   TARGETURI  /jenkins/        yes       The path to the Jenkins-CI application
+   THREADS    1                yes       The number of concurrent threads (max one per host)
+   VHOST                       no        HTTP server virtual host
+  
+msf6 auxiliary(scanner/http/jenkins_enum) > run
+
+[+] 10.129.70.75:8080     - Jenkins Version 2.289.1
+[*] /jenkins/script restricted (403)
+[*] /jenkins/view/All/newJob restricted (403)
+[*] /jenkins/asynchPeople/ restricted (403)
+[*] /jenkins/systemInfo restricted (403)
+[*] Scanned 1 of 1 hosts (100% complete)
+[*] Auxiliary module execution completed
+
+```
