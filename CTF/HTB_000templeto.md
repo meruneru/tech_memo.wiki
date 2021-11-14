@@ -2,14 +2,13 @@
 
 イントロのマシン
 
-#PHP の問題。 
 
 ## port scan
 
 #ポート80 は #httpd 
 
 ```text
-
+nmap -sV -sC -Pn xxx.htb
 ```
 
 ## Enumulation
@@ -17,7 +16,7 @@
 
 ```text
 ┌──(kali㉿kali)-[~/htb/Crocodile]
-└─$ gobuster dir  crocodile.htb -w ~/wordlist/common.txt                                     
+└─$ gobuster dir -u crocodile.htb -w ~/wordlist/common.txt                                     
 ```
 
 ## Access
