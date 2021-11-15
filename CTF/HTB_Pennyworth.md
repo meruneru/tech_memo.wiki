@@ -57,7 +57,7 @@ Error: the server returns a status code that matches the provided options for no
 
 ## Access
 
-ブラウザにログインしてみると、Jenkinsが動いていた。
+ブラウザにログインしてみると、#Jenkinsが動いていた。
 
 それっぽいID/PWで試し見る
 ```text
@@ -87,8 +87,7 @@ qwerty123
 
 ```Jenkins 2.289.1```が動いていることが分かった。
 
-
-## mfsconsole
+## 別解 mfsconsole
 
 https://book.hacktricks.xyz/pentesting/pentesting-web/jenkins#code-execution
 
@@ -141,3 +140,9 @@ msf6 auxiliary(scanner/http/jenkins_enum) > run
 [*] Auxiliary module execution completed
 
 ```
+
+## 参考
+
+Jenkinsのバージョン番号から、世の中に知られている脆弱性が無いか調査するのも大切とのこと。
+下記に重要なJnekinsの攻撃手法の情報アリ
+https://github.com/gquere/pwn_jenkins
