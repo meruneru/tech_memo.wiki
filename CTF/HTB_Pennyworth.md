@@ -57,7 +57,7 @@ Error: the server returns a status code that matches the provided options for no
 
 ## Access
 
-ブラウザにログインしてみると、#Jenkinsが動いていた。
+ブラウザにログインしてみると、 #Jenkins が動いていた。
 
 それっぽいID/PWで試し見る
 ```text
@@ -91,8 +91,8 @@ qwerty123
 
 https://book.hacktricks.xyz/pentesting/pentesting-web/jenkins#code-execution
 
-jenkinsを使っていることが分かっていると、
-mfsconsoleで攻撃できるらしい・・・？
+#jenkins を使っていることが分かっていると、
+#mfsconsole で攻撃できるらしい・・・？
 
 ```
 msf6 > use auxiliary/scanner/http/jenkins_enum 
