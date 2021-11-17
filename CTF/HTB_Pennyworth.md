@@ -89,6 +89,8 @@ qwerty123
 
 ## Reverse shell
 
+[Jenkins上でコマンド実行する方法](https://book.hacktricks.xyz/pentesting/pentesting-web/jenkins#code-execution)が記載されている。
+
 Jenkinsでは #Grovy Scriptを実行できるため、
 Jenkinsサーバ側で #Reverseshell スクリプトを実行して、
 ローカルマシン側で #netcat でリッスンさせる。
