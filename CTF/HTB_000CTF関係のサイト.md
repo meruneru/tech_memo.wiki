@@ -1,0 +1,12 @@
+# CTF関係のサイト
+
+[Hack Tricks](https://book.hacktricks.xyz/)
+[Reverse Shell Cheat Sheet](https://github.com/swisskyrepo/PayloadsAllTheThings/blob/master/Methodology%20and%20Resources/Reverse%20Shell%20Cheatsheet.md)  
+# セキュリティ一般
+
+[OWASP Top 10 Web Application Security Risks](https://owasp.org/www-project-top-ten/) 
+
+[The top 10 most common passwords list 2021](https://cybernews.com/best-password-managers/most-common-passwords/) 
+
+## Jenkins
+[github.com/gquere/pwn_jenkins](https://github.com/gquere/pwn_jenkins)
