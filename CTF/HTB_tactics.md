@@ -55,22 +55,10 @@ Enter WORKGROUP\administrator's password:
         IPC$            IPC       Remote IPC
 SMB1 disabled -- no workgroup available
 
-┌─[✗]─[htb-meruneru@htb-4ygdk8b8dx]─[~]
-└──╼ $smbclient  //10.129.185.108/WorkShares
-Enter WORKGROUP\htb-meruneru's password: 
-Try "help" to get a list of possible commands.
-smb: \> 
-smb: \> ls
-  .                                   D        0  Mon Mar 29 08:22:01 2021
-  ..                                  D        0  Mon Mar 29 08:22:01 2021
-  Amy.J                               D        0  Mon Mar 29 09:08:24 2021
-  James.P                             D        0  Thu Jun  3 08:38:03 2021
-
-smb: \> get Amy.J\worknotes.txt 
-getting file \Amy.J\worknotes.txt of size 94 as Amy.J\worknotes.txt (0.3 KiloBytes/sec) (average 0.3 KiloBytes/sec)
-smb: \> get James.P\flag.txt 
-getting file \James.P\flag.txt of size 32 as James.P\flag.txt (0.1 KiloBytes/sec) (average 0.2 KiloBytes/sec)
-smb: \> 
+┌──(kali㉿kali)-[~/Downloads]                                                 
+└─$ smbclient //10.129.59.47/ADMIN$  -U administrator                                                                              1 ⨯
+Enter WORKGROUP\administrator's password:                                                                                              
+Try "help" to get a list of possible commands. 
 
 ```
 
