@@ -2,6 +2,8 @@
 
 [Hack Tricks](https://book.hacktricks.xyz/)
 [Reverse Shell Cheat Sheet](https://github.com/swisskyrepo/PayloadsAllTheThings/blob/master/Methodology%20and%20Resources/Reverse%20Shell%20Cheatsheet.md)  
+
+[impacket](https://www.secureauth.com/labs/open-source-tools/impacket/)
 # セキュリティ一般
 
 [OWASP Top 10 Web Application Security Risks](https://owasp.org/www-project-top-ten/) 

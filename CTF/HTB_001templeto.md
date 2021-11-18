@@ -71,6 +71,14 @@ smb: \>
 
 ```
 
+#impacket というpythonライブラリでWindowsにアクセスすることもできることもある。
+
+```text
+┌──(kali㉿kali)-[~/tool/impacket]
+└─$ psexec.py administrator:@10.129.59.146
+                                                       
+```
+
 ブラウザにログインして、ログイン画面でSQL Injectionしてみる。
 ```text
 username: admin '#
