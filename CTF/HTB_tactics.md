@@ -5,7 +5,11 @@
 
 ## port scan
 
-#ポート80 は #httpd 
+#ポート135 は #WIndowsRPC サービスでwindows内のプロセス間通信を 実現しているモノ。
+#ポート139 は #NetBIOS で、ファイルやプリンター通信を許可するセッション層のプロトコルを扱うモノ。
+#ポート445 は #SMB 
+
+本マシンはWindowsで動いている。
 
 ```text
 nmap -sV -sC -Pn 10.129.59.47
@@ -37,17 +41,19 @@ Nmap done: 1 IP address (1 host up) scanned in 73.04 seconds
 ## Access
 
 SMBに繋いでみる。
-```text
-┌─[htb-meruneru@htb-4ygdk8b8dx]─[~]
-└──╼ $smbclient -L 10.129.59.47   
-Enter WORKGROUP\htb-meruneru's password: 
+Windows機なので、iD:Administrator として、パスワードは空で入れた。
+AdministratorはWindowsでは大きな権限を与えらているので、試してみる価値は高い。
 
-	Sharename       Type      Comment
-	---------       ----      -------
-	ADMIN$          Disk      Remote Admin
-	C$              Disk      Default share
-	IPC$            IPC       Remote IPC
-	WorkShares      Disk     
+```text
+$ smbclient -L 10.129.59.47 -U administrator                                                                                     1 ⨯
+Enter WORKGROUP\administrator's password: 
+
+        Sharename       Type      Comment
+        ---------       ----      -------
+        ADMIN$          Disk      Remote Admin
+        C$              Disk      Default share
+        IPC$            IPC       Remote IPC
+SMB1 disabled -- no workgroup available
 
 ┌─[✗]─[htb-meruneru@htb-4ygdk8b8dx]─[~]
 └──╼ $smbclient  //10.129.185.108/WorkShares
