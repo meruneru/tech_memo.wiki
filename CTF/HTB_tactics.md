@@ -79,3 +79,12 @@ smb: \Users\Administrator\Desktop\> get flag.txt
 
 
 ```
+
+
+## Access ver.2
+
+#impacket というpythonライブラリでWindowsにアクセスすることもできる。
+
+```text
+$ git clone https://github.com/SecureAuthCorp/impacket.git
+```
