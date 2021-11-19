@@ -2,7 +2,8 @@
 
 イントロのマシン
 
-SQL Serverにログインして任意コマンドを実行できるようにして、
+#SMB にアクセスしてみると設定ファイルがあり、中にはMS SQLのアカウントとパスワードがある。
+#mssqlclient.py を使って、SQL Serverにログインして任意コマンドを実行できるようにして、
 ReverseShellをAttackerからダウンロードしてシェルを使えるようにする問題。
 
 HTBマシンのコマンド履歴に管理者権限のパスワードがあり、
@@ -170,8 +171,8 @@ $ mssqlclient.py ARCHETYPE/sql_svc@10.129.46.122 -windows-auth
 
 ```
 
-ログインできたアカウントの権限を確認すると、
-systemadminであることが分かった。
+SQL Serverにログインできたら、アカウントの権限をまず確認する。
+確認してみると、systemadminであることが分かった。
 
 ```
 SQL> SELECT IS_SRVROLEMEMBER('sysadmin')
