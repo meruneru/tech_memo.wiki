@@ -126,3 +126,12 @@ Process p=new ProcessBuilder(cmd).redirectErrorStream(true).start();Socket s=new
 
 ソフトバージョンをもとに、github等で脆弱性まとめがないか探してみる。
 ついでに、mfsconsole関連で攻撃方法がないか調べてみる。
+
+## 管理者権限を取得
+
+#WinPEAS というツールをvictim上で実行すると、エスカレーションするための各種情報を表示することができる。
+実行結果のうち、赤文字になっている箇所が脆弱性があり、権限昇格できる情報とのこと。
+
+[WinPEASの実行ファイル](https://github.com/carlospolop/PEASS-ng/blob/master/winPEAS/winPEASexe/binaries/x64/Release/winPEASx64.exe)l
+
+[WinPEASの詳細説明](https://book.hacktricks.xyz/windows/windows-local-privilege-escalation)
