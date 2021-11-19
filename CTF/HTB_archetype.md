@@ -10,6 +10,7 @@
 #ポート445 : #SMB
 #ポート1433:  #mf-sql-s Microsoft SQL Server
 
+
 ```text
 └─$ nmap -sV -sC -Pn 10.129.45.139
 Host discovery disabled (-Pn). All addresses will be marked 'up' and scan times will be slower.
