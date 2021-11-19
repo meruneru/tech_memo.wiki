@@ -33,8 +33,8 @@ Nmap done: 1 IP address (1 host up) scanned in 39.36 seconds
 
 
 ```text
-┌──(kali㉿kali)-[~/htb/Crocodile]
-└─$ gobuster dir -u crocodile.htb -w ~/wordlist/common.txt                                     
+$ $ gobuster dir -u http://10.129.46.211 -w /usr/share/dirb/wordlists/common.txt
+
 ```
 
 ## Access
