@@ -121,12 +121,27 @@ $ cat user.txt
 f2c74ee8db7983851ab2a96a44eb7981
 ```
 
+## Lateral Movement
 
+エスカレーションする方法を探す。
+現状、サーバの中を自由に歩けるようになったが、管理者権限は得られていない。
 
+サーバ側はPHPプログラムである。
+パスワードが平文で管理されていれば、プログラムコードを見ればパスワードが分かるのではないか？
+という推測の元、コードを探すと見つかった。
 
+```
+www-data@oopsie:/var/www/html/cdn-cgi/login$ cat * | grep pass
+cat * | grep pass
+if($_POST["username"]==="admin" && $_POST["password"]==="MEGACORP_4dm1n!!")
+<input type="password" name="password" placeholder="Password" />
+```
 
-
-
+システム上で有効なユーザー名は下記で確認できる。
+adminは無さそうだ。
+```
+$ cat /etc/passwd
+```
 
 
 
