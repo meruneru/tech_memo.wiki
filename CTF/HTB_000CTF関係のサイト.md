@@ -13,4 +13,5 @@
 ## Jenkins
 [github.com/gquere/pwn_jenkins](https://github.com/gquere/pwn_jenkins)
 
-## Burp 
+## Burp Suite
+[BurpSuiteの導入](https://ztetez.hatenablog.com/entry/2019/04/06/165943)

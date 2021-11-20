@@ -33,7 +33,47 @@ Nmap done: 1 IP address (1 host up) scanned in 39.36 seconds
 
 
 ```text
-$ $ gobuster dir -u http://10.129.46.211 -w /usr/share/dirb/wordlists/common.txt
+$ gobuster dir -u http://10.129.46.211 -w /usr/share/dirbuster/wordlists/directory-list-2.3-small.txt
+===============================================================
+Gobuster v3.1.0
+by OJ Reeves (@TheColonial) & Christian Mehlmauer (@firefart)
+===============================================================
+[+] Url:                     http://10.129.46.211
+[+] Method:                  GET
+[+] Threads:                 10
+[+] Wordlist:                /usr/share/dirbuster/wordlists/directory-list-2.3-small.txt
+[+] Negative Status codes:   404
+[+] User Agent:              gobuster/3.1.0
+[+] Timeout:                 10s
+===============================================================
+2021/11/19 08:47:08 Starting gobuster in directory enumeration mode
+===============================================================
+/images               (Status: 301) [Size: 315] [--> http://10.129.46.211/images/]
+/themes               (Status: 301) [Size: 315] [--> http://10.129.46.211/themes/]
+/uploads              (Status: 301) [Size: 316] [--> http://10.129.46.211/uploads/]
+/css                  (Status: 301) [Size: 312] [--> http://10.129.46.211/css/]
+/js                   (Status: 301) [Size: 311] [--> http://10.129.46.211/js/]
+Progress: 2206 / 87665 (2.52%)                                                    [ERROR] 2021/11/19 08:48:13 [!] Get "http://10.129.46.211/webdesign": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+/fonts                (Status: 301) [Size: 314] [--> http://10.129.46.211/fonts/]
+Progress: 3458 / 87665 (3.94%)                                                    [ERROR] 2021/11/19 08:48:49 [!] Get "http://10.129.46.211/re": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+Progress: 3530 / 87665 (4.03%)                                                    [ERROR] 2021/11/19 08:48:52 [!] Get "http://10.129.46.211/gry": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+Progress: 4495 / 87665 (5.13%)                                                    [ERROR] 2021/11/19 08:49:21 [!] Get "http://10.129.46.211/zone": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+Progress: 9198 / 87665 (10.49%)                                                   [ERROR] 2021/11/19 08:51:23 [!] Get "http://10.129.46.211/nevada": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+Progress: 9961 / 87665 (11.36%)                                                   [ERROR] 2021/11/19 08:51:43 [!] Get "http://10.129.46.211/1953": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+Progress: 11037 / 87665 (12.59%)                                                  [ERROR] 2021/11/19 08:52:14 [!] Get "http://10.129.46.211/oig": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+Progress: 11702 / 87665 (13.35%)                                                  [ERROR] 2021/11/19 08:52:35 [!] Get "http://10.129.46.211/Oct": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+Progress: 14187 / 87665 (16.18%)                                                  [ERROR] 2021/11/19 08:53:41 [!] Get "http://10.129.46.211/icon_4": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+Progress: 14395 / 87665 (16.42%)                                                  [ERROR] 2021/11/19 08:53:50 [!] Get "http://10.129.46.211/3900": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+Progress: 18544 / 87665 (21.15%)                                                  [ERROR] 2021/11/19 08:55:40 [!] Get "http://10.129.46.211/lightboxFullView": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+Progress: 18592 / 87665 (21.21%)                                                  [ERROR] 2021/11/19 08:55:42 [!] Get "http://10.129.46.211/dcFlag": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+Progress: 19390 / 87665 (22.12%)                                                  [ERROR] 2021/11/19 08:56:07 [!] Get "http://10.129.46.211/jet": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+Progress: 20733 / 87665 (23.65%)                                                  [ERROR] 2021/11/19 08:56:46 [!] Get "http://10.129.46.211/spr": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+Progress: 23618 / 87665 (26.94%)                                                  ^C
+[!] Keyboard interrupt detected, terminating.
+
+===============================================================
+2021/11/19 08:58:02 Finished
+===============================================================
 
 ```
 
