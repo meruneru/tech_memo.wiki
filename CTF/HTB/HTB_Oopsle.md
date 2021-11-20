@@ -87,7 +87,13 @@ BurpSuiteのTarget->SiteMapを見るとlogin```cdn-cgi/login```という場所�
 Uploadsというタブを見ると、adminのみが使用できる機能のようだ。
 
 Firefoxのデバッガーでクッキーを確認してみると、
-```role: guest```となっている
+```role: guest user:2233```となっている。
+```role: system admin```だろうが、user IDがわからない。
+
+```http://10.129.41.80/cdn-cgi/login/admin.php?content=accounts&id=2```のidを1にすると、
+adminの情報が得られた。
+
+|aa
 
 
 FTPに繋いでみる。
