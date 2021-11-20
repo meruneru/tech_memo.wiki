@@ -61,9 +61,23 @@ ftp> dir
 -rwxr-xr-x    1 0        0            2533 Apr 13  2021 backup.zip
 226 Directory send OK.
 ftp> get backup.zip
-
-
 ```
+
+解凍してみるとzipにパスワードが掛かっていた。
+
+```zip2john```でパスワードを調べる。
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 ### MySQLに繋いでみる。
