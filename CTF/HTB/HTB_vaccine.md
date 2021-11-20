@@ -80,7 +80,11 @@ Use the "--show" option to display all of the cracked passwords reliably
 Session completed                      
 ```
 
-
+zipを解凍するとindex.htmlがあり、ID/Passがあった。
+ただしぽすわーｄ
+```php
+if($_POST['username'] === 'admin' && md5($_POST['password']) === "2cb42f8734ea607eefed3b70af13bbd3") {
+```
 
 
 
