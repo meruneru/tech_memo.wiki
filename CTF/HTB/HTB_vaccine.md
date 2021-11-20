@@ -126,6 +126,21 @@ Parameter: search (GET)
 python3 -c'import pty;pty.spawn("/bin/bash")'
 ```
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 ## 管理者権限を取得
 
 #WinPEAS というツールをvictim上で実行すると、エスカレーションするための各種情報を表示することができる。
