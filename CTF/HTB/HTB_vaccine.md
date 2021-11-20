@@ -82,7 +82,8 @@ Session completed
 
 
 
-
+lqq(kali?kali)-[~/htb/vaccine]
+mq$
 
 
 
