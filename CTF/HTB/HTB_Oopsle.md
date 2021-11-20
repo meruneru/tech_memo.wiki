@@ -88,12 +88,32 @@ Uploadsというタブを見ると、adminのみが使用できる機能のよ�
 
 Firefoxのデバッガーでクッキーを確認してみると、
 ```role: guest user:2233```となっている。
-```role: system admin```だろうが、user IDがわからない。
+ただ、adminのuser IDがわからない。
 
 ```http://10.129.41.80/cdn-cgi/login/admin.php?content=accounts&id=2```のidを1にすると、
 adminの情報が得られた。
 
-|aa
+| AccessID | Name  | Email              |
+| -------- | ----- | ------------------ |
+| 34322    | admin | admin@megacorp.com |
+
+上記をもとにクッキーを変更すると、アップロード画面に遷移できた。
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 FTPに繋いでみる。
