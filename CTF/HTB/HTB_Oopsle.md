@@ -100,8 +100,8 @@ adminの情報が得られた。
 上記をもとにクッキーを変更すると、アップロード画面に遷移できた。
 
 ## Foothold
-
-
+phpのリバースシェルを使う。
+```/usr/share/webshells/php/php-reverse-shell.php```にあるファイルを使う。
 
 
 
