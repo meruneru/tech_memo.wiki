@@ -139,8 +139,19 @@ if($_POST["username"]==="admin" && $_POST["password"]==="MEGACORP_4dm1n!!")
 
 システム上で有効なユーザー名は下記で確認できる。
 adminは無さそうだ。
+ただ、robertはある。
 ```
 $ cat /etc/passwd
+robert:x:1000:1000:robert:/home/robert:/bin/bash
+```
+
+robertにログインを試みるもNG。
+```
+www-data@oopsie:/var/www/html/cdn-cgi/login$ su robert
+su robert
+Password: MEGACORP_4dm1n!!
+
+su: Authentication failure
 ```
 
 
