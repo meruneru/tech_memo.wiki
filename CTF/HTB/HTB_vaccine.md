@@ -41,8 +41,7 @@ Service Info: OSs: Unix, Linux; CPE: cpe:/o:linux:linux_kernel
 ```
 
 ## Access
-### FTPに繋いでみる。
-anonymousでログインできた。
+FTPに繋いでみると、anonymousでログインできた。
 ```
 ┌──(kali㉿kali)-[~/htb/vaccine]
 └─$ ftp 10.129.42.21                                                                                                               1 ⨯
@@ -87,6 +86,13 @@ if($_POST['username'] === 'admin' && md5($_POST['password']) === "2cb42f8734ea60
 ```
 
 [MD5のレインボーテーブルを引けるサイト](https://md5.gromweb.com/?md5=2cb42f8734ea607eefed3b70af13bbd3)で上記ハッシュ値を検索すると、```qwerty789```と分かった。
+
+## Foothold
+
+Webサイトにログインすると、検索窓くらいしかない。
+SQL Injectionが怪しいところ。
+
+#sqlmap というコマンドの```--os-shell```というオプションで、SQL Injection経由でコマンドを実行できるという。(問題文に書いてる)
 
 
 
