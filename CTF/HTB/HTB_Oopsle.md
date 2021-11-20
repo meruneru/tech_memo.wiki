@@ -79,6 +79,17 @@ Progress: 23618 / 87665 (26.94%)                                                
 
 ## Access
 
+BurpSuiteのTarget->SiteMapを見るとlogin```cdn-cgi/login```という場所があることがわかる。
+
+```http://10.129.41.80/cdn-cgi/login```
+
+ログインのID/Passは不明だが、ゲストとしてログインできる。
+Uploadsというタブを見ると、adminのみが使用できる機能のようだ。
+
+Firefoxのデバッガーでクッキーを確認してみると、
+```role: guest```となっている
+
+
 FTPに繋いでみる。
 
 ```text
