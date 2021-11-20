@@ -81,13 +81,12 @@ Session completed
 ```
 
 zipを解凍するとindex.htmlがあり、ID/Passがあった。
-ただしぽすわーｄ
+ただしパスワードはmd5でハッシュ化した後の値。
 ```php
 if($_POST['username'] === 'admin' && md5($_POST['password']) === "2cb42f8734ea607eefed3b70af13bbd3") {
 ```
 
-
-
+[MD5のレインボーテーブルを引けるサイト](https://md5.gromweb.com/?md5=2cb42f8734ea607eefed3b70af13bbd3)で上記ハッシュ値を検索すると、```qwerty789```と分かった。
 
 
 
