@@ -2,6 +2,12 @@
 
 イントロのマシン
 
+前半ではBurpSuiteを使ってシェルを取るまで試行錯誤をして、
+後半では、サーバ側のPHPプログラムをgrepしてパスワードを取得して、
+```id```コマンドでそのアカウントが実行できるプログラムを探って、
+rootファイルを取得するマシン。
+
+gobusterではアカウントの権限的にアクセスが限定されていて見えないファイルが色々あって、部分的な情報しか得られないこともあることを学んだ。
 
 ## port scan
 
@@ -30,7 +36,8 @@ Nmap done: 1 IP address (1 host up) scanned in 39.36 seconds
 ```
 
 ## Enumulation
-
+```/uploads```が使えそう。
+それ以外は特に無さそう。
 
 ```text
 $ gobuster dir -u http://10.129.46.211 -w /usr/share/dirbuster/wordlists/directory-list-2.3-small.txt
