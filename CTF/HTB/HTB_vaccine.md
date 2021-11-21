@@ -201,4 +201,7 @@ $ sudo vi   /etc/postgresql/11/main/pg_hba.conf
 :shell
 
 root@vaccine:/var/lib/postgresql#
+
+root@vaccine:/var/lib/postgresql# cat /root/root.txt
+dd6e058e814260bc70e9bbdef2715849
 ```
