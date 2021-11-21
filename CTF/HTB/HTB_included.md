@@ -33,6 +33,16 @@ PORT   STATE SERVICE VERSION
 
 ## Access
 
+Webページにアクセスしてみると、
+下記URLになった。
+
+```
+http://10.129.95.185/?file=home.php#
+```
+
+
+
+
 ### FTPに繋いでみる。
 
 ```text
