@@ -149,16 +149,28 @@ ec9b13ca4d6229cd5cc1e09980965bf7
 
 ## 管理者権限を取得
 
+postgresアカウントのパスワードが分かった。
 ```
 postgres@vaccine:/var/www/html$ cat *.php | grep postgres
 cat *.php | grep postgres
           $conn = pg_connect("host=localhost port=5432 dbname=carsdb user=postgres password=P@s5w0rd!");
 ```
 
+SSHサービスが動いているので、とりあえず普通にログインしてみる。
+```
+$ ssh postgres@10.129.95.174
+```
 
-#WinPEAS というツールをvictim上で実行すると、エスカレーションするための各種情報を表示することができる。
-実行結果のうち、赤文字になっている箇所が脆弱性があり、権限昇格できる情報とのこと。
+ユーザーの権限リストを表示してみる。
+```
+postgres@vaccine:~$ id
+uid=111(postgres) gid=117(postgres) groups=117(postgres),116(ssl-cert)
+postgres@vaccine:~$ sudo -l
+[sudo] password for postgres:
+Matching Defaults entries for postgres on vaccine:
+    env_keep+="LANG LANGUAGE LINGUAS LC_* _XKB_CHARSET", env_keep+="XAPPLRESDIR XFILESEARCHPATH
+    XUSERFILESEARCHPATH", secure_path=/usr/local/sbin\:/usr/local/bin\:/usr/sbin\:/usr/bin\:/sbin\:/bin, mail_badpass
 
-[WinPEASの実行ファイル](https://github.com/carlospolop/PEASS-ng/blob/master/winPEAS/winPEASexe/binaries/x64/Release/winPEASx64.exe)l
-
-[WinPEASの詳細説明](https://book.hacktricks.xyz/windows/windows-local-privilege-escalation)
+User postgres may run the following commands on vaccine:
+    (ALL) /bin/vi /etc/postgresql/11/main/pg_hba.conf
+```
