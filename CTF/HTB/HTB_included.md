@@ -50,6 +50,8 @@ http://10.129.95.185/?file=home.php#
 
 試しにpasswdを開いてみると、
 ユーザー一覧が見えた。
+
+このような脆弱性を Local File Inclusion(LFI)と呼ぶらしい。
 ```
 http://10.129.95.185/?file=/etc/passwd#
 
