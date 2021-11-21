@@ -148,9 +148,15 @@ python3 -c'import pty;pty.spawn("/bin/bash")'
 
 ## 管理者権限を取得
 
+### WinPEAS
 #WinPEAS というツールをvictim上で実行すると、エスカレーションするための各種情報を表示することができる。
 実行結果のうち、赤文字になっている箇所が脆弱性があり、権限昇格できる情報とのこと。
 
 [WinPEASの実行ファイル](https://github.com/carlospolop/PEASS-ng/blob/master/winPEAS/winPEASexe/binaries/x64/Release/winPEASx64.exe)l
 
 [WinPEASの詳細説明](https://book.hacktricks.xyz/windows/windows-local-privilege-escalation)
+
+
+### viの権限昇格
+[viの権限昇格を紹介しているサイト](https://gtfobins.github.io/gtfobins/vi/#sudo)がのっていて、それを実行すると良かった。
+[GTFOBins](https://gtfobins.github.io/)というLinuxコマンドの権限バイパスをする手法がまとまっていた。
