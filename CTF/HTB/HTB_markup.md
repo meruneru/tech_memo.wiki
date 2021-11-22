@@ -71,7 +71,8 @@ password: tekitou
 #hydra で事前に用意したID/Passのそれぞれの組み合わせでログインできないかBruteForceで試してくれる。
 
 ```"/:username=^USER^&password=^PASS^:Wrong Credentials"```
-という部分が大切で、```
+という部分が大切で、```<ドメインを除いたURL Path>:<BurpSuite等でPOSTしているデータを参考にID/Password変数を記載>:NG時のエラー文言> \```という形式だった。
+NG時のエラー文言が```assert()```内の文言でもOKだった。このエラー文言の指定が大切で、この文字列と一致しなければ成功と判断していた。
 
 ```
 ┌──(kali㉿kali)-[~/htb/markup]
@@ -87,15 +88,16 @@ Hydra (https://github.com/vanhauser-thc/thc-hydra) finished at 2021-11-22 09:05:
 
 ```
 
+今回使ったids.txt
 ```text
-admin:admin
-guest:guest
-user:user
-root:root
-administrator:password
+admin
+guest
+user
+root
+administrator
 ```
 
-[The top 10 most common passwords list 2021](https://cybernews.com/best-password-managers/most-common-passwords/) を試し見る。
+今回使ったpass.txt
 ```text
 123456
 123456789
@@ -109,9 +111,16 @@ qwerty123
 1234567890
 ```
 
-### ソフトバージョンをもとに、github等で脆弱性まとめがないか
 
-### mfsconsole関連で攻撃方法がないか調べてみる。
+
+
+
+
+
+
+
+
+
 
 ## Foothold
 ### Reverse shellを試してみる。
