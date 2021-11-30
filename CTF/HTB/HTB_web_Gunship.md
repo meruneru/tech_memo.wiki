@@ -1,8 +1,10 @@
 # Web - Gunship
 
-```unflatten()```は
+```unflatten()``` ```injection``` という単語で調べると、下記ページが見つかる。
 
 https://blog.p6.is/AST-Injection/#Exploit
+
+```__proto__``` は
 
 ```
 router.post('/api/submit', (req, res) => {
