@@ -149,6 +149,7 @@ lxdはKVMのような仮想化技術らしい。
 lxd exploitなどを調べると、権限昇格の話が出てくる。
 https://book.hacktricks.xyz/linux-unix/privilege-escalation/interesting-groups-linux-pe/lxd-privilege-escalation
 
+
 ### WinPEAS
 #WinPEAS というツールをvictim上で実行すると、エスカレーションするための各種情報を表示することができる。
 実行結果のうち、赤文字になっている箇所が脆弱性があり、権限昇格できる情報とのこと。
