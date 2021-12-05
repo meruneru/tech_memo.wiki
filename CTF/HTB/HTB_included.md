@@ -2,7 +2,7 @@
 
 イントロのマシン
 
-
+/var/www/html/
 ## port scan
 
 #ポート80 は #httpd 
