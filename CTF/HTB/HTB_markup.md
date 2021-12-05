@@ -121,7 +121,9 @@ WebサイトのOrderタブから情報をSubmitする際にBurpSuiteをつかっ
 このXMLを介して、XML external entity ( #XXE ) injectionというテクニックで情報を取得できる。
 https://book.hacktricks.xyz/pentesting-web/xxe-xee-xml-external-entity#read-file
 
-エンティティを宣言
+testというエンティティを宣言する際に、サーバ側にあるファイルを指定することで、
+```&test;```でファイルの中身を表示することができる。
+
 ```text
 <?xml version = "1.0"?>
 
@@ -133,6 +135,10 @@ https://book.hacktricks.xyz/pentesting-web/xxe-xee-xml-external-entity#read-file
 
 </item><address>222</address></order>
 ```
+
+
+
+
 
 
 る。
