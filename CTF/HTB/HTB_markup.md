@@ -8,6 +8,8 @@
 #ポート80  #httpd 
 #ポート443 #HTTPS 
 
+Windowsサーバということも分かった。
+
 ```text
 └─$ nmap -sV -sC -Pn 10.129.95.225
 Host discovery disabled (-Pn). All addresses will be marked 'up' and scan times will be slower.
@@ -68,7 +70,7 @@ password: tekitou
 
 ### ブラウザにログインして、それっぽいID/PWで試し見る
 
-#hydra で事前に用意したID/Passのそれぞれの組み合わせでログインできないかBruteForceで試してくれる。
+#hydra で事前に用意したID/Passのそれぞれの組み合わせでログインできないかBruteForceで試してみる
 
 ```"/:username=^USER^&password=^PASS^:Wrong Credentials"```
 という部分が大切で、```<ドメインを除いたURL Path>:<BurpSuite等でPOSTしているデータを参考にID/Password変数を記載>:NG時のエラー文言> \```という形式だった。
