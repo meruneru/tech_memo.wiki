@@ -149,16 +149,29 @@ lxdはKVMのような仮想化技術らしい。
 lxd exploitなどを調べると、権限昇格の話が出てくる。
 https://book.hacktricks.xyz/linux-unix/privilege-escalation/interesting-groups-linux-pe/lxd-privilege-escalation
 
+### lxd事前準備
 
-### WinPEAS
-#WinPEAS というツールをvictim上で実行すると、エスカレーションするための各種情報を表示することができる。
-実行結果のうち、赤文字になっている箇所が脆弱性があり、権限昇格できる情報とのこと。
+まずはattacker側でイメージを作る。
+```
+sudo apt install -y golang-go debootstrap rsync gpg squashfs-tools
 
-[WinPEASの実行ファイル](https://github.com/carlospolop/PEASS-ng/blob/master/winPEAS/winPEASexe/binaries/x64/Release/winPEASx64.exe)l
+git clone https://github.com/lxc/distrobuilder
+cd lxc/distrobuilder
+make
 
-[WinPEASの詳細説明](https://book.hacktricks.xyz/windows/windows-local-privilege-escalation)
+#Prepare the creation of alpine
+mkdir -p $HOME/ContainerImages/alpine/
+cd $HOME/ContainerImages/alpine/
+wget https://raw.githubusercontent.com/lxc/lxc-ci/master/images/alpine.yaml
+#Create the container
+sudo $HOME/go/bin/distrobuilder build-lxd alpine.yaml -o image.release=3.8
+```
 
+attacker側にhttpサーバをたてて、vicctim側にダウンロードさせる。
+```
+python3 -m http.server 8000
+```
 
-### viの権限昇格
-[viの権限昇格を紹介しているサイト](https://gtfobins.github.io/gtfobins/vi/#sudo)がのっていて、それを実行すると良かった。
-[GTFOBins](https://gtfobins.github.io/)というLinuxコマンドの権限バイパスをする手法がまとまっていた。
+あとは、mikeでログインしたターミナルで、
+wgetして
+https://book.hacktricks.xyz/linux-unix/privilege-escalation/interesting-groups-linux-pe/lxd-privilege-escalation　のとおりに実行するだけ。
