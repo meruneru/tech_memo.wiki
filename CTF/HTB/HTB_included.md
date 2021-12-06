@@ -2,6 +2,9 @@
 
 イントロのマシン
 
+URLを介してサーバ上のファイルをブラウザ上に表示できてしまう脆弱性 Local File Inclusion(LFI)で/etc/passwordを表示した。
+tftpでPHPリバースシェルを置いた。mikeアカウントのログインパスワードが/var/www/html/.htpasswd にあった。
+権限昇格にはlxdを介して行った。
 
 ## port scan
 
