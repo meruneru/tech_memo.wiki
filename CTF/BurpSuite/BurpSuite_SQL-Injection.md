@@ -35,6 +35,25 @@ Pass: tekitou
 
 ## SQL Injection Uniton Attack
 
+unionを使うことで、クエリーに対するレスポンスのタプル数を調べることができる。
+
+unionは下記のように２つのselect文を結合することができるが、
+それぞれのselect文のレスポンスに含まれるタプル数が一致してなければエラーとなる。
+また、それぞれのレスポンスの型も一致している必要がある。
+```SELECT a, b FROM table1 UNION SELECT c, d FROM table2```
+
+SQLiで下記のようにNULLと比較していき、
+エラーが発生しない場合のNULLの個数がレスポンスのタプル数となる。
+```
+' UNION SELECT NULL--  
+' UNION SELECT NULL,NULL--  
+' UNION SELECT NULL,NULL,NULL--
+
+こっちでも良い
+' ORDER BY 1--  
+' ORDER BY 2--  
+' ORDER BY 3--
+```
 
 
 
