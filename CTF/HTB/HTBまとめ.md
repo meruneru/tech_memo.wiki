@@ -12,6 +12,9 @@
 [[HTB_tactics]]
 [[HTB_archetype]]
 [[HTB_Oopsle]]
+[[HTB_vaccine]]
+[[HTB_included]]
+[[HTB_markup]]
 
 # 参考情報
 

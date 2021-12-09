@@ -101,4 +101,4 @@ ny1xgw6dwrhpz7ak503k
 ```
 
 
-![[sqli-retriveing-data-from-other-tables.png]]
+![[assets/sqli-retriveing-data-from-other-tables.png]]

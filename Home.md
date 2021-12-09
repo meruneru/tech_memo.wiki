@@ -15,7 +15,7 @@
 ## CTF
 
 - [[picoCTF]]
-- [[HTB_]]
+- [[HTBまとめ]]
 
 ## English
 
