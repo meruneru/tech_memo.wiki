@@ -169,7 +169,16 @@ https://portswigger.net/web-security/sql-injection/examining-the-database/lab-qu
 
 まずはタプル数を確認する。
 
-下記の形でNULLをいろいろな数ｄ
+下記の形でNULLをいろいろな数で試すがすべてダメだった。
+
 ```
+これはダメだった
+
 'UNION+SELECT+NULL,NULL--
+```
+
+[SQL Cheat-Sheet](https://portswigger.net/web-security/sql-injection/cheat-sheet)のコメントを見ると、 MySQLの場合は、`--`の末尾にスペースが必要とのこと。
+
+```
+'UNION+SELECT+NULL,NULL--+
 ```
