@@ -100,4 +100,5 @@ administrator
 ny1xgw6dwrhpz7ak503k
 ```
 
+
 ![[sqli-retriveing-data-from-other-tables.png]]
