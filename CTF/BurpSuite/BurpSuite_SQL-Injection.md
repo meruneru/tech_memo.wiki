@@ -218,9 +218,11 @@ MyDatabase dbo Users Password varchar
 
 #### lab
 
+https://portswigger.net/web-security/sql-injection/examining-the-database/lab-listing-database-contents-non-oracle
+
 Union Atackを駆使しながら、テーブル名、カラム名を見つけ出し、管理者のアカウントにログインできればクリアとなる。
 
-まずはこのページの、レスポンスのタプル数を確認すると２個だった。Oracleではない。
+まずはこのページの、レスポンスのタプル数を確認すると２個だった。Oracleではない。(コメントアウト```--```で見分けれた)
 
 information_schema.tablesをググると、table_nameというタプルがあることがわかるので、下記Union Attackでテーブル一覧を取得できる、。
 ```
@@ -250,3 +252,18 @@ administrator
 1881fpa6wls6b0pbbbgk
 ```
 
+
+### Equivalent to information schema on Oracle
+
+Oracleの場合でも、クエリは異なるがテーブル名一覧、カラム名一覧は取得できる。
+
+```
+SELECT * FROM all_tables
+
+SELECT * FROM all_tab_columns WHERE table_name = 'USERS'
+
+```
+
+#### lab
+
+https://portswigger.net/web-security/sql-injection/examining-the-database/lab-listing-database-contents-oracle
