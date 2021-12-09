@@ -102,3 +102,7 @@ ny1xgw6dwrhpz7ak503k
 
 
 ![[assets/sqli-retriveing-data-from-other-tables.png]]
+
+あとは、administratorとしてログインすればクリアとなる。
+
+## Examining the database in SQL injection attacks
