@@ -179,6 +179,14 @@ https://portswigger.net/web-security/sql-injection/examining-the-database/lab-qu
 
 [SQL Cheat-Sheet](https://portswigger.net/web-security/sql-injection/cheat-sheet)のコメントを見ると、 MySQLの場合は、`--`の末尾にスペースが必要とのこと。
 
+下記のリクエストが成功したため、MySQLであること、タプルは２個必要なことがわかった。
 ```
 'UNION+SELECT+NULL,NULL--+
 ```
+
+あとは、MySQLのversionを問い合わせるだけでクリアとなった。
+
+```
+'UNION+SELECT+@@version,null--+
+```
+
