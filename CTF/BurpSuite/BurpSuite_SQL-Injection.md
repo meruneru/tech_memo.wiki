@@ -149,7 +149,7 @@ Oracle
 
 SELECT banner FROM v$version  
 
-SELECT version FROM v$instanc
+SELECT version FROM v$instance
 ```
 
 これをもとにUnion Attackを考えると、下記となると思ったが、
