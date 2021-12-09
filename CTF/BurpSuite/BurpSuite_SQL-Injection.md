@@ -81,6 +81,7 @@ https://ac7a1f231e01348fc07611b30004008f.web-security-academy.net/filter?categor
 - テーブル名
 - タプル名
 
+#### lab
 [lab](https://portswigger.net/web-security/sql-injection/union-attacks/lab-retrieve-data-from-other-tables)では、テーブル名とタプル名は前提条件として与えられている。
 
 > The database contains a different table called `users`, with columns called `username` and `password`.
@@ -106,11 +107,11 @@ ny1xgw6dwrhpz7ak503k
 
 あとは、administratorとしてログインすればクリアとなる。
 
-## Examining the database in SQL injection attacks
+### Examining the database in SQL injection attacks
 
 DB自体の情報を集める手法について学ぶ。
 
-### Querying the database type and version
+#### Querying the database type and version
 
 Union Attackで下記クエリを投げることで、データベースの種類を調べることができる。
 
@@ -121,7 +122,7 @@ Union Attackで下記クエリを投げることで、データベースの種�
 | PostgreSQL | SELECT version()        |
 
 
-#### lab
+##### lab
 
 とりあえず、DBの種類を調べてみると、Oracleを使っているようだ。
 ```
@@ -164,7 +165,7 @@ versionを知りたい場合は、そこのnullしないとダメらしい。
 ```
 
 
-#### lab
+##### lab
 https://portswigger.net/web-security/sql-injection/examining-the-database/lab-querying-database-version-mysql-microsoft
 
 まずはタプル数を確認する。
@@ -190,7 +191,7 @@ https://portswigger.net/web-security/sql-injection/examining-the-database/lab-qu
 'UNION+SELECT+@@version,null--+
 ```
 
-### Listing the contents of the database
+#### Listing the contents of the database
 Oracle以外のDBならinfomation schemaと呼ばれる情報にアクセスできる。
 
 - テーブルの一覧取得
@@ -216,7 +217,7 @@ MyDatabase dbo Users Password varchar
 ```
 
 
-#### lab
+##### lab
 
 https://portswigger.net/web-security/sql-injection/examining-the-database/lab-listing-database-contents-non-oracle
 
@@ -253,7 +254,7 @@ administrator
 ```
 
 
-### Equivalent to information schema on Oracle
+#### Equivalent to information schema on Oracle
 
 Oracleの場合でも、クエリは異なるがテーブル名一覧、カラム名一覧は取得できる。
 
@@ -264,6 +265,6 @@ SELECT * FROM all_tab_columns WHERE table_name = 'USERS'
 
 ```
 
-#### lab
+##### lab
 
 https://portswigger.net/web-security/sql-injection/examining-the-database/lab-listing-database-contents-oracle
