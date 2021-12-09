@@ -164,3 +164,12 @@ versionを知りたい場合は、そこのnullしないとダメらしい。
 ```
 
 
+### lab
+https://portswigger.net/web-security/sql-injection/examining-the-database/lab-querying-database-version-mysql-microsoft
+
+まずはタプル数を確認する。
+
+下記の形でNULLをいろいろな数ｄ
+```
+'UNION+SELECT+NULL,NULL--
+```
