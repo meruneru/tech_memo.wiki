@@ -397,3 +397,17 @@ SELECT TrackingId FROM TrackedUsers WHERE TrackingId = 'u5YD3PapBcR4lN3e7Tj4' AN
 ### lab
 
 https://portswigger.net/web-security/sql-injection/blind/lab-conditional-responses
+
+Union Attackを試してみると、nullの個数に関係なく毎回成功(200)が返ってくるため、
+DBの構造を読むことができなかった。
+
+Cookieの中に```TrackingId```という独自のフィールドがあり、
+そこにSQLiを仕込む余地がある。
+
+```
+'AND '1'='1   こっちは成功
+'AND '1'='0   こっちは失敗
+```
+![[assets/sqli-Exploiting blind SQL injection by triggering conditional responses-lab.png.png]]
+
+
