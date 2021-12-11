@@ -2,61 +2,11 @@
 
 調べたことや躓いたこと、読んだ本や解いた問題を記録する場所。
 
-## AWS
-
-- [[Udemy_AWS]]
-
-## BeagleBone
-
-- [[初期設定メモ]]
-
-## CLI
-
-- [[MarkdownとTextileの変換]]
-- [[コマンドラインの入力記録の取り方]]
-- [[Shell-Script's-idioms]]
-
 ## CTF
 
 - [[picoCTF]]
 - [[HTBまとめ]]
 
-## English
-
-- [[encount_english_idioms]]
-
-## git
-
-- [[githubをcloneした後にpushできなかった件]]
-
-## golang
-
-- [[Go moduleの使い方]]
-- [[ゴルーチン]]
-
-## Linux
-
-- [[KaliLinuxのDocker]]
-
-## vim
-
-- [[Neovim]]
-
-## Design Pattern
-
-- [[Observer-pattern]]
-
-## C++
-- [[member-access-into-incomplete-typeとは]]
-- [[Effective-Modern-C---読書メモ]]
--  [[lambda式]]
-- [[コピーコンストラクタとコピー代入演算子]]
-- [[std-algorthmについて]]
-
-### C++参考サイト(外部)
-
-- [C++11, C14, C17 新機能まとめ 使いそうなものだけ](https://qiita.com/leon-joel/items/81415c1ef355c6246280)
-- [C++14 のラムダ式 完全解説前編](https://gintenlabo.hatenablog.com/entry/20130516/1368711542)
 
 ## 競技プログラミング
 
@@ -75,6 +25,65 @@
 
 ## 仮想技術
  - [[dockerのチートシート]]
+ 
+
+## 日本語
+- [ライティングガイドについて](https://upwrite.jp/writing_professionals/)
+
+## English
+
+- [[encount_english_idioms]]
+- [Google Technical Writing Courses](https://developers.google.com/tech-writing)
+
+## CLI
+
+- [[MarkdownとTextileの変換]]
+- [[コマンドラインの入力記録の取り方]]
+- [[Shell-Script's-idioms]]
+
+## git
+
+- [[githubをcloneした後にpushできなかった件]]
+
+## golang
+
+- [[Go moduleの使い方]]
+- [[ゴルーチン]]
+
+## C++
+- [[member-access-into-incomplete-typeとは]]
+- [[Effective-Modern-C---読書メモ]]
+-  [[lambda式]]
+- [[コピーコンストラクタとコピー代入演算子]]
+- [[std-algorthmについて]]
+
+## Design Pattern
+
+- [[Observer-pattern]]
+
+### C++参考サイト(外部)
+
+- [C++11, C14, C17 新機能まとめ 使いそうなものだけ](https://qiita.com/leon-joel/items/81415c1ef355c6246280)
+- [C++14 のラムダ式 完全解説前編](https://gintenlabo.hatenablog.com/entry/20130516/1368711542)
+
+
+## Linux
+
+- [[KaliLinuxのDocker]]
+
+## vim
+
+- [[Neovim]]
+
+
+## AWS
+
+- [[Udemy_AWS]]
+
+## BeagleBone
+
+- [[初期設定メモ]]
+
 
 ## 3Dプログラミング
 
@@ -89,3 +98,4 @@
 ## 興味深い情報源
 - [Google Tech Dev Guide](https://techdevguide.withgoogle.com/)
 - [[Calibreでの電子書籍管理]]
+
