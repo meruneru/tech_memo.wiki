@@ -370,8 +370,14 @@ iebmd14w457mus3eddlg
 ```
 SELECT TrackingId FROM TrackedUsers WHERE TrackingId = 'u5YD3PapBcR4lN3e7Tj4'
 ```
-この場合、TrackingIdを下記のように変更する・
+この場合、TrackingIdを下記のように変更するとSQLiとなる。
 ```
 TrackingId=u5YD3PapBcR4lN3e7Tj4' AND '1'='1
+
+SELECT TrackingId FROM TrackedUsers WHERE TrackingId = 'u5YD3PapBcR4lN3e7Tj4' AND '1'='1'
+
 ```
-とすると、
+
+### lab
+
+https://portswigger.net/web-security/sql-injection/blind/lab-conditional-responses
