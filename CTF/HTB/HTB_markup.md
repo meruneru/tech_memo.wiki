@@ -193,7 +193,10 @@ $ chmod 400 id_rsa
 $ ssh -i id_rsa daniel@10.129.95.192
 ```
 
-
+```
+daniel@MARKUP C:\Users\daniel\Desktop>type user.txt
+032d2fc8952a8c24e39c8f0ee9918ef7
+```
 
 
 
