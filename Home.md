@@ -4,8 +4,8 @@
 
 ## CTF
 
+- [[HackTheBoxまとめページ]]
 - [[picoCTF]]
-- [[HTBまとめ]]
 
 
 ## 競技プログラミング
@@ -13,33 +13,31 @@
 - [[GeekPractice_LinkedList]]
 - [[GeekPractice_BFS]]
 - [[GeekPractice_DFS]]
-- [[000_まとめ]]
+- [[000_参考情報]]
 - [[幅優先探索_BFS]]
 - [[深さ優先探索_DFS]]
-- [[フェニック木(BIT)]]
-- [[フローアルゴリズム]]
-- [[いもす法]]
-- [[UnionFind_DSU]]
 - [[列挙系]]
-- [[セグメント木]]
+- [[フェニック木(BIT)(今後記載)]]
+- [[フローアルゴリズム(今後記載)]]
+- [[UnionFind_DSU(今後記載)]]
+- [[セグメント木(今後記載)]]
 
 ## 仮想技術
  - [[dockerのチートシート]]
  
 
 ## 日本語
+
+### 参考になる外部サイト
 - [ライティングガイドについて](https://upwrite.jp/writing_professionals/)
 
 ## English
 
 - [[encount_english_idioms]]
+
+### 参考になる外部サイト
 - [Google Technical Writing Courses](https://developers.google.com/tech-writing)
 
-## CLI
-
-- [[MarkdownとTextileの変換]]
-- [[コマンドラインの入力記録の取り方]]
-- [[Shell-Script's-idioms]]
 
 ## git
 
@@ -53,9 +51,7 @@
 ## C++
 - [[member-access-into-incomplete-typeとは]]
 - [[Effective-Modern-C---読書メモ]]
--  [[lambda式]]
-- [[コピーコンストラクタとコピー代入演算子]]
-- [[std-algorthmについて]]
+- [[std-algorthmについて(今後記載)]]
 
 ## Design Pattern
 
@@ -69,7 +65,10 @@
 
 ## Linux
 
-- [[KaliLinuxのDocker]]
+ - [[MarkdownとTextileの変換]]
+- [[コマンドラインの入力記録の取り方]]
+- [[Shell-Script's-idioms]]
+
 
 ## vim
 
@@ -78,7 +77,6 @@
 
 ## AWS
 
-- [[Udemy_AWS]]
 
 ## BeagleBone
 
@@ -97,5 +95,4 @@
 
 ## 興味深い情報源
 - [Google Tech Dev Guide](https://techdevguide.withgoogle.com/)
-- [[Calibreでの電子書籍管理]]
 
