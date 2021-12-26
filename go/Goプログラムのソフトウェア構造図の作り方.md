@@ -22,4 +22,4 @@ goプロジェクトの最上位のディレクトリで、
 あとは、planutmlを[ツール](http://www.plantuml.com/plantuml/uml/SyfFKj2rKt3CoKnELR1Io4ZDoSa70000)を使って画像に変換してあげる。
 
 
-
+![[assets/uml.png]]
