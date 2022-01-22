@@ -7,10 +7,31 @@
 
 ## port scan
 
-#ポート80 は #httpd 
+#ポート22 は #ss 
 
 ```text
-nmap -sV -sC -Pn xxx.htb
+lqq(kali?kali)-[~/htb/horizontall]
+mq$ nmap -sV -sC -Pn horizontall.htb
+Host discovery disabled (-Pn). All addresses will be marked 'up' and scan times will be slower.
+Starting Nmap 7.91 ( https://nmap.org ) at 2022-01-21 21:35 EST
+Stats: 0:00:28 elapsed; 0 hosts completed (1 up), 1 undergoing Script Scan
+NSE Timing: About 99.28% done; ETC: 21:35 (0:00:00 remaining)
+Nmap scan report for horizontall.htb (10.10.11.105)
+Host is up (0.19s latency).
+Not shown: 998 closed ports
+PORT   STATE SERVICE VERSION
+22/tcp open  ssh     OpenSSH 7.6p1 Ubuntu 4ubuntu0.5 (Ubuntu Linux; protocol 2.0)
+| ssh-hostkey:
+|   2048 ee:77:41:43:d4:82:bd:3e:6e:6e:50:cd:ff:6b:0d:d5 (RSA)
+|   256 3a:d5:89:d5:da:95:59:d9:df:01:68:37:ca:d5:10:b0 (ECDSA)
+|_  256 4a:00:04:b4:9d:29:e7:af:37:16:1b:4f:80:2d:98:94 (ED25519)
+80/tcp open  http    nginx 1.14.0 (Ubuntu)
+|_http-server-header: nginx/1.14.0 (Ubuntu)
+|_http-title: horizontall
+Service Info: OS: Linux; CPE: cpe:/o:linux:linux_kernel
+
+Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+Nmap done: 1 IP address (1 host up) scanned in 31.64 seconds
 ```
 
 ## Enumulation
