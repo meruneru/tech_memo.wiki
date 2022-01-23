@@ -186,8 +186,15 @@ wail, doe, johnという3人のアカウントがあるようだ。
 
 ### 脆弱性を調べる
 
-starpi
-[vulmon](https://vulmon.com/searchpage?q=strapi) で調べると
+strapiを[vulmon](https://vulmon.com/searchpage?q=strapi) で調べると
+いくつか見つかった。
+
+strapiのバージョンを確認すると、
+```3.0.0-beta.17.4```であった。
+
+[CVE-2019-18818](https://github.com/rasyidfox/CVE-2019-18818)が使えそうだ。
+
+![[assets/Pasted image 20220123104111.png]]
 
 ### ログインを試みる
 
