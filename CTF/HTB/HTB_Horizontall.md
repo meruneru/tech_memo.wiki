@@ -339,6 +339,17 @@ cat database.json
 ```
 
 
+### LinPEAS
+
+権限昇格のための情報を収集する #LinPEAS [github](https://github.com/carlospolop/PEASS-ng/tree/master/linPEAS) を実行する。
+
+まずはサーバまでもっていく。
+
+```
+kali $ wget https://github.com/carlospolop/PEASS-ng/releases/download/refs%2Fpull%2F260%2Fmerge/linpeas.sh
+
+kali $ python3 -m http.server 8000
+```
 
 
 ### WinPEAS
