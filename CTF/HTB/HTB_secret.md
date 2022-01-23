@@ -92,9 +92,14 @@ mq$ curl  -X GET -H 'Content-Type: application/json' -H 'auth-token: eyJhbGciOiJ
 ```
 
 
+### adminでログイン
 
+```local-web/routes/private.js```にて、
+theadminという名前のユーザーを管理者と認識する実装となっていることが分かった。
 
+theadminはすでに登録済み、ただしパスワードはわからないという状況。
 
+.envファイルに
 
 
 
