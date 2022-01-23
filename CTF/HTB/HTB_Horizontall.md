@@ -173,21 +173,20 @@ by OJ Reeves (@TheColonial) & Christian Mehlmauer (@firefart)
  
 ## Access(2nd)
 
-ブラウザで
+ブラウザで```http://api-prod.horizontall.htb/admin```にアクセスすると、
+```http://api-prod.horizontall.htb/admin/auth/login```にリダイレクトされた。
+
+John Doe というUsernameが記載されているが、SSHのアカウントかも？
+![[assets/Pasted image 20220123102417.png]]
 
 
+### ログインを試みる
 
-
-
-
-
-
-
-
-
-
-
-
+まずは、S
+```text
+username: admin '#
+password: tekitou
+```
 ### ブラウザにログインして、それっぽいID/PWで試し見る
 #hydra で事前に用意したID/Passのそれぞれの組み合わせでログインできないかBruteForceで試す。
 
