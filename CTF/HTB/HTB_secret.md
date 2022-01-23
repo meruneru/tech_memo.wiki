@@ -68,15 +68,28 @@ by OJ Reeves (@TheColonial) & Christian Mehlmauer (@firefart)
 ## Access
 
 WEBサイトは、APIのドキュメントページのようだ。
-ソースコードをダウンロードできる。
 
+サンプルのソースコードをダウンロードできる。
 
+ドキュメントを見て、アカウントの登録APIを試してみると、作れた。
 
+```
+curl  -X POST -H 'Content-Type: application/json'  http://secret.htb:3000/api/user/register  -d '{"name": "yamada","email": "yamada@dasith.works","password": "yamada"}'
+```
 
+ログインするとJWT(Json Web Token)も得られた。
+```
+lqq(kali? kali)-[~/htb/secret]
+mq$ curl  -X POST -H 'Content-Type: application/json'  http://secret.htb:3000/api/user/login  -d '{"email": "yamada@dasith.works","password": "yamada"}'
+eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2MWVjZjU2NWMzNGJhYjA0NWU4MWE2YjYiLCJuYW1lIjoieWFtYWRhIiwiZW1haWwiOiJ5YW1hZGFAZGFzaXRoLndvcmtzIiwiaWF0IjoxNjQyOTE5NDI1fQ.GQiYkInO-uKkX6Zgap4t9DuoBxu1DJzuG9KRyN67dBc
+```
 
-
-
-
+normalユーザーの情報があられた。
+```
+lqq(kali? kali)-[~/htb/secret]
+mq$ curl  -X GET -H 'Content-Type: application/json' -H 'auth-token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2MWVjZjU2NWMzNGJhYjA0NWU4MWE2YjYiLCJuYW1lIjoieWFtYWRhIiwiZW1haWwiOiJ5YW1hZGFAZGFzaXRoLndvcmtzIiwiaWF0IjoxNjQyOTE5NDI1fQ.GQiYkInO-uKkX6Zgap4t9DuoBxu1DJzuG9KRyN67dBc'  http://secret.htb:3000/api/priv
+{"role":{"role":"you are normal user","desc":"yamada"}}
+```
 
 
 
