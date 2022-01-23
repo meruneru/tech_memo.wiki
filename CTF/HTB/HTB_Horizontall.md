@@ -176,17 +176,28 @@ by OJ Reeves (@TheColonial) & Christian Mehlmauer (@firefart)
 ブラウザで```http://api-prod.horizontall.htb/admin```にアクセスすると、
 ```http://api-prod.horizontall.htb/admin/auth/login```にリダイレクトされた。
 
+#strapi というフレームワーク(CMS)のようだ。
 John Doe というUsernameが記載されているが、SSHのアカウントかも？
 ![[assets/Pasted image 20220123102417.png]]
 
+wail, doe, johnという3人のアカウントがあるようだ。
+![[Pasted image 20220123103404.png]]
+
+
+### 脆弱性を調べる
+
+starpi
+[vulmon](https://vulmon.com/searchpage?q=strapi) で調べると
 
 ### ログインを試みる
 
-まずは、S
+まずは、SQLiを試すが、ダメだった。
 ```text
 username: admin '#
 password: tekitou
 ```
+
+
 ### ブラウザにログインして、それっぽいID/PWで試し見る
 #hydra で事前に用意したID/Passのそれぞれの組み合わせでログインできないかBruteForceで試す。
 
