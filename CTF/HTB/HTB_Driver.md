@@ -6,10 +6,44 @@
 
 ## port scan
 
-#ポート80 は #httpd 
+80(HTTP), 135(RPC), 445(SMB)
+
+SMBで情報収集してweb経由で侵入か？
 
 ```text
-nmap -sV -sC -Pn xxx.htb
+nmap -sV -sC -Pn driver.htb
+Host discovery disabled (-Pn). All addresses will be marked 'up' and scan times will be slower.
+Starting Nmap 7.91 ( https://nmap.org ) at 2022-01-23 18:35 EST
+Nmap scan report for driver.htb (10.10.11.106)
+Host is up (0.18s latency).
+Other addresses for driver.htb (not scanned): 10.10.11.106
+Not shown: 997 filtered ports
+PORT    STATE SERVICE      VERSION
+80/tcp  open  http         Microsoft IIS httpd 10.0
+| http-auth:
+| HTTP/1.1 401 Unauthorized\x0D
+|_  Basic realm=MFP Firmware Update Center. Please enter password for admin
+| http-methods:
+|_  Potentially risky methods: TRACE
+|_http-server-header: Microsoft-IIS/10.0
+|_http-title: Site doesn't have a title (text/html; charset=UTF-8).
+135/tcp open  msrpc        Microsoft Windows RPC
+445/tcp open  microsoft-ds Microsoft Windows 7 - 10 microsoft-ds (workgroup: WORKGROUP)
+Service Info: Host: DRIVER; OS: Windows; CPE: cpe:/o:microsoft:windows
+
+Host script results:
+|_clock-skew: mean: 7h06m56s, deviation: 0s, median: 7h06m56s
+| smb-security-mode:
+|   authentication_level: user
+|   challenge_response: supported
+|_  message_signing: disabled (dangerous, but default)
+| smb2-security-mode:
+|   2.02:
+|_    Message signing enabled but not required
+| smb2-time:
+|   date: 2022-01-24T06:42:36
+|_  start_date: 2022-01-24T06:41:04
+
 ```
 
 ## Enumulation
