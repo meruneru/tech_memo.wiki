@@ -359,7 +359,7 @@ strapi@horizontall:/tmp$ ./linpeas.sh
 NMAPか？と思ったけど、調べてみたらバージョンが新しくて脆弱性はなかった。
 
 #ポート3306 はMySQLだが、ポート8000は謎に空いている。
-
+#curl でアクセスしてみると、 #Laravel だった。
 
 ```
 qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqu Interesting Files tqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq
@@ -399,6 +399,10 @@ tcp        0      0 0.0.0.0:80              0.0.0.0:*               LISTEN      
 tcp        0      0 0.0.0.0:22              0.0.0.0:*               LISTEN      -
 tcp6       0      0 :::80                   :::*                    LISTEN      -
 tcp6       0      0 :::22                   :::*                    LISTEN      -
+
+$ curl localhost:8000
+...
+Laravel v8 (PHP v7.4.18)
 ```
 ### WinPEAS
 #WinPEAS というツールをvictim上で実行すると、エスカレーションするための各種情報を表示することができる。
