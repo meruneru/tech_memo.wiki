@@ -315,6 +315,28 @@ strapi     7315  0.0  0.2  21364  5068 pts/1    Ss   02:37   0:00 /bin/bash
 strapi     7373  0.0  0.1  36088  3232 pts/1    R+   02:39   0:00 ps aux
 ```
 
+developerアカウントのMYSQLのパスワードを見つけた。
+```text
+strapi@horizontall:~/myapi/config/environments/development$ cat database.json
+cat database.json
+{
+  "defaultConnection": "default",
+  "connections": {
+    "default": {
+      "connector": "strapi-hook-bookshelf",
+      "settings": {
+        "client": "mysql",
+        "database": "strapi",
+        "host": "127.0.0.1",
+        "port": 3306,
+        "username": "developer",
+        "password": "#J!:F9Zt2u"
+      },
+      "options": {}
+    }
+  }
+}
+```
 
 
 
