@@ -4,6 +4,8 @@
 - Linux
 のマシン
 
+サブドメインの探索し、使われているCMSの脆弱性をvulmonで調べた。
+攻撃ツールをサーバ側で使うために、ローカルにHTTPサーバを立てながらファイル転送を実施。
 
 ## port scan
 
@@ -187,7 +189,7 @@ wail, doe, johnという3人がレビューを書いてるようだ。
 
 ## Foothold
 
-### 脆弱性を調べる
+### strapiの脆弱性を調べる
 
 strapiを[vulmon](https://vulmon.com/searchpage?q=strapi) で調べると
 いくつか見つかった。
@@ -405,10 +407,20 @@ $ curl localhost:8000
 Laravel v8 (PHP v7.4.18)
 ```
 
-Laravel v8のexploit/Privilege Escalationを調べると、
-CVE-2021-3129がヒットする。
+## Laravel v8の脆弱性を調べる
 
-[](https://github.com/simonlee-hello/CVE-2021-3129)
+[Vulmon](https://vulmon.com/searchpage?q=laravel&sortby=byriskscore)で調べると、
+CVE-2021-3129のGithubレポジトリが43個あることが分かった。
+exploitがいろいろありそうなので、見てみる。
+
+[このexploit](https://github.com/simonlee-hello/CVE-2021-3129)を使ってみる。
+
+READMEに記載してあるが、
+exploit.pyと同じディレクトリに、[phpggc]([https://github.com/ambionics/phpggc.git](https://github.com/ambionics/phpggc.git)をcloneして使うとのこと。
+
+phpggcはフォルダなので、zipなどに圧縮して、
+サーバ側からダウンロードして、一通りの環境構築を行って、実行するとできた。
+
 ```
 $ python3 ./exploit.py http://127.0.0.1:8000 "cat /root/root.txt"
 [*] Try to use monolog_rce1 for exploitation.
