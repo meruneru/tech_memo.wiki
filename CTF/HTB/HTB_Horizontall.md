@@ -356,6 +356,11 @@ strapi@horizontall:/tmp$ ./linpeas.sh
 
 ```
 
+NMAPか？と思ったけど、調べてみたらバージョンが新しくて脆弱性はなかった。
+
+#ポート3306 はMySQLだが、ポート8000は謎に空いている。
+
+
 ```
 qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqu Interesting Files tqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq
                                          mqqqqqqqqqqqqqqqqqqqj
@@ -383,6 +388,17 @@ m https://book.hacktricks.xyz/linux-unix/privilege-escalation#sudo-and-suid
 -rwsr-xr-x 1 root root 44K Mar 22  2019 /bin/su
 -rwsr-xr-x 1 root root 27K Sep 16  2020 /bin/umount  --->  BSD/Linux(08-1996)
 -rwsr-xr-x 1 root root 43K Sep 16  2020 /bin/mount  --->  Apple_Mac_OSX(Lion)_Kernel_xnu-1699.32.7_except_xnu-1699.24.8
+
+
+lqqqqqqqqqqu Active Ports
+m https://book.hacktricks.xyz/linux-unix/privilege-escalation#open-ports
+tcp        0      0 127.0.0.1:1337          0.0.0.0:*               LISTEN      1850/node /usr/bin/
+tcp        0      0 127.0.0.1:8000          0.0.0.0:*               LISTEN      -
+tcp        0      0 127.0.0.1:3306          0.0.0.0:*               LISTEN      -
+tcp        0      0 0.0.0.0:80              0.0.0.0:*               LISTEN      -
+tcp        0      0 0.0.0.0:22              0.0.0.0:*               LISTEN      -
+tcp6       0      0 :::80                   :::*                    LISTEN      -
+tcp6       0      0 :::22                   :::*                    LISTEN      -
 ```
 ### WinPEAS
 #WinPEAS というツールをvictim上で実行すると、エスカレーションするための各種情報を表示することができる。
