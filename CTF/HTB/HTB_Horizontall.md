@@ -94,6 +94,8 @@ by OJ Reeves (@TheColonial) & Christian Mehlmauer (@firefart)
 
 ## Enumulation (2nd)
 
+### サブドメイン探索
+
 サブドメインが無いか探索する。
 サブドメインの辞書は[SecList]([https://github.com/danielmiessler/SecLists/blob/master/Discovery/DNS/subdomains-top1million-5000.txt](https://github.com/danielmiessler/SecLists/blob/master/Discovery/DNS/subdomains-top1million-5000.txt))  を使った。
 ( #SecList  は辞書がたくさん入っているgithubリポジトリで便利)
@@ -128,7 +130,7 @@ Requests/sec.: 2.865252
 10.10.11.105 horizontall.htb api-prod.horizontall.htb
 ```
 
- ### #wfuzz の使い方
+ #### #wfuzz の使い方
  
  * -w		<辞書ファイル>
  * -c		カラーでコンソール出力
@@ -138,8 +140,37 @@ Requests/sec.: 2.865252
  * --hc		hideするHTTPレスポンスコード
  * -v		出力テーブルが詳細になる（今回は未使用)
  
-
-
+ 
+ ### ディレクトリ探索
+ 
+ #gobuster でサブドメインのディレクトリを探索。
+ ログイン機能がありそうなことが分かった。
+ 
+ ```text
+ lqq(kali? kali)-[~/htb/horizontall]
+mq$ gobuster dir -u http://api-prod.horizontall.htb -w /usr/share/dirbuster/wordlists/directory-list-2.3-small.txt
+===============================================================
+Gobuster v3.1.0
+by OJ Reeves (@TheColonial) & Christian Mehlmauer (@firefart)
+===============================================================
+[+] Url:                     http://api-prod.horizontall.htb
+[+] Method:                  GET
+[+] Threads:                 10
+[+] Wordlist:                /usr/share/dirbuster/wordlists/directory-list-2.3-small.txt
+[+] Negative Status codes:   404
+[+] User Agent:              gobuster/3.1.0
+[+] Timeout:                 10s
+===============================================================
+2022/01/22 20:05:52 Starting gobuster in directory enumeration mode
+===============================================================
+/reviews              (Status: 200) [Size: 507]
+/users                (Status: 403) [Size: 60]
+/admin                (Status: 200) [Size: 854]
+/Reviews              (Status: 200) [Size: 507]
+/Users                (Status: 403) [Size: 60]
+/Admin                (Status: 200) [Size: 854]
+ ```
+ 
 ## Access(2nd)
 
 ブラウザで
