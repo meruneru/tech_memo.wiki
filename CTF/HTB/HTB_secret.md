@@ -97,9 +97,19 @@ mq$ curl  -X GET -H 'Content-Type: application/json' -H 'auth-token: eyJhbGciOiJ
 ```local-web/routes/private.js```にて、
 theadminという名前のユーザーを管理者と認識する実装となっていることが分かった。
 
-theadminはすでに登録済み、ただしパスワードはわからないという状況。
+theadminはすでに登録済み、ただしパスワードはわからないという状況だが、
+JWTのログイン名だけを変更するだけでログインできるのでは？
 
-.envファイルに
+[JWTのデバッグサイト](https://jwt.io/)に、先ほど作ったアカウントのJWTを入力してみる。
+
+![[assets/Pasted image 20220123163917.png]]
+
+このJWTでイケるかと思いきやNGとなった。
+
+```
+$ curl  -X GET -H 'Content-Type: application/json' -H 'auth-token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2MWVjZjU2NWMzNGJhYjA0NWU4MWE2YjYiLCJuYW1lIjoidGhlYWRtaW4iLCJlbWFpbCI6InlhbWFkYUBkYXNpdGgud29ya3MiLCJpYXQiOjE2NDI5MTk0MjV9.9bSXRjdaB54DYpjA1T87ts7vCqwiDi41PycuG1-BFDY'  http://secret.htb:3000/api/priv
+Invalid Token
+```
 
 
 
