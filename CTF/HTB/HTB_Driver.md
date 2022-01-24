@@ -50,8 +50,24 @@ Host script results:
 
 
 ```text
-┌──(kali㉿kali)-[~/htb/Crocodile]
-└─$ gobuster dir -u crocodile.htb -w ~/wordlist/common.txt                                     
+$ gobuster dir -u http://driver.htb -w /usr/share/wordlists/dirbuster/directory-list-2.3-small.txt
+===============================================================
+Gobuster v3.1.0
+by OJ Reeves (@TheColonial) & Christian Mehlmauer (@firefart)
+===============================================================
+[+] Url:                     http://driver.htb
+[+] Method:                  GET
+[+] Threads:                 10
+[+] Wordlist:                /usr/share/wordlists/dirbuster/directory-list-2.3-small.txt
+[+] Negative Status codes:   404
+[+] User Agent:              gobuster/3.1.0
+[+] Timeout:                 10s
+===============================================================
+2022/01/23 18:38:21 Starting gobuster in directory enumeration mode
+===============================================================
+/images               (Status: 301) [Size: 148] [--> http://driver.htb/images/]
+/Images               (Status: 301) [Size: 148] [--> http://driver.htb/Images/]
+/IMAGES               (Status: 301) [Size: 148] [--> http://driver.htb/IMAGES/]                                 
 ```
 
 ## Access
