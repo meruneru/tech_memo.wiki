@@ -72,6 +72,16 @@ by OJ Reeves (@TheColonial) & Christian Mehlmauer (@firefart)
 
 ## Access
 
+### ブラウザでアクセス
+
+ブラウザにアクセスすると、ID/PWを要求させた。
+admin/adminで入れた。
+
+プリンタードライバーのファームウェアアップデートページのようだ。
+
+
+
+
 ### FTPに繋いでみる。
 
 ```text
