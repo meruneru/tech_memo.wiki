@@ -1,4 +1,4 @@
-# やること
+# やりたいこと
 サーバ上でsshdが動作していて、そこにMacから公開鍵認証でSSHしたい。
 
 1. クライアントであるMacで公開鍵、秘密鍵をssh-keygenで作成
@@ -32,8 +32,17 @@ $ chmod 600 authorized_keys
 $ ssh -i .ssh/id_rsa username@RemoteIP
 ```
 
-ただし、```-i .ssh/id_rsa```はファイル名を変更しなければ省略可能。
+ただし、```-i .ssh/id_rsa```はファイル名やパスを変更しなければ省略可能。
 
+# パスワードログイン禁止
+設定ファイルを変更後、サービスを再起動すると適用される。
+```bash
+$ sudo vi /etc/ssh/sshd_config
+...
+PasswordAuthentication no
+
+$ sudo systemctl restart sshd 
+```
 
 
 
