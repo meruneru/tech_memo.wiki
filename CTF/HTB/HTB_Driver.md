@@ -82,23 +82,11 @@ admin/adminで入れた。
 
 
 
-### FTPに繋いでみる。
 
-```text
-┌──(kali㉿kali)-[~/htb/Crocodile]
-└─$ ftp crocodile.htb                                                         
-```
 
-### MySQLに繋いでみる。
-```text
-$mysql -u root -h 10.129.182.210
-```
 
-### RemoteDesctopに繋いでみる。
-```text
-┌─[htb-meruneru@htb-4ygdk8b8dx]─[~]
-└──╼ $xfreerdp /v:10.129.185.113 /cert:ignore /u:Administrator
-```
+
+
 
 ### SMBに繋いでみる。
 ```text
