@@ -79,6 +79,8 @@ admin/adminで入れた。
 
 プリンタードライバーのファームウェアアップデートページのようだ。
 
+[PHP-Reverse-shell](https://github.com/xdayeh/Php-Reverse-Shell) を使って、クライアント側で```nc```でリッスンして、ファイルアップロードによるリバースシェルを試みたが刺さらず。
+
 
 
 
