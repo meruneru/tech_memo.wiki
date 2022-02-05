@@ -81,9 +81,30 @@ admin/adminで入れた。
 
 [PHP-Reverse-shell](https://github.com/xdayeh/Php-Reverse-Shell) を使って、クライアント側で```nc```でリッスンして、ファイルアップロードによるリバースシェルを試みたが刺さらず。
 
+SMB経由で攻撃するようだ。
 
+## Enumulation
 
+a
+```bash
+┌──(kali㉿kali)-[~/htb/driver]
+└─$ nmap -Pn -script smb-vuln-* driver.htb 
+Host discovery disabled (-Pn). All addresses will be marked 'up' and scan times will be slower.
+Starting Nmap 7.91 ( https://nmap.org ) at 2022-02-04 19:29 EST
+Nmap scan report for driver.htb (10.10.11.106)
+Host is up (0.23s latency).
+Not shown: 997 filtered ports
+PORT    STATE SERVICE
+80/tcp  open  http
+135/tcp open  msrpc
+445/tcp open  microsoft-ds
 
+Host script results:
+|_smb-vuln-ms10-054: false
+|_smb-vuln-ms10-061: No accounts left to try
+
+Nmap done: 1 IP address (1 host up) scanned in 31.72 seconds
+```
 
 
 
