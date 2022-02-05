@@ -84,8 +84,8 @@ admin/adminで入れた。
 SMB経由で攻撃するようだ。
 
 ## Enumulation
+nmapでSMB脆弱性を調べるも見つからず。
 
-a
 ```bash
 ┌──(kali㉿kali)-[~/htb/driver]
 └─$ nmap -Pn -script smb-vuln-* driver.htb 
