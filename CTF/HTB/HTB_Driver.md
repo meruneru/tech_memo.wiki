@@ -195,7 +195,23 @@ SMB1 disabled -- no workgroup available
 
 ## Port5985
 
-[](https://github.com/evilcel3ri/yaCTFpl/blob/aleph/manual.md#port-5985)
+[ここ](https://github.com/evilcel3ri/yaCTFpl/blob/aleph/manual.md#port-5985)をみると、Port 5985が空いていると攻撃できるみたい。
+
+```text
+┌──(kali㉿kali)-[~/htb/driver]
+└─$ nmap -p 5985 driver.htb                                                                             130 ⨯
+Starting Nmap 7.91 ( https://nmap.org ) at 2022-02-06 07:04 EST
+Nmap scan report for driver.htb (10.10.11.106)
+Host is up (0.24s latency).
+
+PORT     STATE SERVICE
+5985/tcp open  wsman
+```
+
+[evil-winrm](https://github.com/Hackplayers/evil-winrm)を使ってみる。
+WS-Management Protocolで実装されていてるWinRM (Windows Remote Management)を悪用してShellを取るみたい。
+
+
 
 
 
