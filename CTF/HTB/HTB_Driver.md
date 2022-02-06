@@ -8,7 +8,7 @@
 
 80(HTTP), 135(RPC), 445(SMB)
 
-SMBで情報収集してweb経由で侵入か？
+#SMB で情報収集してweb経由で侵入か？
 
 ```text
 nmap -sV -sC -Pn driver.htb
@@ -179,6 +179,15 @@ Enter WORKGROUP\tony's password:
         C$              Disk      Default share
         IPC$            IPC       Remote IPC
 SMB1 disabled -- no workgroup available
+
+┌──(kali㉿kali)-[~/htb/driver]
+└─$ sudo smbmap -u tony  -p liltony -H driver.htb                                                         1 ⨯
+[+] IP: driver.htb:445  Name: unknown                                           
+        Disk                                                    Permissions     Comment
+        ----                                                    -----------     -------
+        ADMIN$                                                  NO ACCESS       Remote Admin
+        C$                                                      NO ACCESS       Default share
+        IPC$                                                    READ ONLY       Remote IPC
 ```
 
 
