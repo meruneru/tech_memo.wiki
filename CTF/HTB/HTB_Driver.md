@@ -191,7 +191,11 @@ SMB1 disabled -- no workgroup available
 ```
 
 
+これ以上はみつからず・・・
 
+## Port5985
+
+[](https://github.com/evilcel3ri/yaCTFpl/blob/aleph/manual.md#port-5985)
 
 
 
