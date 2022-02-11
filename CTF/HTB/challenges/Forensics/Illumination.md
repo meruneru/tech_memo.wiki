@@ -44,6 +44,7 @@ Date:   Thu May 30 22:16:02 2019 +0100
 ```
 
 diffをみてみると、tokenがあった。
+#CyberChef  [URL](https://gchq.github.io/CyberChef/)  でFrom Base64で変換するとフラグゲットできた。
 
 ```text
 $ git diff ddc606f8fa05c363ea4de20f31834e97dd527381
