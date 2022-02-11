@@ -7,13 +7,24 @@ There is a sysadmin, who has been dumping all the USB events on his Linux host a
 
 # 解析する
 
+auth.jsonに許可されたUSBデバイスのシリアル番号が記載されていて、
+syslog内には許可されていないシリアル番号があるはず・・・という考え方でログ解析をする。
+
+syslog内のsort済みシリアル番号と、auth.json内のsort済みシリアル番号をdiffを取ると、syslogだけ"71DF5A33EFFDEA5B1882C9FBDC1240C6"という謎のシリアル番号が含まれていた。
+
+フラグかな？と思ったが違ったので、
+googleで"71DF5A33EFFDEA5B1882C9FBDC1240C6"
 
 ```text
 
-lqq(kali?kali)-[~/…/challenges/Forensics/USBRipper/usb-ripper]
-mq$ diff -u auth_serial.txt SerialNumber_only.txt                                                                                                                                                                                                                                                                        1 ?
+$ cat syslog | grep SerialNumber: > syslog.txt
+$ cat syslog.txt| awk '{print $11}' |sort >syslog_serial.txt  
+
+$ cat auth.json| jq '.serial[]'|   sed 's/^.*"\(.*\)".*$/\1/' | sort > auth_serial.txt
+
+$ diff -u auth_serial.txt syslog_serial.txt
 --- auth_serial.txt     2022-02-11 02:52:19.115709663 -0500
-+++ SerialNumber_only.txt       2022-02-11 02:44:32.513189047 -0500
++++ syslog_serial.txt       2022-02-11 02:44:32.513189047 -0500
 @@ -1,4 +1,3 @@
 -0C09754B3AB54EC3581DA83B287685B2
  10004BFF64FBCBAEFE4E94F4F2
