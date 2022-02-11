@@ -3,6 +3,14 @@
 - EASY
 - Windows
 
+SMBの SCF File Attackで使って、サーバのNTLMv2ハッシュを取得し、
+辞書解析することで、ID/PWを奪取する。
+
+SMBにアクセスするも、これといったモノは見つからないが、
+Port 5985が開いていることをもとに、 #evil-winrm を使ってシェルを取得する。
+#evil-winrm は便利で、upload/downloadコマンドが使えて、kaliとサーバ上で簡単にファイを送受信できる。
+
+#WinPEAS  で #spoolsv というプリントスプーラーサービスが動作していることがわかり、 #CVE-2021-34527 #PrintNightmare で管理者権限アカウントを作って管理者権限を奪取する。
 
 ## port scan
 
