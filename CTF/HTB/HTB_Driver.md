@@ -249,7 +249,44 @@ wgetの代わりに、``` Invoke-WebRequest```を使った。
 *Evil-WinRM* PS C:\Users\tony\Documents> ./aaa.exe
 ```
 
+このBoxは #spoolsv が動いていることがわかった。
+#spoolsv とは。プリンターで印刷するデータを一時的に保存するサービスとのこと。
 
+[CVE-2021-34527 PrintNightmare](https://0xdf.gitlab.io/2021/07/08/playing-with-printnightmare.html)という脆弱性を使うことでエスカレーションできる。
+
+```
+  Protocol   Local Address         Local Port    Remote Address        Remote Port     State             Process ID      Process Name
+
+  TCP        0.0.0.0               80            0.0.0.0               0               Listening         4               System
+  TCP        0.0.0.0               135           0.0.0.0        er     0               Listening         708             svchost                                                                                                               TCP        0.0.0.0               445           0.0.0.0               0               Listening         4               System
+  TCP        0.0.0.0               5985          0.0.0.0               0               Listening         4               System
+  TCP        0.0.0.0               47001         0.0.0.0               0               Listening         4               System
+  TCP        0.0.0.0               49408         0.0.0.0               0               Listening         452             wininit
+  TCP        0.0.0.0               49409         0.0.0.0     W         0      y        Listening         832       0     svchost                                                                                                               TCP        0.0.0.0               49410         0.0.0.0               0               Listening         1220            spoolsv
+  TCP        0.0.0.0               49411         0.0.0.0               0               Listening         956             svchost
+  TCP        0.0.0.0               49412         0.0.0.0               0               Listening         568             services
+  TCP        0.0.0.0               49413         0.0.0.0   s           0               Listening         576             lsass
+  TCP        10.10.11.106          139           0.0.0.0               0               Listening         4               System
+  TCP        10.10.11.106          5985          10.10.14.2            57286           Time Wait         0               Idle
+  TCP        10.10.11.106          5985          10.10.14.2            57290           Time Wait         0               Idle
+  TCP        10.10.11.106          5985          10.10.14.2            57292           Established       4               System
+
+  Enumerating IPv6 connections
+
+  Protocol   Local Address                               Local Port    Remote Address                              Remote Port     State             Process ID      Process Name
+
+  TCP        [::]                                        80            [::]                                        0               Listening         4               System
+  TCP        [::]                                        135           [::]                                        0               Listening         708             svchost
+  TCP        [::]                                        445           [::]                                        0               Listening         4               System
+  TCP        [::]                                        5985          [::]                                        0               Listening         4               System
+  TCP        [::]                                        47001         [::]                                        0               Listening         4               System
+  TCP        [::]                                        49408         [::]                                        0               Listening         452             wininit
+  TCP        [::]                                        49409         [::]                                        0               Listening         832             svchost
+  TCP        [::]                                        49410         [::]                                        0               Listening         1220            spoolsv
+  TCP        [::]                                        49411         [::]                                        0               Listening         956             svchost
+  TCP        [::]                                        49412         [::]                                        0               Listening         568             services
+  TCP        [::]                                        49413         [::]                                        0               Listening         576             lsass
+```
 
 
 
