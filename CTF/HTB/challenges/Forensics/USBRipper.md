@@ -28,3 +28,8 @@ mq$ diff -u auth_serial.txt SerialNumber_only.txt                               
  71E083DFE8BA7F4A49E300F
  71E0A2B4894538D0118044CF3
 ```
+
+
+71DF5A33EFFDEA5B1882C9FBDC1240C6
+
+mychemicalromance
