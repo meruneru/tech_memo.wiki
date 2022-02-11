@@ -13,7 +13,7 @@ syslog内には許可されていないシリアル番号があるはず・・�
 syslog内のsort済みシリアル番号と、auth.json内のsort済みシリアル番号をdiffを取ると、syslogだけ"71DF5A33EFFDEA5B1882C9FBDC1240C6"という謎のシリアル番号が含まれていた。
 
 フラグかな？と思ったが違ったので、
-googleで"71DF5A33EFFDEA5B1882C9FBDC1240C6"
+googleで"71DF5A33EFFDEA5B1882C9FBDC1240C6"を検索するとMD5のレインボーテーブルサイトがヒットしたので、Decodeしたら"mychemicalromance"と分かった。
 
 ```text
 
@@ -40,7 +40,3 @@ $ diff -u auth_serial.txt syslog_serial.txt
  71E0A2B4894538D0118044CF3
 ```
 
-
-71DF5A33EFFDEA5B1882C9FBDC1240C6
-
-mychemicalromance
