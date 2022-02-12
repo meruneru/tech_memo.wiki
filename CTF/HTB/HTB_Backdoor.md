@@ -9,6 +9,9 @@
 
 ```text
 nmap -sV -sC -Pn xxx.htb
+Discovered open port 80/tcp on 10.10.11.125
+Discovered open port 22/tcp on 10.10.11.125
+Discovered open port 1337/tcp on 10.10.11.125
 ```
 
 ## Enumulation
