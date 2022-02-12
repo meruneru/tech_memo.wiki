@@ -9,7 +9,7 @@
 
 ```text
 nmap -sV -sC -Pn xxx.htb
-nmap -sV -sC -v -oA nmap/allports -p- 10.10.10.246
+nmap -sV -sC -v -oA allports -p-  xxx.htb
 
 aaa
 ```
