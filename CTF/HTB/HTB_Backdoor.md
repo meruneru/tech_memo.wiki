@@ -5,7 +5,10 @@
 
 ## port scan
 
-#ポート80 は #httpd 
+SSHとHTTPのポートが空いている。Linuxマシン。
+WordPress 5.8.1が動いている。
+
+1334ポートは謎。
 
 ```text
 nmap -sV -sC -Pn xxx.htb
