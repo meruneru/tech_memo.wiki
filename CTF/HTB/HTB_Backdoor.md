@@ -35,11 +35,11 @@ Service Info: OS: Linux; CPE: cpe:/o:linux:linux_kernel
 
 ## Enumulation
 
+Wordpressの基本的なディレクトリ情報は[ここ](https://book.hacktricks.xyz/pentesting/pentesting-web/wordpress)に記載されていた。
+ログインページは
+http://backdoor.htb/wp-login.php
 
-```text
-┌──(kali㉿kali)-[~/htb/Crocodile]
-└─$ gobuster dir -u crocodile.htb -w ~/wordlist/common.txt                                     
-```
+
 
 ## Access
 
