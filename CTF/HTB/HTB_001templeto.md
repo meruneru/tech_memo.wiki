@@ -9,6 +9,9 @@
 
 ```text
 nmap -sV -sC -Pn xxx.htb
+nmap -sV -sC -v -oA nmap/allports -p- 10.10.10.246
+
+aaa
 ```
 
 ## Enumulation
