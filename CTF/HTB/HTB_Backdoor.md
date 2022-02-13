@@ -39,8 +39,18 @@ Wordpressの基本的なディレクトリ情報は[ここ](https://book.hacktri
 ログインページは
 http://backdoor.htb/wp-login.php
 
-
-
+```text
+┌──(kali㉿kali)-[~/htb/backdoor]
+└─$ searchsploit Wordpress 5.8.1                       
+-------------------------------------------------------------------------------------------- ---------------------------------
+ Exploit Title                                                                              |  Path
+-------------------------------------------------------------------------------------------- ---------------------------------
+WordPress Plugin DZS Videogallery < 8.60 - Multiple Vulnerabilities                         | php/webapps/39553.txt
+WordPress Plugin iThemes Security < 7.0.3 - SQL Injection                                   | php/webapps/44943.txt
+WordPress Plugin Rest Google Maps < 7.11.18 - SQL Injection                                 | php/webapps/48918.sh
+-------------------------------------------------------------------------------------------- ---------------------------------
+Shellcodes: No Results
+```
 ## Access
 
 ### FTPに繋いでみる。
