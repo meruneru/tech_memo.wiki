@@ -14,6 +14,6 @@ UITextFiledの各インスタンスの.delegateにselfを代入することで�
 
 ![[ios/assets/Pasted image 20220219170550.png]]
 
-UITextFieldに関するイベント時にTextFieldの
+リターンキーを押された際に呼び出されるコールバックを使うことができる。
 
 ![[ios/assets/Pasted image 20220219170930.png]]
