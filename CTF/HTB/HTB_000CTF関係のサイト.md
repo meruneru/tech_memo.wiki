@@ -18,3 +18,7 @@
 
 ## Burp Suite
 - [BurpSuiteの導入](https://ztetez.hatenablog.com/entry/2019/04/06/165943)
+
+## nuclei
+- [nuclei](https://github.com/projectdiscovery/nuclei)
+	- [解説ページ](https://jpn.nec.com/cybersecurity/blog/211029/index.html)
