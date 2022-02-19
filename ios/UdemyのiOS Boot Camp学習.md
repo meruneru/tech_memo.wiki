@@ -11,8 +11,9 @@
 
 UITextFieldDelegateプロトコルを継承して、
 UITextFiledの各インスタンスの.delegateにselfを代入することで、
-UITextFieldに関するイベント()時に
-
-TextFieldのイベント
 
 ![[ios/assets/Pasted image 20220219170550.png]]
+
+UITextFieldに関するイベント時にTextFieldの
+
+![[ios/assets/Pasted image 20220219170930.png]]
