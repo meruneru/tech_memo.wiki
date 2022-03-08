@@ -20,3 +20,7 @@ POST /post/comment HTTP/1.1 Host: vulnerable-website.com Content-Length: 100 pos
 
 ブログの記事にコメントを投稿できるサービスで、コメント欄に```<script>alert(1);</script>```と投稿するとクリアできた。
 
+
+## Lab: Exploiting cross-site scripting to steal cookies
+
+[link](https://portswigger.net/web-security/cross-site-scripting/exploiting/lab-stealing-cookies)
