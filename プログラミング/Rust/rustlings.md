@@ -32,3 +32,20 @@ mod tests {
     }
 }
 ```
+
+# main関数の戻り値
+mainの戻り値がゼロのとき成功、非ゼロのとき失敗を表す。
+
+https://doc.rust-lang.org/book/ch09-02-recoverable-errors-with-result.html
+
+Result型に```Box<dyn Error>```というトレイトオブジェクトを返すことで、失敗を表現できる。
+Result型のErrをreturnできるようになるようだ。
+
+```
+fn main() -> Result<(), Box<dyn Error>> {
+
+	let x: i64 = user_input.parse()?   // parse失敗でErrをreturn
+
+    Ok(())
+}
+```
