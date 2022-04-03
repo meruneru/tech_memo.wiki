@@ -84,5 +84,23 @@ impl ParsePosNonzeroError {
 
 ```
 
+# Displayトレイトが定義された型だけ呼び出せる
 
+型Tは任意の型が入るが、print()を呼び出せるのはDisplayトレイトが定義された型だけに制限している。
+
+```rust
+pub struct ReportCard<T> {
+    pub grade: T,
+    pub student_name: String,
+    pub student_age: u8,
+}
+
+impl<T:Display> ReportCard<T>{
+    pub fn print(&self) -> String {
+        format!("{} ({}) - achieved a grade of {}",
+            &self.student_name, &self.student_age, &self.grade)
+    }
+}
+
+```
 
