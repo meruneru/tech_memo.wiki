@@ -49,3 +49,40 @@ fn main() -> Result<(), Box<dyn Error>> {
     Ok(())
 }
 ```
+
+# map_errで戻り値の型変換
+
+```.map_err()```はResult型のコンビネータで、
+引数で渡したfunctionをErrのときに呼び出す。
+
+```str::parse()```のエラー時はParseIntを返すが、どうにかしてPaserPosNonzeroErrorという独自定義のエラーに変換したい。
+
+```s.parse().map_err(ParsePosNonzeroError::from_parse_int)?;```このように、parse失敗時にfrom_parse_int()を呼び出し、そのさきで独自定義のエラーを返すことができる。
+
+
+```rust
+
+fn parse_pos_nonzero(s: &str)
+    -> Result<PositiveNonzeroInteger, ParsePosNonzeroError>
+{
+    let x: i64 = s.parse()
+        .map_err(ParsePosNonzeroError::from_parse_int)?;
+    PositiveNonzeroInteger::new(x)
+        .map_err(ParsePosNonzeroError::from_creation)
+}
+
+impl ParsePosNonzeroError {
+    fn from_creation(err: CreationError) -> ParsePosNonzeroError {
+        ParsePosNonzeroError::Creation(err)
+    }
+    // TODO: add another error conversion function here.
+    fn from_parse_int(err: ParseIntError) -> ParsePosNonzeroError {
+        ParsePosNonzeroError::ParseInt(err)
+    }
+}
+
+
+```
+
+
+
