@@ -6,6 +6,7 @@
 - [impacket](https://www.secureauth.com/labs/open-source-tools/impacket/)
 - [CyberChef](https://gchq.github.io/CyberChef/)
 	いろいろな暗号化/復号を試せるwebサイト
+- [A painter and a black cat](https://raintrees.net/projects/a-painter-and-a-black-cat/wiki/CTF_Binary)
 
 # セキュリティ一般
 

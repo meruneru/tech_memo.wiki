@@ -23,8 +23,6 @@ $ hexdump -v -C coregasm
 ![[Pasted image 20220409181845.png]]
 
 
-面白いサイト
-https://raintrees.net/projects/a-painter-and-a-black-cat/wiki/CTF_Binary
 
 
 ///time for core///
