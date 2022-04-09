@@ -12,3 +12,16 @@ core_<生成時刻>_プロセス名
 $ cat /proc/sys/kernel/core_pattern
 $ sudo sysctl -w kernel.core_partetn=core_%t_%e
 ```
+
+
+# coreを見る
+
+```
+$ hexdump -v -C coregasmm
+```
+
+面白いサイト
+https://raintrees.net/projects/a-painter-and-a-black-cat/wiki/CTF_Binary
+
+
+///time for core///
