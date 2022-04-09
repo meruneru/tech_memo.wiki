@@ -16,9 +16,12 @@ $ sudo sysctl -w kernel.core_partetn=core_%t_%e
 
 # coreを見る
 
+```bash
+$ hexdump -v -C coregasm
 ```
-$ hexdump -v -C coregasmm
-```
+
+![[Pasted image 20220409181845.png]]
+
 
 面白いサイト
 https://raintrees.net/projects/a-painter-and-a-black-cat/wiki/CTF_Binary
