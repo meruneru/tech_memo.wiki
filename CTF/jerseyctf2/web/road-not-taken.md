@@ -1,4 +1,5 @@
 # 問題
+解けていない
 
 | category | DIfficulty | Point | AttachedFile | 
 | -------- | ---------- | ----- | ------------ |
@@ -11,4 +12,6 @@ Start here: https://jerseyctf-road-not-taken.chals.io/
 
 PNG画像が貼ってあるだけ。
 ソースコードには、/root/flag.txtというパスがコメントされている。
+
+Local File Inclusion(LFI) を狙う問題のようだが、足がかりが見つからない。
 
