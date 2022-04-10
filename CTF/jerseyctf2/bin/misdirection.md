@@ -13,6 +13,10 @@
 
 
 ```
-RCX: 0x66 ('f')
-> main+53
+$ gdb misdirection
+
+> b *main+53
+> run
+> c
+
 ```
