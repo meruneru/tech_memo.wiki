@@ -15,3 +15,12 @@ PNG画像が貼ってあるだけ。
 
 Local File Inclusion(LFI) を狙う問題のようだが、足がかりが見つからない。
 
+# CVE-2021-042013
+#Apache 2.4.50 - #PathTraversal or Remote Code Execution　の脆弱性を突く問題だった。
+
+
+```
+% git clone https://github.com/TheLastVvV/CVE-2021-42013.git
+
+
+```
