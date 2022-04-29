@@ -5,7 +5,6 @@ import (
 	"os"
 	"path/filepath"
 	"strings"
-	"syscall"
 )
 
 func main() {
@@ -23,13 +22,7 @@ func visit(path string, info os.FileInfo, err error) error {
 }
 
 func printPathAndSize(path string) {
-	// ファイルサイズの取得
-	var s syscall.Stat_t
-	syscall.Stat(path, &s)
-
-	fmt.Print(path)
-	fmt.Print(": ")
-	fmt.Print(s.Size)
-	fmt.Println(" bytes")
+	dirname := filepath.Dir(path)
+	fmt.Println(dirname[2:])
 
 }
