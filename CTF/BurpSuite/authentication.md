@@ -8,9 +8,11 @@
 - 認証ロジックが甘いパターン
 
 # Vulnerabilities in password-based login
+###aa
 
+https://portswigger.net/web-security/authentication/password-based/lab-username-enumeration-via-different-responses
 
-
+BurpSuiteのIntruderで
 
 
 
