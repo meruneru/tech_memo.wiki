@@ -7,12 +7,10 @@ import (
 	"strings"
 )
 
-var m map[string]string
-
 func main() {
 
 	// 再帰あり
-	filepath.Walk("../", visit)
+	filepath.Walk(os.Args[1], visit)
 
 }
 
@@ -24,9 +22,7 @@ func visit(path string, info os.FileInfo, err error) error {
 }
 
 func printPathAndSize(path string) {
-	dirname, filename := filepath.Split(path)
-	m[dirname] = filename
-	fmt.Println(dirname)
-	fmt.Println(filename)
+	_, filename := filepath.Split(path)
+	fmt.Println("- [" + filename + "](" + path + ")")
 
 }
