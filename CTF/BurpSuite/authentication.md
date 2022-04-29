@@ -8,11 +8,13 @@
 - 認証ロジックが甘いパターン
 
 # Vulnerabilities in password-based login
-###aa
-
+## lab: username-enumeration-via-different-responses
 https://portswigger.net/web-security/authentication/password-based/lab-username-enumeration-via-different-responses
 
-BurpSuiteのIntruderで
+提供されたUsername ListとPassword Listを使ってBrute Forceでログインを試みる問題。
+BurpSuiteのIntruderの使い方が練習できる。
+
+
 
 
 
