@@ -14,7 +14,9 @@ https://portswigger.net/web-security/authentication/password-based/lab-username-
 提供されたUsername ListとPassword Listを使ってBrute Forceでログインを試みる問題。
 BurpSuiteのIntruderの使い方が練習できる。
 
+#Intruder を使って
 
+![[Pasted image 20220502094844.png]]
 
 
 
