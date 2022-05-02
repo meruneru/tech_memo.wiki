@@ -14,9 +14,27 @@ https://portswigger.net/web-security/authentication/password-based/lab-username-
 提供されたUsername ListとPassword Listを使ってBrute Forceでログインを試みる問題。
 BurpSuiteのIntruderの使い方が練習できる。
 
-#Intruder を使って
+#Intruder を使ってBrute-forceでID/PWを割り出す。
 
-![[Pasted image 20220502094844.png]]
+1. ユーザーネームのvalueを$で囲う
+
+![[Pasted image 20220502095044.png]]
+
+2. Payloadsでユーザーネームの一覧を登録
+
+Palyload Optionsで提供されたユーザーネームリストをコピペする。
+
+![[Pasted image 20220502095151.png]]
+
+3.  start attackで開始する
+
+Community Editionなので、結構時間がかかるが、
+ResponseのデータLengthを見て、
+登録済みのIDが判明する。
+
+あとは、手順１でパスワード側を$で囲って、次はパスワードを解析する。
+
+
 
 
 
