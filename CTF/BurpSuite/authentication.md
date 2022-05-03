@@ -34,6 +34,7 @@ ResponseのデータLengthを見て、
 
 あとは、手順１でパスワード側を$で囲って、次はパスワードを解析する。
 
+## Lab: Username enumeration via subtly different responses
 
 
 
