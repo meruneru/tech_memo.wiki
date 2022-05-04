@@ -7,13 +7,13 @@
 - [[member-access-into-incomplete-typeとは]]
 - [[Effective-Modern-C---読書メモ]]
 
-## Design Pattern
-- [[Observer-pattern]]
-
-### C++参考サイト(外部)
+## C++参考サイト(外部)
 - [C++11, C14, C17 新機能まとめ 使いそうなものだけ](https://qiita.com/leon-joel/items/81415c1ef355c6246280)
 - [C++14 のラムダ式 完全解説前編](https://gintenlabo.hatenablog.com/entry/20130516/1368711542)
 
+
+## Design Pattern
+- [[Observer-pattern]]
 
 ## golang
 - [[Go moduleの使い方]]
@@ -79,5 +79,5 @@
 - [Google Technical Writing Courses](https://developers.google.com/tech-writing)
 
 
-## 興味深い情報源
+# 興味深い情報源
 - [Google Tech Dev Guide](https://techdevguide.withgoogle.com/)
