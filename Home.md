@@ -70,6 +70,7 @@
 
 ### 参考になる外部サイト
 - [ライティングガイドについて](https://upwrite.jp/writing_professionals/)
+- [質の高い技術文書を書く方法 - As a Futurist...](https://blog.riywo.com/2021/01/how-to-write-high-quality-technical-doc/)
 
 ## English
 
