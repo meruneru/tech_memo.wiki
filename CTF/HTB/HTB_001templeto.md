@@ -22,6 +22,35 @@ aaa
 └─$ gobuster dir -u crocodile.htb -w ~/wordlist/common.txt                                     
 ```
 
+### サブドメイン探索
+
+サブドメインが無いか探索する。
+サブドメインの辞書は[SecList]([https://github.com/danielmiessler/SecLists/blob/master/Discovery/DNS/subdomains-top1million-5000.txt](https://github.com/danielmiessler/SecLists/blob/master/Discovery/DNS/subdomains-top1million-5000.txt))  を使った。
+( #SecList  は辞書がたくさん入っているgithubリポジトリで便利)
+ 
+```
+$ sudo wfuzz -w subdomains-top1million-110000.txt -c -f wfuzz-output.txt -u "horizontall.htb" -H "HOST:FUZZ.horizontall.htb" --hc 301                                                                                                                    1 ?
+ /usr/lib/python3/dist-packages/wfuzz/__init__.py:34: UserWarning:Pycurl is not compiled against Openssl. Wfuzz might not work correctly when fuzzing SSL sites. Check Wfuzz's documentation for more information.
+********************************************************
+* Wfuzz 3.1.0 - The Web Fuzzer                         *
+********************************************************
+
+Target: http://horizontall.htb/
+Total requests: 2
+
+====================================================================================================================================================
+ID           C.Time       Response   Lines      Word     Chars       Server                           Redirect                         Payload
+====================================================================================================================================================
+
+000000001:   0.687s       200        1 L        43 W     901 Ch      nginx/1.14.0 (Ubuntu)                                             "www"
+000000002:   0.694s       200        19 L       33 W     413 Ch      nginx/1.14.0 (Ubuntu)                                             "api-prod"
+
+Total time: 0.698018
+Processed Requests: 2
+Filtered Requests: 0
+Requests/sec.: 2.865252
+```
+
 ## Access
 
 ### FTPに繋いでみる。

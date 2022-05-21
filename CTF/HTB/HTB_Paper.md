@@ -2,7 +2,25 @@
 
 イントロのマシン
 
+　Step0：
 
+　　ターゲットドメインの確定->paper.htb
+
+　Step1：
+
+　　サブドメインの列挙
+
+　Step2：
+
+　　エンドポイントの抽出
+
+　Step3：
+
+　　パラメータの抽出
+
+　Step4：
+
+　　スキャンの開始
 ## port scan
 #ssh, #http, #https
 の３サービス
@@ -52,6 +70,21 @@ PORT    STATE SERVICE VERSION
 /manual
 ```
 
+
+### サブドメイン探索
+X-Backend-Serverにoffice.paperというドメインがあることがわかった。
+
+![[Pasted image 20220521131022.png]]
+
+/etc/hostsに office.paperを追加した。
+
+![[Pasted image 20220521132633.png]]
+
+ちなみに、ｗfuzzでやってみたが、特に見つからず。
+```
+$ sudo wfuzz -w subdomains-top1million-110000.txt -c -f wfuzz-output.txt -u "paper.htb" -H "HOST:FUZZ.paper.htb" --hc 301                                                                                                                    1
+```
+
 ## Access
 
 
@@ -59,7 +92,12 @@ http://paper.htb/manual
 Apacheのドキュメントページ。
 Apache ver.2.4
 
+http://office.paper/
+ブログページにつながった
 
+http://office.paper/wp-login.php
+最下段にログインできるリンクあり。
+ワードプレスの模様。
 
 ### FTPに繋いでみる。
 
