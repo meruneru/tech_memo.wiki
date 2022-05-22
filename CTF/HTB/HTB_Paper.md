@@ -1,15 +1,13 @@
 # Machine - Paper
 
-イントロのマシン
-
 　Step0：
 
 　　ターゲットドメインの確定->paper.htb
 
 　Step1：
 
-　　サブドメインの列挙
-
+　　サブドメインの列挙 -> office.paper, chat.office.paper
+　　
 　Step2：
 
 　　エンドポイントの抽出
@@ -308,3 +306,31 @@ incrontab Not Found
 ```
 
 https://github.com/secnigma/CVE-2021-3560-Polkit-Privilege-Esclation
+上記脆弱性が使えそうだが、上記Githubのスクリプトではうまくできなかった。
+seachsploit内にあるスクリプトでうまくできた。
+
+```
+┌──(kali㉿kali)-[~/share/ctf/htb/paper]
+└─$ searchsploit polkit
+---------------------------------------------------------------------------- ---------------------------------
+ Exploit Title                                                              |  Path
+---------------------------------------------------------------------------- ---------------------------------
+Linux Kernel 4.15.x < 4.19.2 - 'map_write() CAP_SYS_ADMIN' Local Privilege  | linux/local/47167.sh
+Linux Polkit - pkexec helper PTRACE_TRACEME local root (Metasploit)         | linux/local/47543.rb
+PolicyKit polkit-1 < 0.101 - Local Privilege Escalation                     | linux/local/17932.c
+polkit - Temporary auth Hijacking via PID Reuse and Non-atomic Fork         | linux/dos/46105.c
+Polkit 0.105-26 0.117-2 - Local Privilege Escalation                        | linux/local/50011.sh
+systemd - Lack of Seat Verification in PAM Module Permits Spoofing Active S | linux/dos/46743.txt
+---------------------------------------------------------------------------- ---------------------------------
+Shellcodes: No Results
+
+┌──(kali㉿kali)-[~/share/ctf/htb/paper]
+└─$ searchsploit -m 50011.sh 
+
+┌──(kali㉿kali)-[~/share/ctf/htb/paper]
+└─$ nkf -w -Lu --overwrite 50011.sh
+
+```
+
+　50011.shをvictim側に送信して、スクリプトを実行すると
+　hacked/passwordというアカウントが作られ、指示どおりにコマンド打つとrootが取れた。
