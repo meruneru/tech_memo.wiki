@@ -1,4 +1,4 @@
-# Util
+# Web-Util
 https://util.quals.beginners.seccon.jp/
 
 問題文で提供された添付ファイルの中にDockerfilegあり、
@@ -56,6 +56,10 @@ Connection: close
 ```
 あとは、該当ファイルをcatしてフラグゲット。
 
-```
+# reversing - Quiz
+50pt
 
-```
+ELFバイナリが提供される。
+
+
+ctf4b{w0w_d1d_y0u_ca7ch_7h3_fl4g_1n_0n3_sh07?}
