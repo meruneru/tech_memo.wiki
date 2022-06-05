@@ -164,3 +164,34 @@ if __name__ == "__main__":
     main()
 }
 ```
+
+# pwnable - raindrop
+0x00000000004010a0  system@plt
+
+```
+gdb-peda$ i functions
+All defined functions:
+
+Non-debugging symbols:
+0x0000000000401000  _init
+0x0000000000401090  puts@plt
+0x00000000004010a0  system@plt
+0x00000000004010b0  printf@plt
+0x00000000004010c0  alarm@plt
+0x00000000004010d0  read@plt
+0x00000000004010e0  setvbuf@plt
+0x00000000004010f0  _start
+0x0000000000401120  _dl_relocate_static_pie
+0x0000000000401130  deregister_tm_clones
+0x0000000000401160  register_tm_clones
+0x00000000004011a0  __do_global_dtors_aux
+0x00000000004011d0  frame_dummy
+0x00000000004011d6  help
+0x00000000004011ed  main
+0x0000000000401206  vuln
+0x0000000000401277  show_stack
+0x000000000040138d  init
+0x00000000004013f0  __libc_csu_init
+0x0000000000401460  __libc_csu_fini
+0x0000000000401468  _fini
+```
