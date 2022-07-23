@@ -36,36 +36,83 @@ $ docker build  --force-rm=true . -t example:v1
 ## イメージからコンテナを作る
 
 ```
-meruneru@[20:21:27]:~/works/program/go_study/tcpprobe% docker run --entrypoint sh -it -d tcp
-probe:0715
+$ docker run -it -v `pwd`:/home/ -w /home/ example:v1
+```
 
+```-it```をつけることでシェルが立ち上がる。
+exitをするとコンテナを終了することができる。
+
+```Ctl+p q```とすることでコンテナをデタッチすることができる。
+再開するには、アタッチをしてあげれば良い。
+
+```
+$ docker container ls             
+CONTAINER ID   IMAGE          COMMAND   CREATED          STATUS         PORTS     NAMES                          
+0a733ca567d0   example:v1   "bash"    10 seconds ago   Up 9 seconds             laughing_murdock
+6596a131fe0e   folly:v2       "bash"    4 minutes ago    Up 4 minutes             affectionate_zhukovsky
+
+$ docker attach 0a733ca567d0
+```
+```
+```
+
+## 明示的にコンテナを終了させる
+
+```docker ps```は現在稼働中のコンテナのみを表示するが、
+```docker ps -a```とすると現在停止(Exited)しているコンテナも表示できる。
+
+```
+meruneru@[17:27:55]:~/program/c++% docker ps -a        
+CONTAINER ID   IMAGE          COMMAND                  CREATED             STATUS                         PORTS   
+                                                        NAMES
+0a733ca567d0   compilerbook   "bash"                   50 seconds ago      Up 49 seconds                          
+                                                        laughing_murdock
+6596a131fe0e   folly:v2       "bash"                   4 minutes ago       Up 4 minutes                           
+                                                        affectionate_zhukovsky
+fe8f11db8955   folly:v2       "bash"                   6 minutes ago       Exited (0) 5 minutes ago               
+                                                        epic_austin
+f14f1ebb62f6   folly:v2       "bash"                   6 minutes ago       Exited (0) 6 minutes ago               
+                                                        great_pare
+faf464f1b845   folly:v2       "bash"                   6 minutes ago       Exited (0) 6 minutes ago               
+                                                        cool_bouman
+39ec2b326235   folly:v2       "bash"                   6 minutes ago       Exited (0) 6 minutes ago                                                                       epic_ellis
+f234924f9e2c   3d00d06f299c   "bash"                   12 minutes ago      Exited (0) 12 minutes ago              
+                                                        compassionate_swanson
+98a006acc281   3d00d06f299c   "bash"                   13 minutes ago      Exited (0) 13 minutes ago              
+                                                        gifted_hopper
+e1a75bc0833d   3d00d06f299c   "bash"                   14 minutes ago      Exited (0) 13 minutes ago              
+                                                        crazy_kare
+e4defcbf2ec6   folly:v1       "bash"                   59 minutes ago      Exited (0) 59 minutes ago       
+```
+
+停止したコンテナは```docker rm```でコンテナを破棄できる。
+
+```
+$ docker rm fe8f11db8955
+```
+```
+
+dockerを停止して破棄するのは面倒なので、
+コンテナ生成時に```--rm```をつけておくと、
+コンテナ停止で自動破棄となる。
 
 ```
 
-### その場限りのコンテナを使用する
-
-### 明示的に終了させる必要があるコンテナを作成する
-
-コンテナに接続する際にshを実行して繋げてexitしても、
-コンテナは終了していない。
-
 ```
-meruneru@[20:31:27]:~/works/program/go_study/tcpprobe% docker ps
-CONTAINER ID   IMAGE                    COMMAND   CREATED         STATUS         PORTS      NAMES
-a9233732b13e   tcpprobe:0715            "sh"      3 minutes ago   Up 3 minutes   8081/tcp   intelligent_johnson
-01ea3d21bd23   kalilinux/kali-rolling   "bash"    6 weeks ago     Up 6 weeks                frosty_wozniak
+meruneru@[17:39:47]:~/program/c++% docker run --rm -it compilerbook
 
-meruneru@[20:31:30]:~/works/program/go_study/tcpprobe% docker exec -it a9233732b13e sh
-/ # exit
+meruneru@[17:40:15]:~/program/c++% docker ps          
+CONTAINER ID   IMAGE          COMMAND   CREATED          STATUS          PORTS     NAMES
+5322717bf487   compilerbook   "bash"    27 seconds ago   Up 20 seconds             sleepy_johnson
+6596a131fe0e   folly:v2       "bash"    16 minutes ago   Up 16 minutes             affectionate_zhukovsky
 
-meruneru@[20:31:49]:~/works/program/go_study/tcpprobe% docker ps                      
-CONTAINER ID   IMAGE                    COMMAND   CREATED         STATUS         PORTS      NAMES
-a9233732b13e   tcpprobe:0715            "sh"      3 minutes ago   Up 3 minutes   8081/tcp   intelligent_johnson
-01ea3d21bd23   kalilinux/kali-rolling   "bash"    6 weeks ago     Up 6 weeks                frosty_wozniak
+meruneru@[17:40:21]:~/program/c++% docker stop 5322717bf487
+5322717bf487
 
+meruneru@[17:40:40]:~/program/c++% docker ps -a
+CONTAINER ID   IMAGE          COMMAND                  CREATED             STATUS                         PORTS                                                           NAMES
 ```
 
-#### 明示的にコンテナを終了させる
 
 ## コンテナからイメージをリバースで作る
 
