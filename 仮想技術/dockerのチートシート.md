@@ -27,8 +27,11 @@ CONTAINER ID   IMAGE                    COMMAND   CREATED         STATUS        
 名前を指定しない場合は、イメージ一覧で```<none>```と表示される。
 
 ```
-$ docker build . -t example:v1
+$ docker build  --force-rm=true . -t example:v1
 ```
+
+イメージ作成途中に失敗するとゴミが生成されてしまうため、
+```--force-rm=true```を付けておくと自動削除してくれる。
 
 ## イメージからコンテナを作る
 
@@ -80,4 +83,15 @@ meruneru@[20:12:57]:~/works/program/go_study/tcpprobe% docker stop 066bead9f482
 meruneru@[20:13:12]:~/works/program/go_study/tcpprobe% docker ps               
 CONTAINER ID   IMAGE                    COMMAND   CREATED       STATUS       PORTS     NAMES
 01ea3d21bd23   kalilinux/kali-rolling   "bash"    6 weeks ago   Up 6 weeks             frosty_wozniak
+```
+
+## dockerのファイル使用量を確認する
+
+```
+meruneru@[12:49:49]:~/program/c++% docker system df
+TYPE            TOTAL     ACTIVE    SIZE      RECLAIMABLE
+Images          2         1         507.2MB   495.8MB (97%)
+Containers      4         0         0B        0B
+Local Volumes   0         0         0B        0B
+Build Cache     23        4         183MB     183MB
 ```
