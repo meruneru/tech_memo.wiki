@@ -250,8 +250,8 @@ http://opensource.htb/cmd?cmd=cat /proc/self/cgroup
                                                 
 ```
 
-0859fd53-ef96-4924-8a48-1ba37afb764c
-
+0859fd53-ef96-4924-8a48-1ba37afb764cf21495246fb224b86b44d79d737b662093cd06ab0c48ee6624bf355a57dfaa58
+392-729-970
 
 
 
