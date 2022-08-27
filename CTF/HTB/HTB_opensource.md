@@ -88,10 +88,67 @@ PORT     STATE    SERVICE VERSION
 ```
 
 
-## console pin
+## Access
 
+80番ポートが開いてるので、ブラウザでアクセスしてみる。
+https://opensource.htb/
+
+ページ下部にて、ソースコードをダウンロードできる。
+また、試しにファイルをアップロードすることもできる。
+
+nmapの結果から、Werkzeug/2.1.2 を調べると、RCE脆弱性があることがわかる。
 https://book.hacktricks.xyz/network-services-pentesting/pentesting-web/werkzeug
 https://ctftime.org/writeup/17955
+
+https://opensource.htb/console　にアクセスしてみると、pinコードを要求される。
+
+
+## ソースコード
+ダウンロードしたフォルダの中には.gitフォルダがある。
+
+```
+meruneru@[9:56:35]:~/program/ctf/htb/opensource/source% git branch         
+  dev
+* public
+meruneru@[9:56:39]:~/program/ctf/htb/opensource/source% git checkout dev   
+Switched to branch 'dev'
+meruneru@[9:56:44]:~/program/ctf/htb/opensource/source% git log 
+commit c41fedef2ec6df98735c11b2faf1e79ef492a0f3 (HEAD -> dev)
+Author: gituser <gituser@local>
+Date:   Thu Apr 28 13:47:24 2022 +0200
+
+    ease testing
+
+commit be4da71987bbbc8fae7c961fb2de01ebd0be1997
+Author: gituser <gituser@local>
+Date:   Thu Apr 28 13:46:54 2022 +0200
+
+    added gitignore
+
+commit a76f8f75f7a4a12b706b0cf9c983796fa1985820
+Author: gituser <gituser@local>
+Date:   Thu Apr 28 13:46:16 2022 +0200
+
+    updated
+
+commit ee9d9f1ef9156c787d53074493e39ae364cd1e05
+Author: gituser <gituser@local>
+Date:   Thu Apr 28 13:45:17 2022 +0200
+
+    initial
+meruneru@[9:57:18]:~/program/ctf/htb/opensource/source% git diff ee9d9f1ef9156c787d53074493e39ae364cd1e05 a76f8f75f7a4a12b706b0cf9c983796fa1985820
+--- /dev/null
++++ b/app/.vscode/settings.json
+@@ -0,0 +1,5 @@
++{
++  "python.pythonPath": "/home/dev01/.virtualenvs/flask-app-b5GscEs_/bin/python",
++  "http.proxy": "http://dev01:Soulless_Developer#2022@10.10.10.128:5187/",
++  "http.proxyStrictSSL": false
++}
+...
+```
+http.proxyより、ID: dev01, PW:Soulless_Developerらしい。
+
 
 __import__('os').popen('whoami').read();
 
@@ -117,44 +174,12 @@ c3476d0d-d6bf-44fc-8ca2-d67dfa9db008
 ```
 
 c3476d0d-d6bf-44fc-8ca2-d67dfa9db008session-7.scope
-## Enumulation
 
 
-```text
-┌──(kali㉿kali)-[~/htb/Crocodile]
-└─$ gobuster dir -u crocodile.htb -w ~/wordlist/common.txt                                     
-```
 
-### サブドメイン探索
 
-サブドメインが無いか探索する。
-サブドメインの辞書は[SecList]([https://github.com/danielmiessler/SecLists/blob/master/Discovery/DNS/subdomains-top1million-5000.txt](https://github.com/danielmiessler/SecLists/blob/master/Discovery/DNS/subdomains-top1million-5000.txt))  を使った。
-( #SecList  は辞書がたくさん入っているgithubリポジトリで便利)
- 
-```
-$ sudo wfuzz -w subdomains-top1million-110000.txt -c -f wfuzz-output.txt -u "horizontall.htb" -H "HOST:FUZZ.horizontall.htb" --hc 301                                                                                                                    1 ?
- /usr/lib/python3/dist-packages/wfuzz/__init__.py:34: UserWarning:Pycurl is not compiled against Openssl. Wfuzz might not work correctly when fuzzing SSL sites. Check Wfuzz's documentation for more information.
-********************************************************
-* Wfuzz 3.1.0 - The Web Fuzzer                         *
-********************************************************
 
-Target: http://horizontall.htb/
-Total requests: 2
 
-====================================================================================================================================================
-ID           C.Time       Response   Lines      Word     Chars       Server                           Redirect                         Payload
-====================================================================================================================================================
-
-000000001:   0.687s       200        1 L        43 W     901 Ch      nginx/1.14.0 (Ubuntu)                                             "www"
-000000002:   0.694s       200        19 L       33 W     413 Ch      nginx/1.14.0 (Ubuntu)                                             "api-prod"
-
-Total time: 0.698018
-Processed Requests: 2
-Filtered Requests: 0
-Requests/sec.: 2.865252
-```
-
-## Access
 
 ### FTPに繋いでみる。
 
