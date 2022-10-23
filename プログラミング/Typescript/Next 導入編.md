@@ -33,6 +33,9 @@ let y = heavyTask(5)
 y.then(
   (res)=>console.log(res)
 )
-
-
 ```
+
+## Next.jsのサーバーサイドデバッグ
+
+普通にデバッガーが使える。
+https://nextjs-ja-translation-docs.vercel.app/docs/advanced-features/debugging
