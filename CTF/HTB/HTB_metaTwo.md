@@ -80,7 +80,7 @@ Wordpressで作られたサイトで、ログインしてサンプルページ�
 下記がログインページ。
 http://metapress.htb/wp-login.php
 
-WappalyzerによるとWordpress5.6.2とわかった。
+	WappalyzerによるとWordpress5.6.2とわかった。
 
 
 ## Enumulation
