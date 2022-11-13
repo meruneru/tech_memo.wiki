@@ -1,7 +1,5 @@
 # Machine - Templeto
 
-イントロのマシン
-
 　Step0：
 
 　　ターゲットドメインの確定->paper.htb
@@ -24,13 +22,9 @@
 　　
 ## port scan
 
-#ポート80 は #httpd 
-
 ```text
 nmap -sV -sC -Pn xxx.htb
 nmap -sV -sC -v -oA allports -p-  xxx.htb
-
-aaa
 ```
 
 ## Enumulation
