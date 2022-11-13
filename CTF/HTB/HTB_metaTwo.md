@@ -97,7 +97,11 @@ $ docker run -it --rm wpscanteam/wpscan --url http://metapress.htb --enumerate u
 ```
 adminとmanagerというアカウントがあることがわかった。
 
+脆弱性スキャンしたが見つからず。（[wpscan](https://wpscan.com/) の無料アカウントは必要）
 
+```
+docker run -it --rm wpscanteam/wpscan --url http://metapress.htb -e vp --api-token xxxxxxxxx
+```
 
 
 
