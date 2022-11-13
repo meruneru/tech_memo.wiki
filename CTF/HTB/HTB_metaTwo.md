@@ -85,11 +85,25 @@ WappalyzerによるとWordpress5.6.2とわかった。
 
 ## Enumulation
 
+[ここ](https://book.hacktricks.xyz/network-services-pentesting/pentesting-web/wordpress#automatic-tools)で[ wpscan](https://github.com/wpscanteam/wpscan)というツールが紹介されている。
+#wpscan はWordpressのEnumulationをするツールとのこと。
 
+[参考：WPScanを使ってWordpressをスキャンする](https://qiita.com/koujimatsuda11/items/d49e8642dea1a1b0d067)
+
+macでも動かせるようにdockerで検査する。
 ```text
-┌──(kali㉿kali)-[~/htb/Crocodile]
-└─$ gobuster dir -u crocodile.htb -w ~/wordlist/common.txt                                     
+$ docker pull wpscanteam/wpscan
+$ docker run -it --rm wpscanteam/wpscan --url http://metapress.htb --enumerate u
 ```
+adminとmanagerというアカウントがあることがわかった。
+
+
+
+
+
+
+
+
 
 ### サブドメイン探索
 
