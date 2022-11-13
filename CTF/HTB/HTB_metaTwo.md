@@ -77,7 +77,10 @@ eventsページでは、startupのミーティング参加が行えるページ�
 サイト内検索でadminと調べると、サンプルページがあった。
 Wordpressで作られたサイトで、ログインしてサンプルページを消してね、と記載があった。
 
+下記がログインページ。
+http://metapress.htb/wp-login.php
 
+WappalyzerによるとWordpress5.6.2とわかった。
 
 
 ## Enumulation
