@@ -13,6 +13,17 @@ $ aws lambda create-function --function-name MyLambdaFunction --zip-file fileb:/
 $ aws lambda update-function-code --function-name MyLambdaFunction --zip-file fileb://deployment.zip
 ```
 
+# Docker
+AWS ESRに事前にリポジトリを作成する。
 
 
 
+# SAM
+ローカル環境で実行するにはAWS SAMを使う。
+
+```text
+$ sam init --runtime python3.8 --name notify-web-update
+$ sam build
+$ sam local invoke NotifyWebUpdateFunction
+
+```
