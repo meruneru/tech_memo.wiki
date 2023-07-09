@@ -14,9 +14,12 @@ $ aws lambda update-function-code --function-name MyLambdaFunction --zip-file fi
 ```
 
 # Docker
-AWS ESRに事前にリポジトリを作成する。
+AWS ESRに事前にリポジトリを作成する。リポジトリにpushコマンドが記載されている
 
+```text
+docker build -t notify-web-update .
 
+```
 
 # SAM
 ローカル環境で実行するにはAWS SAMを使う。
