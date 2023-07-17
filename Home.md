@@ -11,11 +11,10 @@
 - [C++11, C14, C17 新機能まとめ 使いそうなものだけ](https://qiita.com/leon-joel/items/81415c1ef355c6246280)
 - [C++14 のラムダ式 完全解説前編](https://gintenlabo.hatenablog.com/entry/20130516/1368711542)
 
-
 ## Design Pattern
 - [[Observer-pattern]]
 
-## golang
+## go言語
 - [[Go moduleの使い方]]
 - [[ゴルーチン]]
 - [[Goプログラムのソフトウェア構造図の作り方]]
@@ -50,6 +49,8 @@
 # 開発環境
 ## git
 - [[githubをcloneした後にpushできなかった件]]
+- [[Githubにpush済みのコミットを改変する]]
+- [[ローカルの変更を破棄してpullする方法]]
 
 ## Linux
  - [[MarkdownとTextileの変換]]
@@ -58,7 +59,10 @@
 ## vim
 - [[Neovim]]
 
-## 仮想技術
+# クラウド
+## AWS
+- [[Lambdaのコマンドメモ]]
+## docker/仮想化技術
 - [[dockerのチートシート]]
 
 # ハード系
