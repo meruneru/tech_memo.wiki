@@ -1,4 +1,4 @@
-# Machine - Templeto
+# Machine - PC
 
 　Step0：
 
@@ -23,8 +23,23 @@
 ## port scan
 
 ```text
-nmap -sV -sC -Pn xxx.htb
-nmap -sV -sC -v -oA allports -p-  xxx.htb
+┌──(kali㉿kali)-[~/htb/pc]
+└─$ nmap -sV -sC -Pn pc.htb -oN nmap.log
+Host discovery disabled (-Pn). All addresses will be marked 'up' and scan times will be slower.
+Starting Nmap 7.91 ( https://nmap.org ) at 2023-08-03 09:19 EDT
+Nmap scan report for pc.htb (10.10.11.214)
+Host is up (0.22s latency).
+Not shown: 999 filtered ports
+PORT   STATE SERVICE VERSION
+22/tcp open  ssh     OpenSSH 8.2p1 Ubuntu 4ubuntu0.7 (Ubuntu Linux; protocol 2.0)
+| ssh-hostkey: 
+|   3072 91:bf:44:ed:ea:1e:32:24:30:1f:53:2c:ea:71:e5:ef (RSA)
+|   256 84:86:a6:e2:04:ab:df:f7:1d:45:6c:cf:39:58:09:de (ECDSA)
+|_  256 1a:a8:95:72:51:5e:8e:3c:f1:80:f5:42:fd:0a:28:1c (ED25519)
+Service Info: OS: Linux; CPE: cpe:/o:linux:linux_kernel
+
+Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+Nmap done: 1 IP address (1 host up) scanned in 31.74 seconds
 ```
 
 ## Enumulation
