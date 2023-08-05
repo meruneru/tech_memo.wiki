@@ -8,6 +8,7 @@
 	いろいろな暗号化/復号を試せるwebサイト
 - [A painter and a black cat](https://raintrees.net/projects/a-painter-and-a-black-cat/wiki/CTF_Binary)
 - [revshells.com](https://www.revshells.com/)
+- [Youtube: ippsec](https://ippsec.rocks)
 
 # セキュリティ一般
 

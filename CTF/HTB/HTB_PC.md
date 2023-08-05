@@ -22,71 +22,74 @@
 　　
 ## port scan
 
+SSH と #gRPC(50051) のポートが開いている。
+ポート全スキャンをしないと見つからなかった。 
+「–min-rate」は1秒あたりに送信するパケット数を指定できて、多いほど調査が早い。
+
 ```text
 ┌──(kali㉿kali)-[~/htb/pc]
-└─$ nmap -sV -sC -Pn pc.htb -oN nmap.log
-Host discovery disabled (-Pn). All addresses will be marked 'up' and scan times will be slower.
-Starting Nmap 7.91 ( https://nmap.org ) at 2023-08-03 09:19 EDT
-Nmap scan report for pc.htb (10.10.11.214)
-Host is up (0.22s latency).
-Not shown: 999 filtered ports
-PORT   STATE SERVICE VERSION
-22/tcp open  ssh     OpenSSH 8.2p1 Ubuntu 4ubuntu0.7 (Ubuntu Linux; protocol 2.0)
-| ssh-hostkey: 
-|   3072 91:bf:44:ed:ea:1e:32:24:30:1f:53:2c:ea:71:e5:ef (RSA)
-|   256 84:86:a6:e2:04:ab:df:f7:1d:45:6c:cf:39:58:09:de (ECDSA)
-|_  256 1a:a8:95:72:51:5e:8e:3c:f1:80:f5:42:fd:0a:28:1c (ED25519)
-Service Info: OS: Linux; CPE: cpe:/o:linux:linux_kernel
-
-Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
-Nmap done: 1 IP address (1 host up) scanned in 31.74 seconds
-```
-
-## Enumulation
-
-
-```text
-┌──(kali㉿kali)-[~/htb/Crocodile]
-└─$ gobuster dir -u crocodile.htb -w ~/wordlist/common.txt                                     
-```
-
-### サブドメイン探索
-
-サブドメインが無いか探索する。
-サブドメインの辞書は[SecList]([https://github.com/danielmiessler/SecLists/blob/master/Discovery/DNS/subdomains-top1million-5000.txt](https://github.com/danielmiessler/SecLists/blob/master/Discovery/DNS/subdomains-top1million-5000.txt))  を使った。
-( #SecList  は辞書がたくさん入っているgithubリポジトリで便利)
- 
-```
-$ sudo wfuzz -w subdomains-top1million-110000.txt -c -f wfuzz-output.txt -u "horizontall.htb" -H "HOST:FUZZ.horizontall.htb" --hc 301                                                                                                                    1 ?
- /usr/lib/python3/dist-packages/wfuzz/__init__.py:34: UserWarning:Pycurl is not compiled against Openssl. Wfuzz might not work correctly when fuzzing SSL sites. Check Wfuzz's documentation for more information.
-********************************************************
-* Wfuzz 3.1.0 - The Web Fuzzer                         *
-********************************************************
-
-Target: http://horizontall.htb/
-Total requests: 2
-
-====================================================================================================================================================
-ID           C.Time       Response   Lines      Word     Chars       Server                           Redirect                         Payload
-====================================================================================================================================================
-
-000000001:   0.687s       200        1 L        43 W     901 Ch      nginx/1.14.0 (Ubuntu)                                             "www"
-000000002:   0.694s       200        19 L       33 W     413 Ch      nginx/1.14.0 (Ubuntu)                                             "api-prod"
-
-Total time: 0.698018
-Processed Requests: 2
-Filtered Requests: 0
-Requests/sec.: 2.865252
+└─$ nmap -p- -sC -sV --min-rate 5000 10.10.11.214 -oN nmappc -Pn
+# Nmap 7.91 scan initiated Fri Aug  4 20:38:07 2023 as: nmap -p- -sC -sV --min-rate 5000 -oN nmap.log -Pn pc.htb                         
+Nmap scan report for pc.htb (10.10.11.214)                                                                                               
+Host is up (0.26s latency).                                                                                                              
+Not shown: 65533 filtered ports                                                                                                          
+PORT      STATE SERVICE VERSION                                                                                                          
+22/tcp    open  ssh     OpenSSH 8.2p1 Ubuntu 4ubuntu0.7 (Ubuntu Linux; protocol 2.0)                                                     
+| ssh-hostkey:                                                                                                                           
+|   3072 91:bf:44:ed:ea:1e:32:24:30:1f:53:2c:ea:71:e5:ef (RSA)                                                                           
+|   256 84:86:a6:e2:04:ab:df:f7:1d:45:6c:cf:39:58:09:de (ECDSA)                                                                          
+|_  256 1a:a8:95:72:51:5e:8e:3c:f1:80:f5:42:fd:0a:28:1c (ED25519)                                                                        
+50051/tcp open  unknown                                                                                                                  
+1 service unrecognized despite returning data. If you know the service/version, please submit the following fingerprint at https://nmap.o
+rg/cgi-bin/submit.cgi?new-service :                                                                                                      
+SF-Port50051-TCP:V=7.91%I=7%D=8/4%Time=64CD9A34%P=x86_64-pc-linux-gnu%r(NU           
 ```
 
 ## Access
 
-### FTPに繋いでみる。
+### gRPCに繋いでみる。
 
+[awsome gRPC](https://github.com/grpc-ecosystem/awesome-grpc#tools-gui)でgRPCのツールを探してみると[gRPC UI](https://github.com/fullstorydev/grpcui)がスターが多かったので、これを使ってみる。
+postmanのgRPCバージョンのようなツールみたいだ。
+
+httpアクセスする際は "-plaintext"と指定する必要があるみたいだ。
+これで"http://127.0.0.1:34529/" にアクセスできる。
 ```text
-┌──(kali㉿kali)-[~/htb/Crocodile]
-└─$ ftp crocodile.htb                                                         
+┌──(kali㉿kali)-[~]
+└─$ ./go/bin/grpcui pc.htb:50051
+Failed to dial target host "pc.htb:50051": tls: first record does not look like a TLS handshake
+                                                                   
+┌──(kali㉿kali)-[~]
+└─$ ./go/bin/grpcui -plaintext pc.htb:50051                    1 ⨯
+gRPC Web UI available at http://127.0.0.1:34529/
+/usr/bin/xdg-open: 882: www-browser: not found
+/usr/bin/xdg-open: 882: links2: not found
+/usr/bin/xdg-open: 882: elinks: not found
+/usr/bin/xdg-open: 882: links: not found
+/usr/bin/xdg-open: 882: lynx: not found
+/usr/bin/xdg-open: 882: w3m: not found
+xdg-open: no method available for opening 'http://127.0.0.1:34529/'
+Failed to open browser: exit status 3                                                  
 ```
+
+![[./assets/Pasted image 20230805105144.png]]
+
+
+試しに、admin/adminでログインすると、成功した。
+
+* Respoinse Data
+{
+  "message": "Your id is 885."
+}
+
+* Response Trailers
+token	b'eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ1c2VyX2lkIjoiYWRtaW4iLCJleHAiOjE2OTEyMTE0MTV9.995pxfzZ6tJ13SnctqasX53StHy30_w1ob52_SDbzks'
+
+
+
+
+
+
 
 ### MySQLに繋いでみる。
 ```text
