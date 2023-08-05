@@ -79,11 +79,11 @@ Failed to open browser: exit status 3
 
 * Respoinse Data
 {
-  "message": "Your id is 383."
+  "message": "Your id is 487."
 }
 
 * Response Trailers
-token	b'eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ1c2VyX2lkIjoiYWRtaW4iLCJleHAiOjE2OTEyMjgyOTV9.hxnTbwG25EBPvKuJMzlvaU8WwqaMopf81X2cNXXcsBs'
+token	b'eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ1c2VyX2lkIjoiYWRtaW4iLCJleHAiOjE2OTEyMzUwMTV9.kdnwvXSfzWYWWH9pqlCRijW6SkaVogtv13MwQI5WZaw'
 
 
 ## Burpsuiteでリクエストを見て、ファイルに保存する
