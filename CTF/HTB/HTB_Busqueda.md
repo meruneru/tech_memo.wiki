@@ -138,6 +138,68 @@ usage: sudoedit [-ABknS] [-r role] [-t type] [-C num] [-D directory] [-g group]
                 file ...
 ```
 
+
+
+
+
+```
+ Active Ports
+m https://book.hacktricks.xyz/linux-hardening/privilege-escalation#open-ports
+tcp        0      0 127.0.0.1:37435         0.0.0.0:*               LISTEN      -
+tcp        0      0 127.0.0.1:3000          0.0.0.0:*               LISTEN      -
+tcp        0      0 127.0.0.1:5000          0.0.0.0:*               LISTEN      1684/python3
+tcp        0      0 127.0.0.1:3306          0.0.0.0:*               LISTEN      -
+tcp        0      0 127.0.0.1:222           0.0.0.0:*               LISTEN      -
+tcp        0      0 0.0.0.0:22              0.0.0.0:*               LISTEN      -
+tcp        0      0 127.0.0.53:53           0.0.0.0:*               LISTEN      -
+tcp6       0      0 :::80                   :::*                    LISTEN      -
+tcp6       0      0 :::22                   :::*                    LISTEN      -
+```
+
+```
+-rw-r--r-- 1 root root 837 Feb 20 14:06 /etc/apache2/sites-available/000-default.conf
+<VirtualHost *:80>
+        ProxyPreserveHost On
+        ServerName searcher.htb
+        ServerAdmin admin@searcher.htb
+        ProxyPass / http://127.0.0.1:5000/
+        ProxyPassReverse / http://127.0.0.1:5000/
+        RewriteEngine On
+        RewriteCond %{HTTP_HOST} !^searcher.htb$
+        RewriteRule /.* http://searcher.htb/ [R]
+        ErrorLog ${APACHE_LOG_DIR}/error.log
+
+<VirtualHost *:80>
+        ProxyPreserveHost On
+        ServerName gitea.searcher.htb
+        ServerAdmin admin@searcher.htb
+        ProxyPass / http://127.0.0.1:3000/
+        ProxyPassReverse / http://127.0.0.1:3000/
+        ErrorLog ${APACHE_LOG_DIR}/error.log
+
+-rw-r--r-- 1 root root 837 Feb 20 14:06 /etc/apache2/sites-available/000-default.conf
+<VirtualHost *:80>
+        ProxyPreserveHost On
+        ServerName searcher.htb
+        ServerAdmin admin@searcher.htb
+        ProxyPass / http://127.0.0.1:5000/
+        ProxyPassReverse / http://127.0.0.1:5000/
+        RewriteEngine On
+        RewriteCond %{HTTP_HOST} !^searcher.htb$
+        RewriteRule /.* http://searcher.htb/ [R]
+        ErrorLog ${APACHE_LOG_DIR}/error.log
+        CustomLog ${APACHE_LOG_DIR}/access.log combined
+```
+
+
+
+
+
+
+
+
+
+
 ### viの権限昇格
 [viの権限昇格を紹介しているサイト](https://gtfobins.github.io/gtfobins/vi/#sudo)がのっていて、それを実行すると良かった。
 [GTFOBins](https://gtfobins.github.io/)というLinuxコマンドの権限バイパスをする手法がまとまっていた。
