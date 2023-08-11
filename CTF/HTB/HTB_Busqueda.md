@@ -24,7 +24,7 @@
 
 全ポートスキャンした結果、80, 22が開いている。
 
-下記にリダイレクトする。
+下記にリダイレクトするため、/etc/hostsにsearcher.htbを追記する。
 |_http-title: Did not follow redirect to http://searcher.htb/
 
 
@@ -54,16 +54,6 @@ Service detection performed. Please report any incorrect results at https://nmap
 ## Access
 
 ### HTTPに繋いでみる。
-
-```text
-┌──(kali㉿kali)-[~/htb/Crocodile]
-└─$ ftp crocodile.htb                                                         
-```
-
-### MySQLに繋いでみる。
-```text
-$mysql -u root -h 10.129.182.210
-```
 
 
 ### ブラウザにログインして、ログイン画面でSQL Injectionしてみる。
