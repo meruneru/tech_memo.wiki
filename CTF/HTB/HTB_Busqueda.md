@@ -24,6 +24,10 @@
 
 全ポートスキャンした結果、80, 22が開いている。
 
+下記にリダイレクトする。
+|_http-title: Did not follow redirect to http://searcher.htb/
+
+
 ```text
 nmap -sV -sC -Pn -p- --min-rate 5000 -oN nmap.txt busqueda.htb
 lqq(kali?kali)-[~/htb/busqueda]
