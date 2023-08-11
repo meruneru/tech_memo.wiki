@@ -1,25 +1,17 @@
 # Machine - Busqueda
 
-　Step0：
+OS: Linux
 
-　　ターゲットドメインの確定->busqueda.htb, searcher.paper
+SearchorというOSSのwebサービスが動いていて、その脆弱性を突くことでシェルが取れた。
 
-　Step1：
+LinPEASを使うと、パスワードらしき文字列が見つかり、sshできるようになった。
+また、ローカルサービスでgiteaが動いていることが分かった。
 
-　　サブドメインの列挙 -> busqueda.paper, 
-　　
-　Step2：
+"sudo -l"でsudoで実行できるコマンド/opt/scripts/system-checkup.pyの存在がわかった。
+docker inspectでgiteaのadministratorのパスワードが判明する。
 
-　　エンドポイントの抽出
-
-　Step3：
-
-　　パラメータの抽出
-
-　Step4：
-
-　　スキャンの開始
-　　
+giteaにadministratorでログインすると、system-checkup.pyのソースコードが見える。
+そのコード曰く、カレントディレクトリの"full-checkup.sh"をじｋｋ
 ## port scan
 
 全ポートスキャンした結果、80, 22が開いている。
@@ -252,7 +244,7 @@ administrator/yuiu1hoiu4i5ho1uh でgiteaにログインできる。
 scripts/system-checkup.pyを見ると、
 full-checkupアクションは、カレントディレクトリの'full-checkup.sh'を実行することがわかる。
 
-あとは、リバースシェルをsystem-checkup.py に叩かせるようにすればrootがとれる
+あとは、リバースシェルをsystem-checkup.py に叩かせるようにすればrootがとれた。
 
 ```local
 lqq(kali?kali)-[~/htb/busqueda/Exploit-for-Searchor-2.4.0-Arbitrary-CMD-Injection]
