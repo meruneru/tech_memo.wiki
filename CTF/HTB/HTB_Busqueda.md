@@ -2,11 +2,11 @@
 
 　Step0：
 
-　　ターゲットドメインの確定->paper.htb
+　　ターゲットドメインの確定->busqueda.htb, searcher.paper
 
 　Step1：
 
-　　サブドメインの列挙 -> office.paper, chat.office.paper
+　　サブドメインの列挙 -> busqueda.paper, 
 　　
 　Step2：
 
@@ -22,52 +22,34 @@
 　　
 ## port scan
 
-```text
-nmap -sV -sC -Pn xxx.htb
-nmap -sV -sC -v -oA allports -p-  xxx.htb
-nmap -sV -sC -Pn -p- --min-rate 5000 -oN nmappc xxx.htb 
-```
-
-## Enumulation
-
+全ポートスキャンした結果、80, 22が開いている。
 
 ```text
-┌──(kali㉿kali)-[~/htb/Crocodile]
-└─$ gobuster dir -u crocodile.htb -w ~/wordlist/common.txt                                     
-```
+nmap -sV -sC -Pn -p- --min-rate 5000 -oN nmap.txt busqueda.htb
+lqq(kali?kali)-[~/htb/busqueda]
+mq$ cat nmap.txt
+# Nmap 7.91 scan initiated Thu Aug 10 23:48:18 2023 as: nmap -sV -sC -Pn -p- --min-rate 5000 -oN nmap.txt busqueda.htb
+Warning: 10.10.11.208 giving up on port because retransmission cap hit (10).
+Nmap scan report for busqueda.htb (10.10.11.208)
+Host is up (0.27s latency).
+Not shown: 61793 filtered ports, 3740 closed ports
+PORT   STATE SERVICE VERSION
+22/tcp open  ssh     OpenSSH 8.9p1 Ubuntu 3ubuntu0.1 (Ubuntu Linux; protocol 2.0)
+| ssh-hostkey:
+|   256 4f:e3:a6:67:a2:27:f9:11:8d:c3:0e:d7:73:a0:2c:28 (ECDSA)
+|_  256 81:6e:78:76:6b:8a:ea:7d:1b:ab:d4:36:b7:f8:ec:c4 (ED25519)
+80/tcp open  http    Apache httpd 2.4.52
+|_http-server-header: Apache/2.4.52 (Ubuntu)
+|_http-title: Did not follow redirect to http://searcher.htb/
+Service Info: Host: searcher.htb; OS: Linux; CPE: cpe:/o:linux:linux_kernel
 
-### サブドメイン探索
-
-サブドメインが無いか探索する。
-サブドメインの辞書は[SecList]([https://github.com/danielmiessler/SecLists/blob/master/Discovery/DNS/subdomains-top1million-5000.txt](https://github.com/danielmiessler/SecLists/blob/master/Discovery/DNS/subdomains-top1million-5000.txt))  を使った。
-( #SecList  は辞書がたくさん入っているgithubリポジトリで便利)
- 
-```
-$ sudo wfuzz -w subdomains-top1million-110000.txt -c -f wfuzz-output.txt -u "horizontall.htb" -H "HOST:FUZZ.horizontall.htb" --hc 301                                                                                                                    1 ?
- /usr/lib/python3/dist-packages/wfuzz/__init__.py:34: UserWarning:Pycurl is not compiled against Openssl. Wfuzz might not work correctly when fuzzing SSL sites. Check Wfuzz's documentation for more information.
-********************************************************
-* Wfuzz 3.1.0 - The Web Fuzzer                         *
-********************************************************
-
-Target: http://horizontall.htb/
-Total requests: 2
-
-====================================================================================================================================================
-ID           C.Time       Response   Lines      Word     Chars       Server                           Redirect                         Payload
-====================================================================================================================================================
-
-000000001:   0.687s       200        1 L        43 W     901 Ch      nginx/1.14.0 (Ubuntu)                                             "www"
-000000002:   0.694s       200        19 L       33 W     413 Ch      nginx/1.14.0 (Ubuntu)                                             "api-prod"
-
-Total time: 0.698018
-Processed Requests: 2
-Filtered Requests: 0
-Requests/sec.: 2.865252
+Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+# Nmap done at Thu Aug 10 23:52:11 2023 -- 1 IP address (1 host up) scanned in 232.79 seconds
 ```
 
 ## Access
 
-### FTPに繋いでみる。
+### HTTPに繋いでみる。
 
 ```text
 ┌──(kali㉿kali)-[~/htb/Crocodile]
@@ -79,51 +61,6 @@ Requests/sec.: 2.865252
 $mysql -u root -h 10.129.182.210
 ```
 
-### RemoteDesctopに繋いでみる。
-```text
-┌─[htb-meruneru@htb-4ygdk8b8dx]─[~]
-└──╼ $xfreerdp /v:10.129.185.113 /cert:ignore /u:Administrator
-```
-
-### SMBに繋いでみる。
-```text
-┌─[htb-meruneru@htb-4ygdk8b8dx]─[~]
-└──╼ $smbclient -L 10.129.185.108 
-Enter WORKGROUP\htb-meruneru's password: 
-
-	Sharename       Type      Comment
-	---------       ----      -------
-	ADMIN$          Disk      Remote Admin
-	C$              Disk      Default share
-	IPC$            IPC       Remote IPC
-	WorkShares      Disk     
-
-┌─[✗]─[htb-meruneru@htb-4ygdk8b8dx]─[~]
-└──╼ $smbclient  //10.129.185.108/WorkShares
-Enter WORKGROUP\htb-meruneru's password: 
-Try "help" to get a list of possible commands.
-smb: \> 
-smb: \> ls
-  .                                   D        0  Mon Mar 29 08:22:01 2021
-  ..                                  D        0  Mon Mar 29 08:22:01 2021
-  Amy.J                               D        0  Mon Mar 29 09:08:24 2021
-  James.P                             D        0  Thu Jun  3 08:38:03 2021
-
-smb: \> get Amy.J\worknotes.txt 
-getting file \Amy.J\worknotes.txt of size 94 as Amy.J\worknotes.txt (0.3 KiloBytes/sec) (average 0.3 KiloBytes/sec)
-smb: \> get James.P\flag.txt 
-getting file \James.P\flag.txt of size 32 as James.P\flag.txt (0.1 KiloBytes/sec) (average 0.2 KiloBytes/sec)
-smb: \> 
-
-```
-
-### #impacket というpythonライブラリでWindowsにアクセスすることもできることもある。
-
-```text
-┌──(kali㉿kali)-[~/tool/impacket]
-└─$ psexec.py administrator:@10.129.59.146
-                                                       
-```
 
 ### ブラウザにログインして、ログイン画面でSQL Injectionしてみる。
 ```text
