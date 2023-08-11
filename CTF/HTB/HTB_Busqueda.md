@@ -185,7 +185,7 @@ tcp6       0      0 :::22                   :::*                    LISTEN      
 ```
 
 "/var/www/app/"には、.gitがあることを発見した。
-configをみると、giteaのユーザー、パスワードがあった。
+configをみると、giteaのユーザー、パスワードがあった。(LinPEAS)
 
 "url = http://cody:jh1usoih2bkjaspwe92@gitea.searcher.htb/cody/Searcher_site.git"
 
@@ -204,4 +204,22 @@ jh1usoih2bkjaspwe92
 $ ssh -L 3000:127.0.0.1:3000 svc@busqueda.htb
 ```
 
-あとは、"http://localhost:3000"にアクセス
+あとは、"http://localhost:3000" にアクセス
+cody:jh1usoih2bkjaspwe92でログインできるものの、これと言って無し。
+
+あらためて、sudo コマンドで実行できるコマンドを確認した。
+
+```
+svc@busqueda:~$ sudo -l
+[sudo] password for svc:
+Matching Defaults entries for svc on busqueda:
+    env_reset, mail_badpass, secure_path=/usr/local/sbin\:/usr/local/bin\:/usr/sbin\:/usr/bin\:/sbin\:/bin\:/snap/bin, use_pty
+
+User svc may run the following commands on busqueda:
+    (root) /usr/bin/python3 /opt/scripts/system-checkup.py *
+
+svc@busqueda:~$ cat /opt/scripts/system-checkup.py
+cat: /opt/scripts/system-checkup.py: Permission denied
+```
+
+system-checkup.pyはあるが、中身は見えない。
