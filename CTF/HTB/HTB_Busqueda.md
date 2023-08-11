@@ -127,20 +127,13 @@ less -r /dev/shm/linpeas.txt #Read with colors
    Download URL: https://codeload.github.com/worawit/CVE-2021-3156/zip/main
 ```
 
-"sudoedit: "から始まるエラーが表示されたら、CVE-2021-3156の脆弱性があるシステムらしい。
-```
-svc@busqueda:~$ sudoedit -s /
-sudoedit -s /
-sudoedit: invalid option -- 's'
-usage: sudoedit -h | -V
-usage: sudoedit [-ABknS] [-r role] [-t type] [-C num] [-D directory] [-g group]
-                [-h host] [-p prompt] [-R directory] [-T timeout] [-u user]
-                file ...
-```
+でも、sudoのバージョンを見たら、この脆弱性は使えなかった。
 
 
+ポートを見ると、3000, 5000番が開いている。
+giteaが動いているようだ。
 
-
+SSHでポートフォワーディングできればいいが、svcユーザーのパスワードがわからない・・・。
 
 ```
  Active Ports
@@ -191,13 +184,17 @@ tcp6       0      0 :::22                   :::*                    LISTEN      
         CustomLog ${APACHE_LOG_DIR}/access.log combined
 ```
 
+"/var/www/app/"には、.gitがあることを発見した。
+configをみると、giteaのユーザー、パスワードがあった。
 
+"url = http://cody:jh1usoih2bkjaspwe92@gitea.searcher.htb/cody/Searcher_site.git"
 
+いろいろ試した結果、SSHできるようになった。
 
-
-
-
-
+```local
+$ ssh busqueda.htb -l svc
+jh1usoih2bkjaspwe92
+```
 
 
 ### viの権限昇格
