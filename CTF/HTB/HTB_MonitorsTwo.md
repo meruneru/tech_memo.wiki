@@ -22,10 +22,28 @@
 　　
 ## port scan
 
+22, 80 が開いている。
+
 ```text
-nmap -sV -sC -Pn xxx.htb
-nmap -sV -sC -v -oA allports -p-  xxx.htb
-nmap -sV -sC -Pn -p- --min-rate 5000 -oN nmap.txt monitorstwo.htb 
+lqq(kali?kali)-[~/htb/MonitorsTwo]
+mq$ nmap -sV -sC -Pn -p- --min-rate 5000 -oN nmap.txt monitorstwo.htb
+Host discovery disabled (-Pn). All addresses will be marked 'up' and scan times will be slower.
+Starting Nmap 7.91 ( https://nmap.org ) at 2023-08-11 07:48 EDT
+Stats: 0:02:18 elapsed; 0 hosts completed (1 up), 1 undergoing Connect Scan
+Connect Scan Timing: About 98.94% done; ETC: 07:50 (0:00:01 remaining)
+Nmap scan report for monitorstwo.htb (10.10.11.211)
+Host is up (0.27s latency).
+Not shown: 64780 filtered ports, 753 closed ports
+PORT   STATE SERVICE VERSION
+22/tcp open  ssh     OpenSSH 8.2p1 Ubuntu 4ubuntu0.5 (Ubuntu Linux; protocol 2.0)
+| ssh-hostkey:
+|   3072 48:ad:d5:b8:3a:9f:bc:be:f7:e8:20:1e:f6:bf:de:ae (RSA)
+|   256 b7:89:6c:0b:20:ed:49:b2:c1:86:7c:29:92:74:1c:1f (ECDSA)
+|_  256 18:cd:9d:08:a6:21:a8:b8:b6:f7:9f:8d:40:51:54:fb (ED25519)
+80/tcp open  http    nginx 1.18.0 (Ubuntu)
+|_http-server-header: nginx/1.18.0 (Ubuntu)
+|_http-title: Login to Cacti
+Service Info: OS: Linux; CPE: cpe:/o:linux:linux_kernel
 ```
 
 ## Enumulation
