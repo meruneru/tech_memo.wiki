@@ -11,7 +11,8 @@ LinPEASを使うと、パスワードらしき文字列が見つかり、sshで�
 docker inspectでgiteaのadministratorのパスワードが判明する。
 
 giteaにadministratorでログインすると、system-checkup.pyのソースコードが見える。
-そのコード曰く、カレントディレクトリの"full-checkup.sh"をじｋｋ
+そのコード曰く、カレントディレクトリの"full-checkup.sh"を実行していることがわかり、
+リバースシェルを書いた"full-checkup.sh"を用意することで、root権限を取得できた。
 ## port scan
 
 全ポートスキャンした結果、80, 22が開いている。
