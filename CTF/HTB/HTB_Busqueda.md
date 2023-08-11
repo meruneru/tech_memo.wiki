@@ -55,9 +55,22 @@ Service detection performed. Please report any incorrect results at https://nmap
 
 ### HTTPに繋いでみる。
 
-engine, queryに対してXSSできないかいろいろ試したがｄ
+engine, queryに対してXSSできないかいろいろ試したがダメだった。
+[XSStrike]([s0md3v/XSStrike: Most advanced XSS scanner. (github.com)](https://github.com/s0md3v/XSStrike)) というXSSがあるかどうか調べるツールを使ってもダメだった。
+ 
 http://searcher.htb/search?engine=PyPi&query=apple"
+
 Searchor 2.4.0が動いている。
+
+このソフトの脆弱性を調べると[POC-Searchor-2.4.2 Exploit]([jonnyzar/POC-Searchor-2.4.2: eval() Exploit POC for Searchor 2.4.2 and lower (github.com)](https://github.com/jonnyzar/POC-Searchor-2.4.2)) や [nikn0laty/Exploit-for-Searchor-2.4.0-Arbitrary-CMD-Injection: Reverse Shell Exploit for Searchor <= 2.4.2 (2.4.0) (github.com)](https://github.com/nikn0laty/Exploit-for-Searchor-2.4.0-Arbitrary-CMD-Injection)が見つかった。
+
+[nikn0laty/Exploit-for-Searchor-2.4.0-Arbitrary-CMD-Injection: Reverse Shell Exploit for Searchor <= 2.4.2 (2.4.0) (github.com)](https://github.com/nikn0laty/Exploit-for-Searchor-2.4.0-Arbitrary-CMD-Injection) を使うと、リバースシェルが成立した。
+
+
+
+
+
+
 
 
 
