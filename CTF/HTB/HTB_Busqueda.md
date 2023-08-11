@@ -55,6 +55,11 @@ Service detection performed. Please report any incorrect results at https://nmap
 
 ### HTTPに繋いでみる。
 
+engine, queryに対してXSSできないかいろいろ試したがｄ
+http://searcher.htb/search?engine=PyPi&query=apple"
+Searchor 2.4.0が動いている。
+
+
 
 ### ブラウザにログインして、ログイン画面でSQL Injectionしてみる。
 ```text
