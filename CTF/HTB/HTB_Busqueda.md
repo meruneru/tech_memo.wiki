@@ -189,26 +189,19 @@ configをみると、giteaのユーザー、パスワードがあった。
 
 "url = http://cody:jh1usoih2bkjaspwe92@gitea.searcher.htb/cody/Searcher_site.git"
 
-いろいろ試した結果、SSHできるようになった。
+いろいろ試した結果、さっき見つけたパスワードでSSHできるようになった。
 
 ```local
 $ ssh busqueda.htb -l svc
 jh1usoih2bkjaspwe92
 ```
 
+### SSH ポートフォワーディング
 
-### viの権限昇格
-[viの権限昇格を紹介しているサイト](https://gtfobins.github.io/gtfobins/vi/#sudo)がのっていて、それを実行すると良かった。
-[GTFOBins](https://gtfobins.github.io/)というLinuxコマンドの権限バイパスをする手法がまとまっていた。
+下記でリモートのポート3000を、ローカルのポート3000にフォワーディングする。
 
-### bashのセットUIDビット
-
-```
-chmod u+s /usr/bin/bash
+```local
+$ ssh -L 3000:127.0.0.1:3000 svc@busqueda.htb
 ```
 
--pオプションをつけることで、bashの所有者rootとしてログインできる。
-```victim
-sau@pc:~$ bash -p
-bash-5.0# 
-```
+あとは、"http://localhost:3000"にアクセス
