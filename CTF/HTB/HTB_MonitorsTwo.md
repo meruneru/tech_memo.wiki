@@ -236,6 +236,13 @@ lease note that running containers should be stopped and restarted for the permi
 
 ```
 
+2.10.9で不具合は修正されたとのことなので、刺さるはず。
+
+```
+marcus@monitorstwo:~$ docker --version
+Docker version 20.10.5+dfsg1, build 55c4c88
+```
+
 ## 管理者権限を取得
 
 ### LinPEAS
