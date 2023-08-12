@@ -1,7 +1,18 @@
 # Machine - MonitorsTwo
 
+OS: Linux
 
-　　
+Cactiの脆弱性をついて、docker内部のシェルをゲット。
+
+MYSQLを実行して、ユーザー名をゲットする。
+パスワードはjohn the ripperで解析する。
+
+SSHでログインすると、メールでdockerに関する脆弱性があることがわかる。
+その内容は、docker内部で設定した権限が、ホスト側でも適用されてしまうという。
+
+docker内部でlinpeas.shで調べた結果、capshでbashにsetuid bitを立てることができた。
+
+あとは、ホスト側でexp.shを叩いて、root権限を取れた。
 ## port scan
 
 22, 80 が開いている。
@@ -213,6 +224,7 @@ marcus@monitorstwo:~$ cat user.txt
 
 CVE-2021-41091は、DockerのMobyというソフトの脆弱性で、権限が無くてもディレクトリの閲覧や実行ができるようだ。
 
+
 ```victim
 marcus@monitorstwo:~$ cat /var/mail/marcus 
 ...
@@ -237,6 +249,11 @@ lease note that running containers should be stopped and restarted for the permi
 ```
 
 2.10.9で不具合は修正されたとのことなので、刺さるはず。
+https://github.com/UncleJ4ck/CVE-2021-41091
+
+Cactiサービスは、docker上で動作している。
+docker上で動いているコンテナ内のbashのsetuid bitを立てて、
+ホスト側でexp.shを実行することで、権限昇格ができる。
 
 ```
 marcus@monitorstwo:~$ docker --version
@@ -247,9 +264,10 @@ Docker version 20.10.5+dfsg1, build 55c4c88
 
 ### LinPEAS
 
-権限昇格のための情報を収集する #LinPEAS [github](https://github.com/carlospolop/PEASS-ng/tree/master/linPEAS) を実行する。
+www-dataにて、権限昇格のための情報を収集する #LinPEAS [github](https://github.com/carlospolop/PEASS-ng/tree/master/linPEAS) を実行する。
 
 capshが強調表示されている。capshをChatGPTに聞いてみる
+capshでsetuid bitを立てることができる。
 
 ![[./assets/Pasted image 20230812091135.png]]
 
@@ -262,12 +280,15 @@ capshが強調表示されている。capshをChatGPTに聞いてみる
 
 ### bashのセットUIDビット
 
-```
+コンテナ内で下記を実行する。
+```www-data
 chmod u+s /usr/bin/bash
 ```
 
--pオプションをつけることで、bashの所有者rootとしてログインできる。
+sshで下記を実行することで、root権限のbashが使える
 ```victim
-sau@pc:~$ bash -p
-bash-5.0# 
+marcus@monitorstwo:~$ ./exp.sh
+
+marcus@monitorstwo:~$ /var/lib/docker/overlay2/c41d5854e43bd996e128d647cb526b73d04c9ad6325201c85f73fdba372cb2f1/merged/bin/bash -p
 ```
+

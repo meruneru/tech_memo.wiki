@@ -25,7 +25,13 @@
 ```text
 nmap -sV -sC -Pn xxx.htb
 nmap -sV -sC -v -oA allports -p-  xxx.htb
+
 nmap -sV -sC -Pn -p- --min-rate 5000 -oN nmap.txt xxx.htb 
+#script無し、全探索
+nmap  -Pn -p- --min-rate 5000 -oN nmap.txt sau.htb  
+
+UDP
+$ sudo nmap -sU -top-ports 20 sau.htb
 ```
 
 ## Enumulation
