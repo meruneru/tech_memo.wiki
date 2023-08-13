@@ -22,13 +22,37 @@
 　　
 ## port scan
 
+SSHとHTTPが開いている。
+
 ```text
 #script無し、全探索
-nmap  -Pn -p- --min-rate 5000 -oN nmap.txt topology.htb  
+┌──(kali㉿kali)-[~/htb/topology]
+└─$ nmap  -Pn -p- --min-rate 5000 -oN nmap.txt topology.htb  
+Starting Nmap 7.94 ( https://nmap.org ) at 2023-08-12 21:19 EDT
+Nmap scan report for topology.htb (10.10.11.217)
+Host is up (0.30s latency).
+Not shown: 65411 filtered tcp ports (no-response), 122 closed tcp ports (conn-refused)
+PORT   STATE SERVICE
+22/tcp open  ssh
+80/tcp open  http
 
 # その後、ポート指定して、スクリプト検索
-nmap -sV -sC -Pn -p- --min-rate 5000 -oN nmap.txt topology.htb 
+┌──(kali㉿kali)-[~/htb/topology]
+└─$ nmap -sV -sC -Pn -p 22,80 --min-rate 5000 -oN nmap.txt topology.htb 
+Starting Nmap 7.94 ( https://nmap.org ) at 2023-08-12 21:18 EDT
+Nmap scan report for topology.htb (10.10.11.217)
+Host is up (0.31s latency).
 
+PORT   STATE SERVICE VERSION
+22/tcp open  ssh     OpenSSH 8.2p1 Ubuntu 4ubuntu0.7 (Ubuntu Linux; protocol 2.0)
+| ssh-hostkey: 
+|   3072 dc:bc:32:86:e8:e8:45:78:10:bc:2b:5d:bf:0f:55:c6 (RSA)
+|   256 d9:f3:39:69:2c:6c:27:f1:a9:2d:50:6c:a7:9f:1c:33 (ECDSA)
+|_  256 4c:a6:50:75:d0:93:4f:9c:4a:1b:89:0a:7a:27:08:d7 (ED25519)
+80/tcp open  http    Apache httpd 2.4.41 ((Ubuntu))
+|_http-server-header: Apache/2.4.41 (Ubuntu)
+|_http-title: Miskatonic University | Topology Group
+Service Info: OS: Linux; CPE: cpe:/o:linux:linux_kernel
 UDP
 $ sudo nmap -sU -top-ports 20 topology.htb
 PORT      STATE         SERVICE
@@ -54,6 +78,14 @@ PORT      STATE         SERVICE
 49152/udp closed        unknown
 ```
 
+
+## Access
+
+サイトに行くと、大学のページで、LaTex Equation Generatorというサービスを公開していた。
+
+http://latex.topology.htb/equation.php
+サブドメインにlatexが付いているので、/etc/hostsに追加する。
+
 ## Enumulation
 
 
@@ -69,29 +101,14 @@ PORT      STATE         SERVICE
 ( #SecList  は辞書がたくさん入っているgithubリポジトリで便利)
  
 ```
-$ sudo wfuzz -w subdomains-top1million-110000.txt -c -f wfuzz-output.txt -u "horizontall.htb" -H "HOST:FUZZ.horizontall.htb" --hc 301                                                                                                                    1 ?
- /usr/lib/python3/dist-packages/wfuzz/__init__.py:34: UserWarning:Pycurl is not compiled against Openssl. Wfuzz might not work correctly when fuzzing SSL sites. Check Wfuzz's documentation for more information.
-********************************************************
-* Wfuzz 3.1.0 - The Web Fuzzer                         *
-********************************************************
+┌──(kali㉿kali)-[~/htb/topology]
+└─$ sudo wfuzz -w /home/kali/SecLists/Discovery/DNS/subdomains-top1million-110000.txt -c -f wfuzz-output.txt -u "topology.htb" -H "HOST:FUZZ.topology.htb" --hc 301 --hh 6767  
 
-Target: http://horizontall.htb/
-Total requests: 2
 
-====================================================================================================================================================
-ID           C.Time       Response   Lines      Word     Chars       Server                           Redirect                         Payload
-====================================================================================================================================================
 
-000000001:   0.687s       200        1 L        43 W     901 Ch      nginx/1.14.0 (Ubuntu)                                             "www"
-000000002:   0.694s       200        19 L       33 W     413 Ch      nginx/1.14.0 (Ubuntu)                                             "api-prod"
-
-Total time: 0.698018
-Processed Requests: 2
-Filtered Requests: 0
-Requests/sec.: 2.865252
 ```
 
-## Access
+
 
 ### FTPに繋いでみる。
 
