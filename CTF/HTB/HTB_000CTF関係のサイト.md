@@ -1,7 +1,9 @@
 # CTF関係のサイト
 
-- [Hack Tricks](https://book.hacktricks.xyz/)
+- ★ [Hack Tricks](https://book.hacktricks.xyz/)
 	いろいろな攻撃手法がまとめらているサイト
+- ★ https://exploit-notes.hdks.org/
+
 - [Reverse Shell Cheat Sheet](https://github.com/swisskyrepo/PayloadsAllTheThings/blob/master/Methodology%20and%20Resources/Reverse%20Shell%20Cheatsheet.md)  
 - [impacket](https://www.secureauth.com/labs/open-source-tools/impacket/)
 - [CyberChef](https://gchq.github.io/CyberChef/)
