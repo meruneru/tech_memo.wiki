@@ -74,7 +74,11 @@ ftp> get backup.zip
 
 
 ┌──(kali㉿kali)-[~/htb/vaccine]                                               
-└─$ john --wordlist=/usr/share/wordlists/rockyou.txt ./hash.txt                   Using default input encoding: UTF-8                                           Loaded 1 password hash (PKZIP [32/64])                                       Will run 4 OpenMP threads                                                     Press 'q' or Ctrl-C to abort, almost any other key for status                 741852963        (backup.zip)                                                 1g 0:00:00:00 DONE (2021-11-20 08:37) 11.11g/s 91022p/s 91022c/s 91022C/s 123456..whitetiger                                                                        
+└─$ john --wordlist=/usr/share/wordlists/rockyou.txt ./hash.txt 
+Using default input encoding: UTF-8                                          
+Loaded 1 password hash (PKZIP [32/64])                                       Will run 4 OpenMP threads                                                     
+Press 'q' or Ctrl-C to abort, almost any other key for status
+741852963        (backup.zip)                                                 1g 0:00:00:00 DONE (2021-11-20 08:37) 11.11g/s 91022p/s 91022c/s 91022C/s 123456..whitetiger                                                                        
 Use the "--show" option to display all of the cracked passwords reliably
 Session completed                      
 ```
