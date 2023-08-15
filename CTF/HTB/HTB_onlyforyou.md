@@ -341,7 +341,11 @@ JOURNAL_STREAM=9:38339
 PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 OLDPWD=/var/www/only4you.htb
 _=/usr/bin/env
+```
 
+#netstat でリッスン中のポートを調べる。
+
+```
 www-data@only4you:~$ netstat -ntlp   
 netstat -ntlp
 Active Internet connections (only servers)
