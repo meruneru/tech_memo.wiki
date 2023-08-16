@@ -1,43 +1,19 @@
 # Machine - Templeto
-
-　Step0：
-
-　　ターゲットドメインの確定->paper.htb
-
-　Step1：
-
-　　サブドメインの列挙 -> office.paper, chat.office.paper
-　　
-　Step2：
-
-　　エンドポイントの抽出
-
-　Step3：
-
-　　パラメータの抽出
-
-　Step4：
-
-　　スキャンの開始
 　　
 ## port scan
 
 ```text
-nmap -sV -sC -Pn xxx.htb
-nmap -sV -sC -v -oA allports -p-  xxx.htb
-
 #script無し、全探索
-nmap  -Pn -p- --min-rate 5000 -oN nmap.txt sau.htb  
+nmap  -Pn -p- --min-rate 5000 -oN nmapAll.txt xxx.htb  
 
 # その後、ポート指定して、スクリプト検索
-nmap -sV -sC -Pn -p- --min-rate 5000 -oN nmap.txt xxx.htb 
+nmap -sV -sC -Pn -p- --min-rate 5000 -oN nmapSelected.txt xxx.htb 
 
 UDP
-$ sudo nmap -sU -top-ports 20 sau.htb
+$ sudo nmap -sU -top-ports 20 -oN nmapUDP.txt xxx.htb
 ```
 
 ## Enumulation
-
 
 ```text
 ┌──(kali㉿kali)-[~/htb/Crocodile]
@@ -63,6 +39,8 @@ ID           Response   Lines    Word       Chars       Payload
 ```
 
 ## Access
+
+### HTTPに繋いでみる。
 
 ### FTPに繋いでみる。
 
