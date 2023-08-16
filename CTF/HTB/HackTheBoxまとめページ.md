@@ -2,51 +2,51 @@
 
 ### Starting Point TIER0
 - [[HTB_Meow]]
-- [[HTB_Fawn.md]]
-- [[HTB_Dancing.md]]
+- [[HTB_Fawn]]
+- [[HTB_Dancing]]
 - Redeemer
-- [[HTB_Explosion.md]]
-- [[HTB_Preignition.md]]
+- [[HTB_Explosion]]
+- [[HTB_Preignition]]
 - Mongod
 - Synced
 ### Starting Point TIER1
-- [[HTB_Appointment.md]]
-- [[HTB_Sequel.md]]
-- [[HTB_Crocodile.md]]
+- [[HTB_Appointment]]
+- [[HTB_Sequel]]
+- [[HTB_Crocodile]]
 - Responder
 - Three
-- [[HTB_Ignition.md]]
+- [[HTB_Ignition]]
 - Bike
 - Funnel
-- [[HTB_Pennyworth.md]]
-- [[HTB_tactics.md]]
+- [[HTB_Pennyworth]]
+- [[HTB_tactics]]
 ### Starting Point TIER2
-- [[HTB_archetype.md]]
-- [[HTB_Oopsle.md]]
-- [[HTB_vaccine.md]]
-- [[HTB_included.md]]
-- [[HTB_markup.md]]
+- [[HTB_archetype]]
+- [[HTB_Oopsle]]
+- [[HTB_vaccine]]
+- [[HTB_included]]
+- [[HTB_markup]]
 
 ### Machines
-- [[HTB_Backdoor.md]]
-- [[HTB_Busqueda.md]]
-- [[HTB_Driver.md]]
-- [[HTB_Horizontall.md]]
-- [[HTB_keeper.md]]
-- [[HTB_metaTwo.md]]
-- [[HTB_MonitorsTwo.md]]
-- [[HTB_onlyforyou.md]]
-- [[HTB_opensource.md]]
-- [[HTB_Paper.md]]
-- [[HTB_PC.md]]
-- [[HTB_Pilgrimage.md]]
-- [[HTB_Sau.md]]
-- [[HTB_secret.md]]
-- [[HTB_topology.md]]
+- [[HTB_Backdoor]]
+- [[HTB_Busqueda]]
+- [[HTB_Driver]]
+- [[HTB_Horizontall]]
+- [[HTB_keeper]]
+- [[HTB_metaTwo]]
+- [[HTB_MonitorsTwo]]
+- [[HTB_onlyforyou]]
+- [[HTB_opensource]]
+- [[HTB_Paper]]
+- [[HTB_PC]]
+- [[HTB_Pilgrimage]]
+- [[HTB_Sau]]
+- [[HTB_secret]]
+- [[HTB_topology]]
 
 ### Web challenge
-- [[HTB_web_Gunship.md]]
-- [[HTB_web_Templated.md]]
+- [[HTB_web_Gunship]]
+- [[HTB_web_Templated]]
 
 # 参考情報
 
@@ -54,7 +54,7 @@
 	いろいろな攻撃手法がまとめらているサイト
 - ★ https://exploit-notes.hdks.org/
 
-- [Reverse Shell Cheat Sheet](https://github.com/swisskyrepo/PayloadsAllTheThings/blob/master/Methodology%20and%20Resources/Reverse%20Shell%20Cheatsheet.md)  
+- [Reverse Shell Cheat Sheet](https://github.com/swisskyrepo/PayloadsAllTheThings/blob/master/Methodology%20and%20Resources/Reverse%20Shell%20Cheatsheet)  
 - [impacket](https://www.secureauth.com/labs/open-source-tools/impacket/)
 - [CyberChef](https://gchq.github.io/CyberChef/)
 	いろいろな暗号化/復号を試せるwebサイト
