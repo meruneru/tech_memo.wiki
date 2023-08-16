@@ -215,12 +215,12 @@ Gitiaというサービスが動いている事がわかる。
 [chisel_1.7.7_linux_amd64.gz](https://github.com/jpillora/chisel/releases/download/v1.7.7/chisel_1.7.7_linux_amd64.gz)をダウンロード＆解答し、サーバにアップロードする。
 
 ```local
-$ chisel server --reverse --port 8000
+$ chisel server -p 8005 --reverse 
 ```
 
 ```server
 # chmod +x ./chisel
-# ./chisel client <local Machine IP>:8000 R:3000:172.17.0.1:3000
+# ./chisel client <local Machine IP>:8005 R:3000:172.0.0.1:3000
 ```
 
 上記でchiselの通信路は確立する。
