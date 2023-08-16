@@ -1,7 +1,7 @@
 # HTB 攻略マシン一覧
 
 ### Starting Point TIER0
-- [[HTB_Meow.md]]
+- [[HTB_Meow]]
 - [[HTB_Fawn.md]]
 - [[HTB_Dancing.md]]
 - Redeemer
