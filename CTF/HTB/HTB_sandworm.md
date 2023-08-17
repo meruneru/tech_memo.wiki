@@ -184,8 +184,22 @@ Primary key fingerprint: D6BA 9423 021A 0839 CCC6  F3C8 C61D 4291 10B6 25D4
 
 ```
 ┌──(kali㉿kali)-[~/htb/sandworm]  
-└─$ hydra -L ids.txt -P pass.txt -s 443 10.10.11.218 http-post-form "/login:username=^USER^&password=^PASS^&button=:Invalid credentials."                                                        
+└─$ hydra -L ids.txt -P pass.txt  10.10.11.218 http-post-form "/login:username=^USER^&password=^PASS^&button=:Invalid credentials."                                                        
 ```
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
