@@ -170,12 +170,29 @@ Primary key fingerprint: D6BA 9423 021A 0839 CCC6  F3C8 C61D 4291 10B6 25D4
 
 ### サブドメイン探索
 
-サブドメインが無いか探索する。
+サブドメインが無いか探索する。特になさそう
  
 ```
 ┌──(kali㉿kali)-[~/htb/topology]
 └─$ sudo wfuzz -w /home/kali/SecLists/Discovery/DNS/subdomains-top1million-110000.txt -c -f wfuzz-output.txt -u "ssa.htb" -H "HOST:FUZZ.ssa.htb" --hc 301 --hh 6767  
 
+```
+```
+┌──(kali㉿kali)-[~/htb/sandworm]
+└─$ ~/go/bin/subfinder -d ssa.htb
+
+               __    _____           __         
+   _______  __/ /_  / __(_)___  ____/ /__  _____
+  / ___/ / / / __ \/ /_/ / __ \/ __  / _ \/ ___/
+ (__  ) /_/ / /_/ / __/ / / / / /_/ /  __/ /    
+/____/\__,_/_.___/_/ /_/_/ /_/\__,_/\___/_/
+
+                projectdiscovery.io
+
+[INF] Current subfinder version v2.6.2 (latest)
+[INF] Loading provider config from the default location: /home/kali/.config/subfinder/provider-config.yaml
+[INF] Enumerating subdomains for ssa.htb
+[INF] Found 0 subdomains for ssa.htb in 2 seconds 967 milliseconds
 ```
 
 
