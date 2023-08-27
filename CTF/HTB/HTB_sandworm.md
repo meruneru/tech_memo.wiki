@@ -146,6 +146,54 @@ Primary key fingerprint: D6BA 9423 021A 0839 CCC6  F3C8 C61D 4291 10B6 25D4
 
 ```
 
+### 秘密鍵/公開鍵を削除する
+
+鍵一覧を表示して、鍵ID指定で削除できる。
+
+```
+┌──(kali㉿kali)-[~/htb/sandworm]                                                                                                                                                       
+└─$ gpg --list-key                                                                                                                                                                     
+gpg: checking the trustdb                                                                                                                                                              
+gpg: marginals needed: 3  completes needed: 1  trust model: pgp                                                                                                                        
+gpg: depth: 0  valid:   2  signed:   0  trust: 0-, 0q, 0n, 0m, 0f, 2u                                                                                                                  
+gpg: next trustdb check due at 2025-08-26                                                                                                                                              
+/home/kali/.gnupg/pubring.kbx                                                                                                                                                          
+-----------------------------                                                                                                                                                          
+pub   rsa4096 2023-05-04 [SC]                                                                                                                                                          
+      D6BA9423021A0839CCC6F3C8C61D429110B625D4                                                                                                                                         
+uid           [ unknown] SSA (Official PGP Key of the Secret Spy Agency.) <atlas@ssa.htb>                                                                                              
+sub   rsa4096 2023-05-04 [E]                                                                                                                                                           
+                                                                                                                                                                                       
+pub   rsa3072 2023-08-27 [SC] [expires: 2025-08-26]
+      36EDC9C12B3E8E2D6BFB0BCAD9A88DF609794C4E
+uid           [ultimate] {{10*7*7}} <yamada2@example.com>
+sub   rsa3072 2023-08-27 [E] [expires: 2025-08-26]
+
+pub   rsa3072 2023-08-27 [SC] [expires: 2025-08-26]
+      D95F8081834958089D8CECCCAC6CE84B1C5A1EA2
+uid           [ultimate] {{10*7*7}} <yamada2@example.com>
+sub   rsa3072 2023-08-27 [E] [expires: 2025-08-26]
+
+
+┌──(kali㉿kali)-[~/htb/sandworm]
+└─$ gpg --delete-secret-and-public-key 36EDC9C12B3E8E2D6BFB0BCAD9A88DF609794C4E
+gpg (GnuPG) 2.2.40; Copyright (C) 2022 g10 Code GmbH
+This is free software: you are free to change and redistribute it.
+There is NO WARRANTY, to the extent permitted by law.
+
+
+sec  rsa3072/D9A88DF609794C4E 2023-08-27 {{10*7*7}} <yamada2@example.com>
+
+Delete this key from the keyring? (y/N) y
+This is a secret key! - really delete? (y/N) y
+
+pub  rsa3072/D9A88DF609794C4E 2023-08-27 {{10*7*7}} <yamada2@example.com>
+
+Delete this key from the keyring? (y/N) y
+
+
+```
+
 ## Enumulation
 
 ログインページがある。
@@ -197,17 +245,41 @@ Primary key fingerprint: D6BA 9423 021A 0839 CCC6  F3C8 C61D 4291 10B6 25D4
 
 
 ### ブラウザにログインして、それっぽいID/PWで試し見る
-#hydra で事前に用意したID/Passのそれぞれの組み合わせでログインできないかBruteForceで試す。
+#hydra で事前に用意したID/Passのそれぞれの組み合わせでログインできないかBruteForceで試すも、見つからず。
 
 ```
 ┌──(kali㉿kali)-[~/htb/sandworm]  
 └─$ hydra -L ids.txt -P pass.txt  10.10.11.218 http-post-form "/login:username=^USER^&password=^PASS^&button=:Invalid credentials."                                                        
 ```
 
+### GPGでテンプレートインジェクション
 
+秘密鍵、公開鍵を作るときに、Real namenにテンプレートインジェクションを試してみる。
 
+```
+┌──(kali㉿kali)-[~/htb/sandworm]                                                           
+└─$ gpg --gen-key                                                                          
+gpg (GnuPG) 2.2.40; Copyright (C) 2022 g10 Code GmbH                                       
+This is free software: you are free to change and redistribute it.                                                                                                                     
+There is NO WARRANTY, to the extent permitted by law.                
+                                                                                           
+Note: Use "gpg --full-generate-key" for a full featured key generation dialog.             
+                                                                                           
+GnuPG needs to construct a user ID to identify your key.                                   
+                                                                                           
+Real name: {{10*7*7}}                        
+Email address: yamada2@example.com                                                                                                                                                     
+You selected this USER-ID:                                                                 
+    "{{10*7*7}} <yamada2@example.com>"                                                     
+                                           
+```
 
+適当なメッセージファイルに署名して、
+下記で公開鍵＋署名テキスト欄に入力してVerify Signatureをすると、テンプレート内が計算できていることがわかる。
+>  gpg: Good signature from "490 " [unknown] [GNUPG:] VALIDSIG 
 
+https://ssa.htb/guide/encrypt
+(一番したから２個めのテキストフォーム)
 
 
 
